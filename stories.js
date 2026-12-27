@@ -27,7 +27,7 @@ export const stories = {
   Mussoorie: {
     badge: "Garhwal Himalayas",
     hero: "mist",
-    passage: "mist",
+    passage: "mussoorie-view",
     intro: [
       "Watch the clouds roll over Landour",
       "and the lights flicker on in the valley.",
@@ -48,13 +48,12 @@ export const stories = {
     tip: "Catch the morning light at Lal Tibba, then follow the lanes of Landour to a bakery. Save Camel’s Back Road for dusk.",
     accent: "#dbc7fa",
     tone: "#171727",
-    panorama: "10",
     plant: "cedar",
   },
   Manali: {
     badge: "Himachal Pradesh",
     hero: "snow",
-    passage: "scene-2",
+    passage: "manali-view",
     intro: [
       "Follow the Beas through the cedars",
       "to the snow peaks above Manali.",
@@ -75,13 +74,12 @@ export const stories = {
     tip: "Start among the cedars at Hadimba Temple. Take a break for siddu in Old Manali before following the Beas towards Solang.",
     accent: "#bde1ff",
     tone: "#0b1b2b",
-    panorama: "scene-2",
     plant: "pine",
   },
   Goa: {
     badge: "Arabian Sea",
     hero: "coast",
-    passage: "coast",
+    passage: "goa-view",
     intro: ["Walk the lanes of Fontainhas", "and follow the tide to Palolem."],
     cards: [
       ["Panjim", "Fontainhas", "lanes", "Walk through Fontainhas"],
@@ -99,13 +97,12 @@ export const stories = {
     tip: "Pair the streets of Panjim with the churches of Old Goa. Set aside a separate day for Palolem in the south.",
     accent: "#ffd79e",
     tone: "#092e31",
-    panorama: "1",
     plant: "palm",
   },
   Munnar: {
     badge: "Western Ghats",
     hero: "tea",
-    passage: "9",
+    passage: "munnar-view",
     intro: [
       "Trace the curves of the tea gardens",
       "as the morning mist lifts.",
@@ -126,21 +123,20 @@ export const stories = {
     tip: "Get an early start for the views at Top Station. Leave time to explore the tea gardens and learn how the leaves are processed.",
     accent: "#d0ec95",
     tone: "#0d251c",
-    panorama: "9",
     plant: "sprig",
   },
 
   Delhi: {
     badge: "National Capital",
     hero: "delhi",
-    passage: "35",
+    passage: "delhi-view",
     intro: [
       "From the arches of India Gate",
       "to the garden paths of Humayun’s Tomb.",
     ],
     cards: [
       ["At first light", "India Gate", "delhi", "India Gate"],
-      ["In the city", "Delhi", "35"],
+      ["In the city", "Delhi", "delhi-card"],
     ],
     heading: ["Grand avenues,", "garden tombs"],
     stops: [
@@ -154,18 +150,17 @@ export const stories = {
     tip: "Walk Kartavya Path in the morning light. Leave time for the gardens at Humayun’s Tomb before heading south to Qutub Minar.",
     tone: "#29191f",
     accent: "#ffc498",
-    panorama: "35",
   },
   Jaipur: {
     badge: "The Pink City",
     hero: "jaipur",
-    passage: "0",
+    passage: "jaipur-view",
     intro: [
       "Follow the pink façades of Jaipur",
       "to the ramparts of Amber Fort.",
     ],
     cards: [
-      ["Old city", "Hawa Mahal", "0", "Hawa Mahal"],
+      ["Old city", "Hawa Mahal", "jaipur-card", "Hawa Mahal"],
       ["On the hills", "Amber Fort", "jaipur", "Amber Fort"],
     ],
     heading: ["Pink façades,", "hilltop forts"],
@@ -180,19 +175,18 @@ export const stories = {
     tip: "Start at Amber Fort before the courtyards fill up. Save a separate half day for the block printers of Bagru.",
     tone: "#311a20",
     accent: "#ffb5aa",
-    panorama: "0",
   },
   Varanasi: {
     badge: "The Ganges",
     hero: "varanasi",
-    passage: "3",
+    passage: "varanasi-view",
     intro: [
       "Watch dawn break over the ghats",
       "and lamps glow on the river at dusk.",
     ],
     cards: [
       ["At sunrise", "Assi Ghat", "varanasi", "Sunrise at Assi Ghat"],
-      ["Along the river", "The ghats", "3", "Dashashwamedh Ghat"],
+      ["Along the river", "The ghats", "varanasi-card", "Dashashwamedh Ghat"],
     ],
     heading: ["First light,", "evening lamps"],
     stops: [
@@ -206,18 +200,17 @@ export const stories = {
     tip: "Walk the ghats at dawn and stop for kachori sabzi. Return to Dashashwamedh Ghat before dusk for the evening aarti.",
     tone: "#291d12",
     accent: "#ffd38a",
-    panorama: "3",
   },
   Mumbai: {
     badge: "Marine Drive",
     hero: "mumbai",
-    passage: "7",
+    passage: "mumbai-view",
     intro: [
       "Trace the curve of Marine Drive",
       "as the city lights meet the sea.",
     ],
     cards: [
-      ["By the harbour", "Gateway", "7", "Gateway of India"],
+      ["By the harbour", "Gateway", "mumbai-card", "Gateway of India"],
       ["Blue hour", "Marine Drive", "mumbai", "Marine Drive at dusk"],
     ],
     heading: ["Harbour walks,", "city lights"],
@@ -232,15 +225,14 @@ export const stories = {
     tip: "Start by the harbour and allow an afternoon for the galleries of Kala Ghoda. Walk Marine Drive as the streetlights come on.",
     tone: "#101931",
     accent: "#a9d4ff",
-    panorama: "7",
   },
   Alleppey: {
     badge: "Kerala Backwaters",
     hero: "alleppey",
-    passage: "scene-3",
+    passage: "alleppey-view",
     intro: ["Drift past coconut palms", "on the quiet waters of Vembanad."],
     cards: [
-      ["On the lake", "Houseboats", "5", "Backwater houseboat ride"],
+      ["On the lake", "Houseboats", "alleppey-card", "Backwater houseboat ride"],
       ["At dawn", "Vembanad", "alleppey", "Vembanad Lake"],
     ],
     heading: ["Palm shadows,", "still waters"],
@@ -255,15 +247,13 @@ export const stories = {
     tip: "Take the morning slowly on a houseboat. Try fish wrapped in banana leaf for lunch and head to Marari Beach before sunset.",
     tone: "#0b2627",
     accent: "#b1e8d4",
-    panorama: "scene-3",
     plant: "palm",
   },
 };
 export const storyFor = (name) => (name === "New Delhi" ? "Delhi" : name);
 export const storyNames = Object.keys(stories);
-export const initialStory =
-  storyNames.find(
-    (name) =>
-      name.toLowerCase() ===
-      new URLSearchParams(location.search).get("story")?.toLowerCase(),
-  ) || storyNames[0];
+
+const storySlug = (name) => storyFor(name).toLowerCase().replaceAll(" ", "-");
+export const destinationPath = (name) => "/destinations/" + storySlug(name);
+export const storyFromSlug = (slug) =>
+  storyNames.find((name) => storySlug(name) === slug);

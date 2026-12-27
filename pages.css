@@ -791,3 +791,155 @@ dialog:has(.guide) .close {
     background: #fafbf9;
   }
 }
+.dailyOffer,
+.dailyDay {
+  padding: 16px;
+  background: linear-gradient(130deg, #e2f2ec, #f4f7f1);
+  border: 1px solid #24564d19;
+  border-radius: 20px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.pad .dailyOffer label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+}
+.pad .dailyOffer .transportBudget {
+  margin-top: 12px;
+  font-size: 14px;
+  justify-content: space-between;
+}
+.pad .dailyOffer .transportBudget input {
+  width: 92px;
+  margin: 0;
+}
+.pad .dailyOffer input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+}
+.dailyOffer div {
+  padding-top: 12px;
+}
+.dailyOffer small,
+.dailyDay small,
+.dailyDays small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #47615d;
+  margin-top: 5px;
+}
+.dailyOffer > small {
+  border-top: 1px solid #21413922;
+  padding-top: 10px;
+  margin-top: 12px;
+}
+.dailyDays {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dailyDays button {
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+  border: 1px solid #23584a26;
+  border-radius: 16px;
+  text-align: left;
+  justify-content: stretch;
+  padding: 11px;
+  font-size: 14px;
+}
+.dailyDays small {
+  margin: 0;
+}
+.dailyDays button[aria-pressed="true"] {
+  background: #134940;
+  color: white;
+}
+.dailyDays button[aria-pressed="true"] small {
+  color: #dcf5e9;
+}
+.dailyDay {
+  margin: 12px 0;
+}
+.dailyDay .row {
+  flex-wrap: wrap;
+}
+.dailyDay a {
+  color: inherit;
+}
+.dailyDay .dailyMap {
+  height: 210px;
+  border-radius: 14px;
+  margin: 12px 0;
+  isolation: isolate;
+  z-index: 0;
+}
+.dailyMap .dailyPin {
+  background: #104e46;
+  color: white;
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  font: bold 14px Arial;
+  box-shadow: 0 3px 8px #042b2844;
+}
+.dailyLeg,
+.dailyStop {
+  font-size: 13px;
+  color: #40615c;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+.dailyLeg {
+  background: #e1efea;
+  border-radius: 20px;
+  display: inline-block;
+  padding: 6px 12px;
+  color: #134940;
+}
+.planner .dailyItem {
+  padding-top: 6px;
+  gap: 7px;
+}
+.planner .dailyItem span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+@media (max-width: 500px) {
+  .dailyDays button {
+    padding: 9px 7px;
+    font-size: 13px;
+  }
+  .dailyDays small {
+    font-size: 11px;
+  }
+  .planner .dailyItem {
+    display: grid;
+    grid-template-columns: 1fr auto 76px 34px;
+  }
+  .planner .dailyItem span {
+    grid-row: 1;
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .planner .dailyItem select {
+    flex: none;
+  }
+  .dailyDay,
+  .dailyOffer {
+    padding: 12px;
+  }
+}

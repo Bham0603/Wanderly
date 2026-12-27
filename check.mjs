@@ -19,6 +19,7 @@ await click("Find a destination");
 await p.getByPlaceholder("Search destinations").fill("Manali");
 await click("Search");
 await click("Plan a trip to Manali");
+await p.getByLabel("Start with the 3-day Manali route").uncheck();
 await p.locator("[name=budget]").fill("5000");
 await click("Create itinerary");
 await click("Next day");

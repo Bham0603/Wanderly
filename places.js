@@ -1,4 +1,12 @@
 import { guides } from "./guides";
+import { stories, storyFor } from "./stories";
+
+function destinationImage(name, id) {
+  const scene = stories[storyFor(name)]?.passage;
+  return scene?.endsWith("-view")
+    ? "/" + scene.replace("-view", "-card") + ".webp"
+    : "/" + id + ".webp";
+}
 export const places = [
   [
     "Jaipur",
@@ -85,5 +93,5 @@ export const places = [
   tags,
   season,
   activities: list.split("|"),
-  image: "/" + id + ".webp",
+  image: destinationImage(name, id),
 }));

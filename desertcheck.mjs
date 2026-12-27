@@ -40,7 +40,7 @@ await p.setViewportSize({ width: 375, height: 780 });
 await click("Plan this journey");
 await p.locator("[name=budget]").fill("18000");
 await click("Create itinerary");
-assert.equal(await p.locator(".item").count(), 5);
+assert.equal(await p.locator("[data-mapped]").count(), 3);
 await click("Close");
 await p.emulateMedia({ reducedMotion: "reduce" });
 await p.evaluate(() => scrollTo(0, 200));

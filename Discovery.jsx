@@ -11,7 +11,6 @@ import {
   ArrowRight,
   MapPin,
 } from "lucide-react";
-import "./discovery.css";
 
 const aliases = {
   massorie: "mussoorie",

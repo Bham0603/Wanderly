@@ -1,9 +1,18 @@
+"use client";
+
 import Journey from "./Journey";
-import { stories, initialStory, storyFor } from "./stories";
-const Mussoorie = React.lazy(() => import("./Mussoorie.jsx"));
+import { itineraryFor, itineraryItems, dayRoute } from "./itineraries";
+const DayMap = dynamic(() => import("./DayMap"), { ssr: false });
+import {
+  destinationPath,
+  stories,
+  storyFor,
+  storyFromSlug,
+  storyNames,
+} from "./stories";
+import dynamic from "next/dynamic";
 import { stops as mappedStops } from "./stopData";
 import React, { useState, useEffect, useRef } from "react";
-import { createRoot } from "react-dom/client";
 import {
   Compass,
   Globe,
@@ -24,17 +33,8 @@ import {
   X,
   Trash2,
 } from "lucide-react";
-import "@fontsource/dm-sans/latin-400.css";
-import "@fontsource/dm-sans/latin-500.css";
-import "@fontsource/dm-sans/latin-600.css";
-import "@fontsource/dm-sans/latin-700.css";
-import "@fontsource/playfair-display/latin-600.css";
 
-import "./style.css";
 import { Cinema, Navigation, Finder } from "./Home";
-import "./home.css";
-import "./pages.css";
-import "./themes.css";
 import { places } from "./places";
 
 const categories = {
@@ -70,12 +70,29 @@ import {
   localGuide,
   nearby,
 } from "./Discovery";
+const Mussoorie = dynamic(() => import("./Mussoorie"), {
+  ssr: false,
+  loading: () => (
+    <div className="pad" role="status">
+      Loading map…
+    </div>
+  ),
+});
+
 function useStored(key) {
-  const [items, set] = useState(() =>
-    JSON.parse(localStorage.getItem(key) || "[]"),
-  );
-  useEffect(() => localStorage.setItem(key, JSON.stringify(items)), [items]);
-  return [items, set];
+  const [items, set] = useState(null);
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(key) || "[]");
+      set(Array.isArray(stored) ? stored : []);
+    } catch {
+      set([]);
+    }
+  }, [key]);
+  useEffect(() => {
+    if (items !== null) localStorage.setItem(key, JSON.stringify(items));
+  }, [key, items]);
+  return [items ?? [], set];
 }
 function Modal({ children, close }) {
   const ref = useRef();
@@ -111,19 +128,28 @@ function Modal({ children, close }) {
     </dialog>
   );
 }
-const deepLink = places.find(
-  (p) =>
-    p.name.toLowerCase() ===
-    clean(new URLSearchParams(location.search).get("place") || ""),
-);
-function App() {
+export default function Wanderly({ initialStory, initialPlace }) {
+  const [deepLink] = useState(() =>
+    places.find((p) => p.name.toLowerCase() === clean(initialPlace)),
+  );
   const [story, changeStory] = useState(initialStory);
   const theme = stories[story];
   const featured = places.find((p) => storyFor(p.name) === story);
-  function selectStory(name) {
-    changeStory(storyFor(name));
-    navigate("Explore");
+  function setJourney(name, { automatic = false, home = false } = {}) {
+    const next = storyFor(name);
+    const url = new URL(location.href);
+    const pathname = home ? "/" : destinationPath(next);
+    const changedPage = url.pathname !== pathname;
+    url.pathname = pathname;
+    url.searchParams.delete("story");
+    url.searchParams.delete("place");
+    url.hash = "";
+    if (changedPage && !automatic) history.pushState(null, "", url);
+    else if (url.href !== location.href) history.replaceState(null, "", url);
+    changeStory(next);
+    if (!automatic) navigate("Explore");
   }
+  const selectStory = (name) => setJourney(name);
   const [saved, save] = useStored("wanderly.saved"),
     [trips, setTrips] = useStored("wanderly.trips");
   const [tab, setTab] = useState("Explore"),
@@ -160,13 +186,39 @@ function App() {
     [active, select] = useState(null);
   useEffect(() => {
     const url = new URL(location.href);
-    if (story !== "Jaisalmer") url.searchParams.set("story", story);
-    else url.searchParams.delete("story");
+    url.searchParams.delete("story");
     if (modal === "details" && place && !place.local)
       url.searchParams.set("place", place.name);
     else url.searchParams.delete("place");
     if (url.href !== location.href) history.replaceState(null, "", url);
+    document.title =
+      url.pathname === "/" ? "Wanderly — Explore India" : story + " | Wanderly";
   }, [modal, place, story]);
+
+  useEffect(() => {
+    function restoreJourney() {
+      const url = new URL(location.href);
+      const name =
+        url.pathname === "/"
+          ? storyNames[0]
+          : storyFromSlug(url.pathname.split("/")[2]);
+      if (!name) return;
+      const linkedPlace = places.find(
+        (p) =>
+          p.name.toLowerCase() === clean(url.searchParams.get("place") || ""),
+      );
+      changeStory(name);
+      setTab("Explore");
+      filter("All");
+      search("");
+      type("");
+      expand(false);
+      pick(linkedPlace);
+      setModal(linkedPlace ? "details" : "");
+    }
+    window.addEventListener("popstate", restoreJourney);
+    return () => window.removeEventListener("popstate", restoreJourney);
+  }, []);
   const explore = tab === "Explore",
     mine = tab === "My trips";
   const results = places.filter(
@@ -208,7 +260,12 @@ function App() {
   const [stops, setStops] = useState([]);
   const towns = nearby(query);
   const [settings, setSettings] = useState();
+  const [planDays, setPlanDays] = useState(3);
+  const [useSuggestion, setUseSuggestion] = useState(true);
+  const offer = planDays === 3 && !stops.length ? itineraryFor(place) : null;
   function plan(p, selected = [], routeSettings) {
+    setPlanDays(days);
+    setUseSuggestion(true);
     setSettings(routeSettings);
     setStops(selected);
     pick(p);
@@ -281,9 +338,9 @@ function App() {
             "--photo":
               "url(" +
               (mine
-                ? "/scene-2.webp"
+                ? "/manali-view.webp"
                 : tab === "Saved"
-                  ? "/scene-3.webp"
+                  ? "/alleppey-view.webp"
                   : "/9.webp") +
               ")",
           }}
@@ -293,13 +350,16 @@ function App() {
         tab={tab}
         tabs={tabs}
         navigate={navigate}
+        home={() => setJourney(storyNames[0], { home: true })}
         search={() => setModal("search")}
         plan={() =>
           plan(
             places.find((p) => p.name.toLowerCase() === clean(query)) ||
               (towns.length && towns[0].name.toLowerCase() === clean(query)
                 ? localGuide(towns[0])
-                : null),
+                : explore && !query
+                  ? featured
+                  : null),
           )
         }
       />
@@ -307,7 +367,7 @@ function App() {
         <Journey
           name={story}
           selectStory={selectStory}
-          advanceStory={changeStory}
+          advanceStory={(name) => setJourney(name, { automatic: true })}
           details={details}
           plan={plan}
           blocked={!!modal}
@@ -569,19 +629,29 @@ function App() {
               className="pad"
               onSubmit={(e) => {
                 e.preventDefault();
-                const data = Object.fromEntries(new FormData(e.target));
+                const { dailyTransport, ...data } = Object.fromEntries(
+                  new FormData(e.target),
+                );
                 const t = {
                   ...data,
                   id: Date.now(),
                   guide: place?.local ? place : undefined,
+                  suggested: Boolean(offer && useSuggestion),
                   routes: { 1: settings },
-                  items: stops.map((name, i) => ({
-                    name,
-                    day: 1,
-                    paid: false,
-                    cost: 0,
-                    id: i + 1,
-                  })),
+                  items:
+                    offer && useSuggestion
+                      ? itineraryItems(
+                          offer,
+                          data.people,
+                          Number(dailyTransport),
+                        )
+                      : stops.map((name, i) => ({
+                          name,
+                          day: 1,
+                          paid: false,
+                          cost: 0,
+                          id: i + 1,
+                        })),
                 };
                 setTrips([t, ...trips]);
                 edit(t.id);
@@ -596,7 +666,18 @@ function App() {
               )}
               <label>
                 Destination
-                <select name="dest" required defaultValue={place?.id ?? ""}>
+                <select
+                  name="dest"
+                  required
+                  defaultValue={place?.id ?? ""}
+                  onChange={(e) =>
+                    pick(
+                      e.target.value === "local"
+                        ? place
+                        : places[e.target.value],
+                    )
+                  }
+                >
                   {place?.local && <option value="local">{place.name}</option>}
                   <option value="">Choose a destination</option>
                   {places
@@ -624,7 +705,8 @@ function App() {
                     name="days"
                     max="365"
                     min="1"
-                    defaultValue={days}
+                    defaultValue={planDays}
+                    onChange={(e) => setPlanDays(Number(e.target.value))}
                   />
                 </label>
               </div>
@@ -650,6 +732,67 @@ function App() {
                   />
                 </label>
               </div>
+              {offer && (
+                <section className="dailyOffer" key={place.id}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={useSuggestion}
+                      onChange={(e) => setUseSuggestion(e.target.checked)}
+                    />
+                    Start with the 3-day {place.name} route
+                  </label>
+                  {useSuggestion && (
+                    <>
+                      {offer.areas.map((area, index) => {
+                        const dailyStops = offer.suggested.filter(
+                          (stop) => stop.day === index + 1,
+                        );
+                        const { minutes } = dayRoute(
+                          place.name,
+                          offer,
+                          dailyStops,
+                        );
+                        return (
+                          <div key={area}>
+                            <b>
+                              Day {index + 1} · {area}
+                            </b>
+                            <small>
+                              {dailyStops.map((s) => s.name).join(" → ")} ·{" "}
+                              {minutes} min travel
+                            </small>
+                          </div>
+                        );
+                      })}
+                      <small>
+                        {currency(
+                          offer.suggested.reduce(
+                            (sum, stop) => sum + stop.allowance,
+                            0,
+                          ),
+                        )}{" "}
+                        per person for food and drinks. Add stays and tickets
+                        separately.
+                      </small>
+                      <label className="transportBudget">
+                        Daily transport allowance for the group (₹)
+                        <input
+                          name="dailyTransport"
+                          type="number"
+                          min="0"
+                          required
+                          defaultValue={offer.transport}
+                        />
+                      </label>
+                      <small>
+                        Use your own estimate or enter 0. This allowance stays
+                        fixed when stops move.
+                      </small>
+                    </>
+                  )}
+                </section>
+              )}
               <button className="primary wide">
                 Create itinerary
                 <ArrowRight />
@@ -658,6 +801,7 @@ function App() {
           )}
           {modal === "edit" && (
             <Planner
+              finish={() => navigate("My trips")}
               trip={trips.find((t) => t.id === active)}
               update={(trip) =>
                 setTrips(
@@ -718,7 +862,7 @@ function Empty({ mine, action, details, heart }) {
     </div>
   );
 }
-function Planner({ trip: t, update, remove }) {
+function Planner({ trip: t, update, remove, finish }) {
   const [preview, view] = useState(false);
   const [day, setDay] = useState(1),
     [name, setName] = useState("");
@@ -726,6 +870,11 @@ function Planner({ trip: t, update, remove }) {
     total = t.items.reduce((s, i) => s + i.cost, 0),
     spent = t.items.reduce((s, i) => s + (i.paid ? i.cost : 0), 0);
   const today = t.items.filter((i) => i.day === day);
+  const template = React.useMemo(
+    () => (t.suggested || p.name === "Goa" ? itineraryFor(p) : null),
+    [p, t.suggested],
+  );
+  const route = template ? dayRoute(p.name, template, today) : null;
   if (preview)
     return (
       <Mussoorie
@@ -829,6 +978,27 @@ function Planner({ trip: t, update, remove }) {
           {total > t.budget ? "over budget" : "left to plan"}
         </strong>
       </div>
+      {template && Number(t.days) === 3 && (
+        <div className="dailyDays">
+          {template.areas.map((area, index) => {
+            const items = t.items.filter((item) => item.day === index + 1);
+            return (
+              <button
+                key={area}
+                aria-pressed={day === index + 1}
+                onClick={() => setDay(index + 1)}
+              >
+                <small>Day {index + 1}</small>
+                <b>{area}</b>
+                <small>
+                  {dayRoute(p.name, template, items).points.length} mapped ·{" "}
+                  {currency(items.reduce((sum, item) => sum + item.cost, 0))}
+                </small>
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className="row daybar">
         <button
           aria-label="Previous day"
@@ -856,55 +1026,93 @@ function Planner({ trip: t, update, remove }) {
           <ArrowRight />
         </button>
       )}
-      {t.items
-        .filter((i) => i.day === day)
-        .map((i) => (
-          <div className="line item" key={i.id}>
-            <label>
-              <input
-                type="checkbox"
-                checked={i.paid}
-                onChange={() => change(i, { paid: !i.paid })}
-              />
-              Paid
-            </label>
-            <span>
-              {i.name}
-              {t.days > 1 && (
-                <select
-                  aria-label={"Move " + i.name}
-                  value={i.day}
-                  onChange={(e) => change(i, { day: +e.target.value })}
-                >
-                  {Array.from({ length: +t.days }, (_, i) => (
-                    <option value={i + 1} key={i}>
-                      Day {i + 1}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </span>
-            ₹
-            <input
-              aria-label="Cost"
-              type="number"
-              min="0"
-              value={i.cost || ""}
-              placeholder="0"
-              onChange={(e) =>
-                change(i, { cost: Math.max(0, +e.target.value) })
-              }
-            />
-            <button
-              aria-label="Remove activity"
-              onClick={() =>
-                update({ ...t, items: t.items.filter((x) => x !== i) })
-              }
+      {template && (
+        <RouteSummary
+          destination={p.name}
+          stops={template.stops}
+          route={route}
+          items={today}
+        />
+      )}
+      {today.map((i, index) => {
+        const leg = route?.legs[index];
+        return (
+          <React.Fragment key={i.id}>
+            {leg?.travel > 0 && (
+              <div className="dailyLeg">
+                ↓ About {leg.travel} min {leg.mode}
+              </div>
+            )}
+            {leg?.stop && (
+              <div className="dailyStop">
+                <b>
+                  {leg.number} · {template.areas[leg.stop.day - 1] ?? p.name}
+                </b>{" "}
+                · {leg.stop.note}
+              </div>
+            )}
+            <div
+              className={template ? "line item dailyItem" : "line item"}
+              data-mapped={leg?.stop ? "true" : undefined}
             >
-              <X />
-            </button>
-          </div>
-        ))}
+              <label>
+                <input
+                  type="checkbox"
+                  checked={i.paid}
+                  onChange={() => change(i, { paid: !i.paid })}
+                />
+                Paid
+              </label>
+              <span>
+                {i.name}
+                {t.days > 1 && (
+                  <select
+                    aria-label={"Move " + i.name}
+                    value={i.day}
+                    onChange={(e) => {
+                      const target = Number(e.target.value);
+                      if (template)
+                        update({
+                          ...t,
+                          items: [
+                            ...t.items.filter((item) => item !== i),
+                            { ...i, day: target },
+                          ],
+                        });
+                      else change(i, { day: target });
+                    }}
+                  >
+                    {Array.from({ length: +t.days }, (_, i) => (
+                      <option value={i + 1} key={i}>
+                        Day {i + 1}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </span>
+              ₹
+              <input
+                aria-label="Cost"
+                type="number"
+                min="0"
+                value={i.cost || ""}
+                placeholder="0"
+                onChange={(e) =>
+                  change(i, { cost: Math.max(0, +e.target.value) })
+                }
+              />
+              <button
+                aria-label="Remove activity"
+                onClick={() =>
+                  update({ ...t, items: t.items.filter((x) => x !== i) })
+                }
+              >
+                <X />
+              </button>
+            </div>
+          </React.Fragment>
+        );
+      })}
       <form
         className="row add"
         onSubmit={(e) => {
@@ -944,14 +1152,52 @@ function Planner({ trip: t, update, remove }) {
           <Plus />
         </button>
       </form>
+      {template && (
+        <div className="ideas">
+          {template.stops
+            .filter((stop) => !t.items.some((item) => item.name === stop.name))
+            .map((stop) => (
+              <button
+                key={stop.name}
+                onClick={() =>
+                  update({
+                    ...t,
+                    items: [
+                      ...t.items,
+                      {
+                        name: stop.name,
+                        day,
+                        cost: stop.allowance * t.people,
+                        id: Date.now(),
+                        paid: false,
+                      },
+                    ],
+                  })
+                }
+              >
+                + {stop.name}
+              </button>
+            ))}
+        </div>
+      )}
       <small>Suggestions for {p.name}</small>
       <div className="ideas">
-        {entries(p).map(([, a]) => (
-          <button key={a} onClick={() => setName(a)}>
-            {a}
-          </button>
-        ))}
+        {entries(p)
+          .filter(
+            ([, a]) =>
+              !template || !template.stops.some((stop) => stop.name === a),
+          )
+          .map(([, a]) => (
+            <button key={a} onClick={() => setName(a)}>
+              {a}
+            </button>
+          ))}
       </div>
+      {template && (
+        <button className="primary wide" onClick={finish}>
+          Save to My trips <ArrowRight />
+        </button>
+      )}
       <button
         className="delete"
         onClick={() => {
@@ -964,4 +1210,38 @@ function Planner({ trip: t, update, remove }) {
     </div>
   );
 }
-createRoot(document.querySelector("#root")).render(<App />);
+
+function RouteSummary({ destination, stops, route, items }) {
+  const { minutes, points } = route;
+  const amount = items.reduce((sum, item) => sum + item.cost, 0);
+  return (
+    <section className="dailyDay">
+      <div className="row">
+        <strong>
+          {points.length} mapped · {minutes} min travel
+        </strong>
+        <b>{currency(amount)} planned</b>
+      </div>
+      {points.length > 0 && (
+        <DayMap
+          destination={destination}
+          locations={stops}
+          ids={points.map((point) => point.index).join(",")}
+        />
+      )}
+      <small>
+        {!items.length
+          ? "Add a stop below or move one here from another day."
+          : "Edit group costs in ₹. Stop estimates cover food and drinks. Add stays and tickets separately."}
+      </small>
+      {points.length > 0 && (
+        <small>
+          Dashed lines show stop order. Walking and driving estimates between
+          access points exclude live traffic and hotel transfers.{" "}
+          <a href="https://project-osrm.org/">OSRM</a> ·{" "}
+          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+        </small>
+      )}
+    </section>
+  );
+}

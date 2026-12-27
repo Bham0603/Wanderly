@@ -21,7 +21,10 @@ for (const [name, effects] of [
 ]) {
   await click("Next journey");
   await page.getByRole("heading", { level: 1, name, exact: true }).waitFor();
-  assert.equal(new URL(page.url()).searchParams.get("story"), name);
+  assert.equal(
+    new URL(page.url()).pathname,
+    "/destinations/" + name.toLowerCase(),
+  );
   await page.waitForSelector(effects);
   await click("Pause scenery");
   assert.equal(
@@ -56,7 +59,13 @@ for (const [name, effects] of [
   await click("Plan this journey");
   await page.locator("input[name=budget]").fill("12000");
   await click("Create itinerary");
-  assert.equal(await page.locator(".item").count(), 5);
+  assert.equal(await page.locator("[data-mapped]").count(), 3);
+  if (name === "Goa") {
+    await page.getByLabel("Move Vagator Beach").selectOption("2");
+    await click("Next day");
+    assert.equal(await page.locator("[data-mapped]").count(), 4);
+    assert.match(await page.locator(".dailyDay").innerText(), /60 min travel/);
+  }
   await click("Close");
 }
 await page.getByLabel("Choose a journey").selectOption("Goa");

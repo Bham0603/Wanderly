@@ -20,12 +20,12 @@ import { nearby, localGuide, match, clean, More } from "./Discovery";
 
 const otherScenes = [
   [4, "Discover the city of lakes", "60%", "65%", "scene-1"],
-  [2, "Head into the Himalayas", "58%", "65%", "scene-2"],
-  [5, "Drift along the backwaters", "59%", "65%", "scene-3"],
+  [2, "Head into the Himalayas", "58%", "65%", "manali-view"],
+  [5, "Drift along the backwaters", "59%", "65%", "alleppey-view"],
   [9, "Explore the tea hills", "64%", "72%", "9"],
 ];
 
-export function Navigation({ tab, tabs, navigate, plan, search }) {
+export function Navigation({ tab, tabs, navigate, home, plan, search }) {
   const [menu, toggle] = useState(false);
   const bar = useRef(),
     trigger = useRef();
@@ -61,7 +61,13 @@ export function Navigation({ tab, tabs, navigate, plan, search }) {
         }
       }}
     >
-      <button className="wordmark" onClick={() => go("Explore")}>
+      <button
+        className="wordmark"
+        onClick={() => {
+          toggle(false);
+          home();
+        }}
+      >
         <svg
           viewBox="0 0 48 42"
           fill="none"

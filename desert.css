@@ -258,8 +258,12 @@
 .camel {
   width: 100%;
   margin-top: clamp(12px, 4vw, 72px);
-  mask-image: linear-gradient(black 93%, transparent);
+  position: relative;
+  isolation: isolate;
   pointer-events: none;
+}
+.camel img {
+  mask-image: linear-gradient(black 76%, #000e 83%, #0007 91%, #0001 98%, transparent);
 }
 .camel img,
 .botanical img {

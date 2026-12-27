@@ -194,17 +194,55 @@
   color: var(--accent);
 }
 .panoscroll {
-  height: clamp(420px, 65svh, 800px);
+  height: clamp(380px, 55vw, 1050px);
   margin-top: 5svh;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  mask-image: linear-gradient(transparent, black 28%, black 70%, transparent);
+  pointer-events: none;
+}
+/* Carry the sky and foreground colours into the surrounding page. */
+.panoscroll::before,
+.camel::before {
+  content: "";
+  position: absolute;
+  inset: -32% -8%;
+  z-index: -1;
+  background: var(--backdrop) center / cover;
+  filter: blur(clamp(42px, 6vw, 104px));
+  opacity: 0.55;
+  mask-image: linear-gradient(
+    transparent,
+    #0001 8%,
+    #0005 18%,
+    #000c 32%,
+    black 45% 55%,
+    #000c 68%,
+    #0005 82%,
+    #0001 92%,
+    transparent
+  );
+}
+.camel::before {
+  background-image: url("/camel.webp");
+  opacity: 0.3;
 }
 .panoscroll img {
+  mask-image: linear-gradient(
+    transparent,
+    #0001 5%,
+    #0004 10%,
+    #000a 17%,
+    #000e 24%,
+    black 32% 68%,
+    #000e 76%,
+    #000a 83%,
+    #0004 90%,
+    #0001 95%,
+    transparent
+  );
   width: 100%;
-  height: 155%;
-  top: -27%;
+  height: 100%;
+  top: 0;
   position: absolute;
   object-fit: cover;
 }
@@ -460,7 +498,7 @@
     top: auto;
   }
   .panoscroll {
-    height: 46svh;
+    height: clamp(300px, 65vw, 460px);
   }
   .mus .mushead:has(.openstory) {
     gap: 6px;

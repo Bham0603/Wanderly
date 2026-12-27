@@ -13,9 +13,6 @@ import {
 import { stories, storyNames, storyFor } from "./stories";
 import { places } from "./places";
 import { useStoryMotion, useSmoothScroll } from "./motion";
-import "@fontsource/italiana/latin-400.css";
-import "./desert.css";
-import "./journeys.css";
 
 function Atmosphere({ scene }) {
   if (scene === "mist")
@@ -137,19 +134,18 @@ function Landscape({ name, leaving, switched, onDetails }) {
 const pauseKey = "wanderly.autoplayPaused";
 
 function useRotation(blocked) {
-  const [manual, setManual] = useState(
-    () => sessionStorage.getItem(pauseKey) === "yes",
-  );
-  const [waiting, setWaiting] = useState(
-    () => window.scrollY !== 0 || document.hidden || blocked,
-  );
-  const [reduced, setReduced] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [manual, setManual] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [reduced, setReduced] = useState(true);
   const timer = useRef();
+  useEffect(() => {
+    setManual(sessionStorage.getItem(pauseKey) === "yes");
+    setWaiting(window.scrollY !== 0 || document.hidden || blocked);
+  }, []);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const preference = () => setReduced(media.matches);
+    preference();
     media.addEventListener("change", preference);
     return () => media.removeEventListener("change", preference);
   }, []);
@@ -475,13 +471,8 @@ export default function Journey({
             />
           </div>
         ) : (
-          <div className="panoscroll">
-            <img
-              data-shift=".14"
-              loading="lazy"
-              src={"/" + story.panorama + ".webp"}
-              alt=""
-            />
+          <div className="panoscroll" data-shift=".075">
+            <img loading="lazy" src={"/" + story.passage + ".webp"} alt="" />
           </div>
         )}
       </section>
@@ -510,7 +501,7 @@ export default function Journey({
             <p>{story.season}</p>
             <p>{story.tip}</p>
           </div>
-          <button onClick={() => plan(city, story.stops)}>
+          <button onClick={() => plan(city)}>
             Plan this journey <ArrowUpRight />
           </button>
         </div>

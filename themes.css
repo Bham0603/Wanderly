@@ -192,15 +192,14 @@
   }
 }
 .home .desert:not(.thar) .walker {
-  background:
-    linear-gradient(
-      var(--earth) 2%,
-      color-mix(in srgb, var(--earth) 88%, transparent) 17%,
-      transparent 40%,
-      transparent 59%,
-      var(--earth) 99%
-    ),
-    var(--backdrop) center/cover;
+  background: var(--earth);
+}
+.home .desert:not(.thar) .walker::after {
+  content: "";
+  position: absolute;
+  inset: 10% 0 6%;
+  background: var(--backdrop) center / cover;
+  mask-image: linear-gradient(transparent, black 30%, black 68%, transparent);
 }
 .home .catalog .themeLink {
   color: var(--accent);
