@@ -4,6 +4,10 @@
 
 ### Explore. Experience. Escape.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Explore%20Wanderly-0D9488?style=for-the-badge&logo=vercel&logoColor=white)](https://wanderly-go.vercel.app/?utm_source=chatgpt.com)
+
+**[Visit the live website](https://wanderly-go.vercel.app/?utm_source=chatgpt.com)**
+
 **An immersive travel discovery and itinerary planning experience across India.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
