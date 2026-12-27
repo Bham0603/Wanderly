@@ -15,7 +15,21 @@
 
 </div>
 
+<img src="public/thar.webp" alt="Jaisalmer landscape" width="100%"/>
+
+**10 cinematic journeys · 36 regions · 18 Mussoorie attractions**
+
 ---
+
+## Visual gallery
+
+| Manali | Goa |
+|---|---|
+| ![Manali landscape](public/snow.webp) | ![Goa landscape](public/coast.webp) |
+| **Mussoorie** | **Munnar** |
+| ![Mussoorie landscape](public/mist.webp) | ![Munnar landscape](public/tea.webp) |
+
+*Application landscape assets, not UI screenshots.*
 
 ## Overview
 
@@ -35,6 +49,30 @@ From the deserts of Jaisalmer to the backwaters of Alleppey, travelers can disco
 | Budget management | Set a trip budget in INR, record activity costs, mark payments and track remaining funds. |
 | Saved destinations | Bookmark favorite places and revisit saved trips after refreshing. |
 | Responsive experience | Mobile swipe navigation, desktop layouts, animation controls and reduced-motion support. |
+
+### Detailed capabilities
+
+- **Cinematic journeys:** destination-specific palettes, fog, snow, ocean and city-light effects; autoplay with progress, pause/resume, swipe navigation and shareable destination URLs.
+- **India atlas:** interactive SVG map of 36 states and union territories, region dropdown, keyboard controls and regional discovery.
+- **Smart discovery:** search by state, town, activity or destination; supported aliases and common misspellings; category filters, nearby indexed landmarks within 50 km and Google Maps links.
+- **Mussoorie explorer:** 18 attractions, interactive pins, expandable map, category filters, Town & Landour, Western Hills and Dhanaulti presets, departure times and daily route editing.
+- **Trip planner:** optional start date, 1–365 days, traveller count, suggested three-day routes where available, custom activities, day reassignment and mapped route estimates.
+- **Budget:** INR budget, planned versus paid expenses, visual meter, per-person costs, food and transport allowances and over-budget indicators.
+- **Personal collection:** favorites, recently viewed destinations, resume/edit/delete trips and browser localStorage persistence.
+- **Accessibility:** responsive layouts, keyboard navigation, native dialogs, reduced-motion support and animation controls.
+
+## Screenshots
+
+Run the development server and then `node capture-wanderly.mjs` to capture genuine UI screenshots in `docs/screenshots/`.
+
+<!-- Enable after screenshots are committed:
+| Homepage | India atlas |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Atlas](docs/screenshots/india-atlas.png) |
+| ![Mussoorie map](docs/screenshots/mussoorie-map.png) | ![Itinerary](docs/screenshots/itinerary.png) |
+| ![Search](docs/screenshots/search.png) | ![Trips](docs/screenshots/my-trips.png) |
+<img src="docs/screenshots/mobile.png" width="260" alt="Mobile interface"/>
+-->
 
 ## Explore India
 
@@ -114,6 +152,24 @@ The repository includes Playwright checks for itinerary creation, saved trips, b
 ## Design Philosophy
 
 Wanderly focuses on making travel discovery feel personal and memorable through editorial typography, immersive motion, destination-specific visual effects and practical planning tools. Animation pause controls and reduced-motion support help accommodate different browsing preferences.
+
+## Architecture
+
+```mermaid
+flowchart TD
+ A[Next.js routes] --> B[Wanderly React UI]
+ B --> C[Journey and Home]
+ B --> D[Discovery and Atlas]
+ B --> E[Itinerary planner]
+ D --> F[Local geographic datasets]
+ E --> G[Leaflet maps and route data]
+ E --> H[Browser localStorage]
+ B --> H
+```
+
+## Data and limitations
+
+Trips are stored in the current browser. Distances, travel times and allowances are estimates, not live navigation or booking prices. Geographic data credits include [GeoNames](https://www.geonames.org/) and [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
 ## Future Roadmap
 
