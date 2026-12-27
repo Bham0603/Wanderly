@@ -8,8 +8,9 @@ import {
   Plus,
   Pause,
   Play,
+  Wind,
 } from "lucide-react";
-import { stories, storyNames } from "./stories";
+import { stories, storyNames, storyFor } from "./stories";
 import { places } from "./places";
 import { useStoryMotion, useSmoothScroll } from "./motion";
 import "@fontsource/italiana/latin-400.css";
@@ -79,6 +80,22 @@ function Atmosphere({ scene }) {
       </div>
     );
   }
+  if (scene !== "thar")
+    return (
+      <div className="firelights" aria-hidden="true">
+        {Array.from({ length: 22 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: ((i * 47) % 100) + "%",
+              top: 56 + ((i * 17) % 38) + "%",
+              animationDelay: -i * 1.74 + "s",
+              animationDuration: 7 + (i % 6) + "s",
+            }}
+          />
+        ))}
+      </div>
+    );
   return null;
 }
 
@@ -117,42 +134,103 @@ function Landscape({ name, leaving, switched, onDetails }) {
   );
 }
 
+const pauseKey = "wanderly.autoplayPaused";
+
 function useRotation(blocked) {
-  const [auto, setAuto] = useState(() => !blocked && window.scrollY === 0);
-  const [hidden, setHidden] = useState(document.hidden);
+  const [manual, setManual] = useState(
+    () => sessionStorage.getItem(pauseKey) === "yes",
+  );
+  const [waiting, setWaiting] = useState(
+    () => window.scrollY !== 0 || document.hidden || blocked,
+  );
   const [reduced, setReduced] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const timer = useRef();
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const visibility = () => setHidden(document.hidden);
     const preference = () => setReduced(media.matches);
-    function stop(event) {
-      if (event.type !== "wheel" && event.target.closest?.(".rotationToggle")) return;
-      setAuto(false);
-    }
-    const events = ["pointerdown", "keydown", "focusin", "wheel", "scroll", "click"];
-    for (const event of events)
-      window.addEventListener(event, stop, {capture:true, passive:true});
-    document.addEventListener("visibilitychange", visibility);
     media.addEventListener("change", preference);
-    return () => {
-      for (const event of events) window.removeEventListener(event, stop, true);
-      document.removeEventListener("visibilitychange", visibility);
-      media.removeEventListener("change", preference);
-    };
+    return () => media.removeEventListener("change", preference);
   }, []);
-  return { running: auto && !hidden && !blocked && !reduced, auto, setAuto };
+
+  useEffect(() => {
+    if (manual || reduced) return;
+    function waitForIdle(event) {
+      if (event?.type === "pointermove" && !timer.current) return;
+      if (
+        event &&
+        event.type !== "wheel" &&
+        event.target.closest?.(".rotationToggle")
+      )
+        return;
+      clearTimeout(timer.current);
+      timer.current = null;
+      setWaiting(true);
+      if (blocked || document.hidden || window.scrollY !== 0) return;
+      timer.current = setTimeout(() => {
+        timer.current = null;
+        if (
+          !document.hidden &&
+          window.scrollY === 0 &&
+          !document.querySelector(".floating.expanded")
+        )
+          setWaiting(false);
+      }, 5000);
+    }
+    if (blocked || waiting || window.scrollY !== 0) waitForIdle();
+    const events = [
+      "pointerdown",
+      "pointermove",
+      "pointerup",
+      "keydown",
+      "focusin",
+      "wheel",
+      "scroll",
+      "click",
+      "change",
+      "visibilitychange",
+    ];
+    for (const event of events)
+      window.addEventListener(event, waitForIdle, {
+        capture: true,
+        passive: true,
+      });
+    return () => {
+      clearTimeout(timer.current);
+      timer.current = null;
+      for (const event of events)
+        window.removeEventListener(event, waitForIdle, true);
+    };
+  }, [blocked, manual, reduced, waiting]);
+
+  const running = !manual && !waiting && !blocked && !reduced;
+  function toggleRotation() {
+    clearTimeout(timer.current);
+    timer.current = null;
+    if (running) sessionStorage.setItem(pauseKey, "yes");
+    else sessionStorage.removeItem(pauseKey);
+    setManual(running);
+    setWaiting(false);
+  }
+  return { running, toggleRotation };
 }
 
-export default function Journey({ name, selectStory, advanceStory, details, plan, blocked }) {
-  const city = places.find((p) => p.name === name),
+export default function Journey({
+  name,
+  selectStory,
+  advanceStory,
+  details,
+  plan,
+  blocked,
+}) {
+  const city = places.find((p) => storyFor(p.name) === name),
     story = stories[name],
     index = storyNames.indexOf(name);
   const root = useRef(),
     [paused, pause] = useState(false);
   const scroller = useSmoothScroll(blocked);
-  const {running, auto, setAuto} = useRotation(blocked);
+  const { running, toggleRotation } = useRotation(blocked);
 
   useStoryMotion(root, name);
   const [transition, setTransition] = useState({
@@ -183,13 +261,14 @@ export default function Journey({ name, selectStory, advanceStory, details, plan
   }, [transition]);
   useEffect(() => {
     if (navigator.connection?.saveData) return;
-    for (const destination of storyNames) {
-      if (destination === name) continue;
+    for (const step of [1, -1]) {
+      const destination =
+        storyNames[(index + step + storyNames.length) % storyNames.length];
       const image = new Image();
       image.fetchPriority = "low";
       image.src = "/" + stories[destination].hero + ".webp";
     }
-  }, []);
+  }, [index]);
   function stepStory(direction) {
     selectStory(
       storyNames[(index + direction + storyNames.length) % storyNames.length],
@@ -263,50 +342,57 @@ export default function Journey({ name, selectStory, advanceStory, details, plan
           startTouch.current = null;
         }}
       >
-        <span className="journeyAnnouncement" aria-live={running ? "off" : "polite"}>
+        <span
+          className="journeyAnnouncement"
+          aria-live={running ? "off" : "polite"}
+        >
           {name}
         </span>
-        {[name, transition.previous]
-          .filter(Boolean)
-          .map((destination, layer) => (
-            <Landscape
-              key={transition.sequence - layer}
-              name={destination}
-              leaving={destination !== name}
-              switched={transition.sequence > layer}
-              onDetails={() => details(city)}
-            />
-          ))}
+        <div className="sceneStack">
+          {[name, transition.previous]
+            .filter(Boolean)
+            .map((destination, layer) => (
+              <Landscape
+                key={transition.sequence - layer}
+                name={destination}
+                leaving={destination !== name}
+                switched={transition.sequence > layer}
+                onDetails={() => details(city)}
+              />
+            ))}
+        </div>
         <div className="storycontrols">
           <div className="journeyPicker">
-          <label>
-            <span>Journeys</span>
-            <ChevronDown />
-            <select
-              aria-label="Choose a journey"
-              value={name}
-              onChange={(e) => {setAuto(false); selectStory(e.target.value)}}
+            <label>
+              <span>Journeys</span>
+              <ChevronDown />
+              <select
+                aria-label="Choose a journey"
+                value={name}
+                onChange={(e) => selectStory(e.target.value)}
+              >
+                {storyNames.map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </select>
+            </label>
+            <button
+              className="rotationToggle"
+              aria-label={running ? "Pause autoplay" : "Resume autoplay"}
+              onClick={toggleRotation}
             >
-              {storyNames.map((n) => (
-                <option key={n}>{n}</option>
-              ))}
-            </select>
-          </label>
-          <button
-            className="rotationToggle"
-            aria-label={auto ? "Pause autoplay" : "Resume autoplay"}
-            onClick={() => setAuto(!auto)}
-          >
-            {auto ? <Pause /> : <Play />}
-            <span className="rotationTrack" aria-hidden="true">
-              <span key={name} style={{animationPlayState:running ? "running" : "paused"}}
-                onAnimationEnd={() => {
-                  if (running && !document.hidden)
-                    advanceStory(storyNames[(index + 1) % storyNames.length]);
-                }}
-              />
-            </span>
-          </button>
+              {running ? <Pause /> : <Play />}
+              <span className="rotationTrack" aria-hidden="true">
+                <span
+                  key={name}
+                  style={{ animationPlayState: running ? "running" : "paused" }}
+                  onAnimationEnd={() => {
+                    if (running && !document.hidden)
+                      advanceStory(storyNames[(index + 1) % storyNames.length]);
+                  }}
+                />
+              </span>
+            </button>
           </div>
           <button
             className="readon"
@@ -321,10 +407,12 @@ export default function Journey({ name, selectStory, advanceStory, details, plan
             {!original && (
               <button
                 className="weatherpause"
+                title={paused ? "Resume scenery" : "Pause scenery"}
+                aria-pressed={paused}
                 aria-label={paused ? "Resume scenery" : "Pause scenery"}
                 onClick={() => pause(!paused)}
               >
-                {paused ? <Play /> : <Pause />}
+                <Wind />
               </button>
             )}
             <button aria-label="Previous journey" onClick={() => stepStory(-1)}>
@@ -398,10 +486,19 @@ export default function Journey({ name, selectStory, advanceStory, details, plan
         )}
       </section>
       <section className="season">
-        <div className="botanical" data-shift=".12">
+        <div
+          className={
+            story.plant || original ? "botanical" : "botanical windowPhoto"
+          }
+          data-shift=".12"
+        >
           <img
             loading="lazy"
-            src={"/" + (story.plant || "cactus") + ".webp"}
+            src={
+              "/" +
+              (story.plant || (original ? "cactus" : story.hero)) +
+              ".webp"
+            }
             width="1024"
             height={original ? 1536 : 1024}
             alt=""

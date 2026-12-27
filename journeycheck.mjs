@@ -13,9 +13,14 @@ for (const [name, effects] of [
   ["Manali", ".flurry"],
   ["Goa", ".ocean"],
   ["Munnar", ".tealeaves"],
+  ["Delhi", ".scene.delhi .firelights"],
+  ["Jaipur", ".scene.jaipur .firelights"],
+  ["Varanasi", ".scene.varanasi .firelights"],
+  ["Mumbai", ".scene.mumbai .firelights"],
+  ["Alleppey", ".scene.alleppey .firelights"],
 ]) {
   await click("Next journey");
-  await page.getByRole("heading", { name, exact: true }).waitFor();
+  await page.getByRole("heading", { level: 1, name, exact: true }).waitFor();
   assert.equal(new URL(page.url()).searchParams.get("story"), name);
   await page.waitForSelector(effects);
   await click("Pause scenery");
@@ -35,7 +40,11 @@ for (const [name, effects] of [
       ).m42 > 100,
   );
   await page.locator(".readguide").click();
-  await click(name === "Mussoorie" ? "View story" : "View " + name + " story");
+  await click(
+    name === "Mussoorie"
+      ? "View story"
+      : "View " + (name === "Delhi" ? "New Delhi" : name) + " story",
+  );
   await page.waitForFunction(() => scrollY === 0);
   await page.locator(".season").scrollIntoViewIfNeeded();
   await page.locator(".botanical img").evaluate((img) => img.decode());
@@ -52,7 +61,9 @@ for (const [name, effects] of [
 }
 await page.getByLabel("Choose a journey").selectOption("Goa");
 await page.reload();
-await page.getByRole("heading", { name: "Goa", exact: true }).waitFor();
+await page
+  .getByRole("heading", { level: 1, name: "Goa", exact: true })
+  .waitFor();
 await page.emulateMedia({ reducedMotion: "reduce" });
 await page.waitForFunction(
   () => getComputedStyle(document.querySelector(".ocean")).display === "none",
@@ -105,7 +116,7 @@ await swipe(80, 400, 225, 0);
 assert.equal(await current.textContent(), "Jaisalmer");
 await mobile.locator(".departing").waitFor({ state: "detached" });
 await swipe(70, 400, 220, 0);
-assert.equal(await current.textContent(), "Munnar");
+assert.equal(await current.textContent(), "Alleppey");
 await mobile.emulateMedia({ reducedMotion: "reduce" });
 await swipe(310, 400, -220, 0);
 assert.equal(await current.textContent(), "Jaisalmer");

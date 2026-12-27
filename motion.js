@@ -6,10 +6,8 @@ export function useStoryMotion(root, name) {
       media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const layers = [...node.querySelectorAll("[data-shift]:not(.departing *)")];
     let frame = 0,
-      metrics = [],
-      storyHeight = 0;
+      metrics = [];
     function measure() {
-      storyHeight = node.offsetHeight;
       metrics = layers.map((el) => {
         let top = 0;
         for (let layer = el; layer; layer = layer.offsetParent)
@@ -27,7 +25,6 @@ export function useStoryMotion(root, name) {
       frame = 0;
       const y = window.scrollY,
         h = window.innerHeight;
-      node.parentNode?.classList.toggle("reading", y < storyHeight - 70);
       for (const { el, top, height, rate } of metrics) {
         const delta = el.classList.contains("lettering")
           ? y

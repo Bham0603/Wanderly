@@ -18,13 +18,13 @@ import {
 import { places } from "./places";
 import { nearby, localGuide, match, clean, More } from "./Discovery";
 
-const scenes = [
-  [9, "Explore the tea hills", "64%", "72%"],
-  [4, "Discover the city of lakes", "60%", "65%"],
-  [2, "Head into the Himalayas", "58%", "65%"],
-  [5, "Drift along the backwaters", "59%", "65%"],
+const otherScenes = [
+  [4, "Discover the city of lakes", "60%", "65%", "scene-1"],
+  [2, "Head into the Himalayas", "58%", "65%", "scene-2"],
+  [5, "Drift along the backwaters", "59%", "65%", "scene-3"],
+  [9, "Explore the tea hills", "64%", "72%", "9"],
 ];
-const photo = (i) => (i === 0 ? "/9.webp" : "/scene-" + i + ".webp");
+
 export function Navigation({ tab, tabs, navigate, plan, search }) {
   const [menu, toggle] = useState(false);
   const bar = useRef(),
@@ -123,7 +123,13 @@ export function Navigation({ tab, tabs, navigate, plan, search }) {
   );
 }
 
-export function Cinema({ slide, show, details, search }) {
+export function Cinema({ featured, theme, details, search }) {
+  const [slide, show] = useState(0);
+  const scenes = [
+    [featured.id, theme.badge, "50%", "50%", theme.hero],
+    ...otherScenes.filter(([id]) => id !== featured.id),
+  ];
+  const photo = (i) => "/" + scenes[i][4] + ".webp";
   const hero = useRef(),
     touch = useRef(),
     wanted = useRef(slide);
@@ -168,7 +174,7 @@ export function Cinema({ slide, show, details, search }) {
     };
   }, []);
   async function next(step) {
-    const target = (wanted.current + step + 4) % 4;
+    const target = (wanted.current + step + scenes.length) % scenes.length;
     wanted.current = target;
     const img = new Image();
     img.src = photo(target);
@@ -261,9 +267,11 @@ export function Cinema({ slide, show, details, search }) {
           >
             {paused ? <Play /> : <Pause />}
           </button>
-          <span>0{slide + 1} / 04</span>
+          <span>
+            0{slide + 1} / 0{scenes.length}
+          </span>
           <div className="progress">
-            <b style={{ width: (slide + 1) * 25 + "%" }} />
+            <b style={{ width: ((slide + 1) * 100) / scenes.length + "%" }} />
           </div>
           <button aria-label="Previous landscape" onClick={() => next(-1)}>
             <ArrowLeft />

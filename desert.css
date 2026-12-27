@@ -27,7 +27,7 @@
   transform: translateX(-50%);
   pointer-events: none;
 }
-.horizon:first-child:after {
+.horizon:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -515,19 +515,6 @@
   }
 }
 
-.home.reading .floating.glass:not(.expanded) {
-  color: white;
-  background: linear-gradient(#34181052, #2f190f35);
-  box-shadow: inset 0 0 0 1px #fff2;
-  backdrop-filter: blur(18px);
-}
-.home.reading .floating.glass:not(.expanded) .navplan {
-  background: transparent;
-  border-color: #fff9;
-}
-.home.reading .floating:not(.expanded) .wordmark circle {
-  fill: white;
-}
 .revealtext > * {
   opacity: 0;
   transform: translateY(48px);

@@ -226,9 +226,9 @@ export function Guide({ place: p, plan, story }) {
   );
 }
 
-export function Atlas({ details, embedded = false }) {
+export function Atlas({ details, embedded = false, initialPlace }) {
   const Area = embedded ? "section" : "main";
-  const [region, select] = useState("Uttarakhand"),
+  const [region, select] = useState(initialPlace?.state || "Uttarakhand"),
     [q, type] = useState(""),
     [hover, label] = useState("");
   const group = places
@@ -236,7 +236,7 @@ export function Atlas({ details, embedded = false }) {
     .sort(
       (a, b) => Number(b.name === "Mussoorie") - Number(a.name === "Mussoorie"),
     );
-  const [id, pick] = useState(10),
+  const [id, pick] = useState(initialPlace?.id ?? 10),
     p = group.find((p) => p.id === id) || group[0];
   function change(state) {
     label("");

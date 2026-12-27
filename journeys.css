@@ -10,7 +10,7 @@
   isolation: isolate;
   background: var(--earth);
 }
-.scene:not(.thar) .horizon:first-child:after {
+.scene:not(.thar) .horizon:after {
   background: linear-gradient(
     #07131c77,
     transparent 27%,
@@ -597,4 +597,62 @@
     transform: none;
     filter: none;
   }
+}
+
+.storycontrols .rotationToggle {
+  width: 122px;
+  padding: 0 15px;
+  gap: 11px;
+}
+.rotationToggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.rotationTrack {
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  background: #ffffff50;
+  border-radius: 2px;
+}
+.rotationTrack > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left;
+  animation: journeyCountdown 7s linear both;
+}
+@keyframes journeyCountdown {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 699px) {
+  .storycontrols .rotationToggle {
+    position: absolute;
+    left: 0;
+    bottom: 50px;
+    width: 104px;
+    padding: 0 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storycontrols .rotationToggle {
+    display: none;
+  }
+}
+.weatherpause[aria-pressed="true"] svg {
+  opacity: 0.55;
+}
+.weatherpause[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
 }

@@ -1,5 +1,5 @@
 import Journey from "./Journey";
-import { stories, initialStory } from "./stories";
+import { stories, initialStory, storyFor } from "./stories";
 const Mussoorie = React.lazy(() => import("./Mussoorie.jsx"));
 import { stops as mappedStops } from "./stopData";
 import React, { useState, useEffect, useRef } from "react";
@@ -34,6 +34,7 @@ import "./style.css";
 import { Cinema, Navigation, Finder } from "./Home";
 import "./home.css";
 import "./pages.css";
+import "./themes.css";
 import { places } from "./places";
 
 const categories = {
@@ -117,8 +118,10 @@ const deepLink = places.find(
 );
 function App() {
   const [story, changeStory] = useState(initialStory);
+  const theme = stories[story];
+  const featured = places.find((p) => storyFor(p.name) === story);
   function selectStory(name) {
-    changeStory(name);
+    changeStory(storyFor(name));
     navigate("Explore");
   }
   const [saved, save] = useStored("wanderly.saved"),
@@ -148,8 +151,7 @@ function App() {
     return () => observer.disconnect();
   }, [tab]);
   const [query, type] = useState(""),
-    [term, search] = useState(""),
-    [slide, show] = useState(0);
+    [term, search] = useState("");
   const [start, setStart] = useState(""),
     [end, setEnd] = useState(""),
     [people, count] = useState(1);
@@ -258,7 +260,18 @@ function App() {
     );
   }
   return (
-    <div className={explore ? "home" : "innerpage"}>
+    <div
+      className={explore ? "home" : "innerpage"}
+      style={
+        explore
+          ? {
+              "--earth": theme.tone,
+              "--accent": theme.accent,
+              "--landscape": "url(/" + theme.hero + ".webp)",
+            }
+          : undefined
+      }
+    >
       {!explore && (
         <div
           aria-hidden="true"
@@ -366,6 +379,17 @@ function App() {
                           </span>
                         </button>
                         {heart(p)}
+                        {explore && stories[storyFor(p.name)] && (
+                          <button
+                            className="themeLink"
+                            onClick={() => selectStory(p.name)}
+                            aria-label={
+                              "Switch to " + storyFor(p.name) + " journey"
+                            }
+                          >
+                            View story <ArrowRight />
+                          </button>
+                        )}
                       </div>
                     ))}
                 </div>
@@ -442,15 +466,19 @@ function App() {
           </div>
           {explore && (
             <>
-              {explore && (
-                <Cinema
-                  slide={slide}
-                  show={show}
-                  search={() => setModal("search")}
-                  details={details}
-                />
-              )}
-              <Atlas details={details} embedded />
+              <Cinema
+                key={"film-" + story}
+                featured={featured}
+                theme={theme}
+                search={() => setModal("search")}
+                details={details}
+              />
+              <Atlas
+                key={story}
+                initialPlace={featured}
+                details={details}
+                embedded
+              />
               <section className="continue wrap">
                 <div>
                   <h2>{latest ? "Continue your trip" : "Where to next?"}</h2>
@@ -527,7 +555,7 @@ function App() {
                     place={place}
                     plan={plan}
                     story={
-                      !place.local && stories[place.name]
+                      !place.local && stories[storyFor(place.name)]
                         ? () => selectStory(place.name)
                         : null
                     }
