@@ -1,0 +1,600 @@
+.scene .horizon {
+  background-image: var(--landscape);
+}
+.scene:not(.thar) .horizon {
+  width: max(100%, 135svh);
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: var(--earth);
+}
+.scene:not(.thar) .horizon:first-child:after {
+  background: linear-gradient(
+    #07131c77,
+    transparent 27%,
+    #15202a18 50%,
+    transparent
+  );
+}
+.scene:not(.thar):after {
+  content: "";
+  position: absolute;
+  inset: 54% 0 0;
+  background: linear-gradient(transparent, #07141c6e 54%, #07141ca8);
+  pointer-events: none;
+}
+.scene:not(.thar) .introcopy,
+.storycontrols {
+  z-index: 2;
+}
+.scene:not(.thar) .deserttitle span {
+  background: var(--earth);
+}
+.scene:not(.thar) h1 {
+  text-shadow: 0 3px 28px #0b161c36;
+}
+.scene:not(.thar) .deserttitle {
+  bottom: 44%;
+}
+.scene.mist h1 {
+  font-size: min(16vw, 23svh);
+}
+.scene.coast h1 {
+  font-size: min(22vw, 27svh);
+}
+.scene.mist .sand {
+  clip-path: polygon(
+    0 37%,
+    5% 41%,
+    14% 49%,
+    22% 57%,
+    29% 64%,
+    41% 65%,
+    51% 68%,
+    61% 65%,
+    78% 73%,
+    88% 62%,
+    94% 41%,
+    100% 40%,
+    100% 100%,
+    0 100%
+  );
+}
+.scene.snow .sand {
+  clip-path: polygon(
+    0 39%,
+    13% 43%,
+    19% 40%,
+    24% 46%,
+    31% 52%,
+    41% 58%,
+    50% 59%,
+    59% 65%,
+    64% 70%,
+    74% 65%,
+    85% 60%,
+    93% 54%,
+    100% 51%,
+    100% 100%,
+    0 100%
+  );
+}
+.scene.coast .sand {
+  clip-path: polygon(
+    0 61%,
+    74% 61%,
+    81% 51%,
+    95% 44%,
+    100% 42%,
+    100% 100%,
+    0 100%
+  );
+}
+.scene.tea .sand {
+  clip-path: polygon(
+    0 42%,
+    14% 44%,
+    25% 49%,
+    39% 54%,
+    51% 50%,
+    64% 47%,
+    74% 48%,
+    84% 44%,
+    100% 40%,
+    100% 100%,
+    0 100%
+  );
+}
+.scene.tea .deserttitle {
+  bottom: 51%;
+}
+.storycontrols {
+  position: absolute;
+  left: 6.25%;
+  right: 6.25%;
+  bottom: max(4svh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.storycontrols label,
+.storycontrols button {
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fff7;
+  border-radius: 40px;
+  background: #0e181c29;
+  backdrop-filter: blur(14px);
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+}
+.storycontrols label {
+  position: relative;
+  gap: 12px;
+  padding: 0 18px;
+}
+.storycontrols button {
+  width: 46px;
+}
+.storycontrols .readon {
+  bottom: 0;
+}
+.storycontrols label svg,
+.storycontrols .weatherpause svg {
+  width: 16px;
+  height: 16px;
+}
+.storycontrols label:focus-within {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.storycontrols label:hover,
+.storycontrols button:hover {
+  background: #ffffff38;
+}
+.storycontrols select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  color: black;
+}
+.storycontrols > div {
+  display: flex;
+  gap: 9px;
+}
+.storycontrols .weatherpause {
+  background: none;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.desert:not(.thar) .walker {
+  background:
+    linear-gradient(var(--earth), transparent 24%, #111b221f 62%, var(--earth)),
+    var(--backdrop) center/cover;
+  mask-image: linear-gradient(transparent, black 22%);
+}
+.desert:not(.thar) .postcard:nth-child(2) img {
+  height: 100%;
+  top: 0;
+  object-position: center;
+  filter: none;
+}
+.desert:not(.thar) .postcard:before {
+  background: linear-gradient(#08151f08, #0711178e 55%, #12131372);
+}
+.desert .readguide {
+  color: var(--accent);
+}
+.panoscroll {
+  height: clamp(420px, 65svh, 800px);
+  margin-top: 5svh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 28%, black 70%, transparent);
+}
+.panoscroll img {
+  width: 100%;
+  height: 155%;
+  top: -27%;
+  position: absolute;
+  object-fit: cover;
+}
+.desert:not(.thar) .season {
+  margin-top: 0;
+  min-height: 74svh;
+}
+.desert:not(.thar) .botanical {
+  align-self: center;
+  margin-left: -12%;
+  margin-top: 12%;
+  mask-image: linear-gradient(150deg, black 80%, transparent);
+}
+.desert:not(.thar) .botanical img {
+  transform-origin: left bottom;
+  animation: sway 10s ease-in-out infinite alternate;
+}
+.desert.snow .botanical img {
+  transform: scaleX(-1);
+  animation: none;
+}
+.desert.snow .botanical {
+  margin-left: -7%;
+}
+.desert.tea .botanical {
+  align-self: end;
+}
+.guide .openstory,
+.mus .openstory {
+  font-weight: 500;
+  gap: 12px;
+  color: var(--forest);
+  padding: 10px 15px;
+  background: #e2eee2;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.guide .openstory {
+  margin-top: 14px;
+}
+.mus .openstory {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.fogbanks,
+.flurry,
+.tealeaves,
+.ocean {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fogbanks i {
+  position: absolute;
+  left: -40%;
+  width: 180%;
+  height: 27%;
+  top: 46%;
+  opacity: 0.68;
+  background: url("/cloud.webp") center/100% 100% no-repeat;
+  animation: bank 36s linear infinite alternate;
+  animation-delay: -8s;
+}
+.fogbanks i:nth-child(2) {
+  top: 62%;
+  opacity: 0.48;
+  animation-direction: alternate-reverse;
+  animation-duration: 29s;
+}
+.fogbanks i:nth-child(3) {
+  top: 20%;
+  opacity: 0.23;
+  animation-duration: 48s;
+}
+.flurry i,
+.tealeaves i {
+  position: absolute;
+  top: -5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.7;
+  animation: snowfall linear infinite;
+}
+.flurry i:nth-child(3n) {
+  filter: blur(1.8px);
+  opacity: 0.48;
+}
+.tealeaves i {
+  background: linear-gradient(45deg, #568629, #c5dd69);
+  aspect-ratio: 1.88;
+  border-radius: 100% 0 100% 0;
+  animation-name: leafFall;
+}
+.tealeaves i:nth-child(3n) {
+  filter: blur(2px);
+}
+.ocean {
+  inset: auto auto 0 50%;
+  width: max(100%, 135svh);
+  height: 100%;
+  translate: -50% 0;
+}
+.ocean svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+.ocean path {
+  animation: tide 6s ease-in-out infinite;
+  filter: blur(2px);
+}
+.ocean i {
+  position: absolute;
+  display: block;
+  background: #fff4ba;
+  box-shadow: 0 0 6px #ffd576;
+  width: 0.8%;
+  height: 2px;
+  border-radius: 50%;
+  animation: glitter 2.2s ease-in-out infinite;
+}
+@keyframes bank {
+  from {
+    transform: translateX(-17%);
+  }
+  to {
+    transform: translateX(18%);
+  }
+}
+@keyframes snowfall {
+  from {
+    transform: translate(0, -4vh);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  to {
+    transform: translate(var(--wind), 112svh);
+    opacity: 0.25;
+  }
+}
+@keyframes leafFall {
+  0% {
+    transform: translate(0, -5vh) rotate(0);
+  }
+  30% {
+    transform: translate(8vw, 33svh) rotate(125deg) rotateX(65deg);
+  }
+  62% {
+    transform: translate(var(--wind), 65svh) rotate(295deg);
+  }
+  100% {
+    transform: translate(14vw, 112svh) rotate(530deg) rotateX(75deg);
+  }
+}
+@keyframes tide {
+  0% {
+    transform: translate(-20px, -26px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(24px, 16px);
+    opacity: 0;
+  }
+}
+@keyframes glitter {
+  0%,
+  100% {
+    transform: scaleX(0.1);
+    opacity: 0;
+  }
+  50% {
+    transform: scaleX(1.3);
+    opacity: 0.95;
+  }
+}
+@keyframes sway {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 2deg;
+  }
+}
+.desert:is(.still, .stopped)
+  :is(.fogbanks, .ocean, .flurry, .tealeaves, .botanical)
+  * {
+  animation-play-state: paused;
+}
+@media (max-width: 699px) {
+  .storycontrols {
+    left: 14px;
+    right: 14px;
+  }
+  .storycontrols button {
+    height: 44px;
+    width: 44px;
+  }
+  .storycontrols label {
+    font-size: 13px;
+    height: 44px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .storycontrols > div {
+    gap: 4px;
+  }
+  .storycontrols .weatherpause {
+    position: absolute;
+    bottom: 50px;
+    right: 0;
+  }
+  .scene:not(.thar) .deserttitle {
+    bottom: 48%;
+  }
+  .scene.tea .deserttitle {
+    bottom: 52%;
+  }
+  .scene.mist h1 {
+    font-size: 19vw;
+  }
+  .scene.coast h1 {
+    font-size: 33vw;
+  }
+  .scene:not(.thar) .horizon,
+  .ocean {
+    width: max(100%, 107svh);
+  }
+  .scene.coast .horizon,
+  .scene.coast .ocean {
+    margin-left: -12vw;
+  }
+  .desert:not(.thar) .season {
+    min-height: 0;
+    padding-left: 38%;
+  }
+  .desert:not(.thar) .botanical {
+    margin: 0;
+    top: 16%;
+    left: -35%;
+    bottom: auto;
+  }
+  .desert:not(.thar) .weather button {
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .desert.tea .botanical {
+    bottom: -4%;
+    top: auto;
+  }
+  .panoscroll {
+    height: 46svh;
+  }
+  .mus .mushead:has(.openstory) {
+    gap: 6px;
+    padding-right: 100px;
+  }
+  .mus .openstory {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  .mus .mushead:has(.openstory) h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .mus .mushead:has(.openstory) {
+    padding-left: 10px;
+  }
+  .mus .openstory {
+    padding: 8px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storycontrols .weatherpause,
+  .ocean {
+    display: none;
+  }
+}
+
+/* Keep the foreground controls above the next section's soft edge. */
+.desert .walker {
+  pointer-events: none;
+  mask-image: linear-gradient(transparent 7%, black 18%);
+}
+.desert.snow .botanical img {
+  transform-origin: center;
+}
+.scene.snow .deserttitle {
+  bottom: 48%;
+}
+.desert:not(.thar) .weather {
+  padding-top: max(94px, 12svh);
+}
+@media (max-width: 699px) {
+  .scene.snow .deserttitle {
+    bottom: 50%;
+  }
+  .desert:not(.thar) .botanical {
+    top: 24%;
+  }
+  .desert.tea .botanical {
+    top: auto;
+  }
+}
+@media (max-width: 360px) {
+  .storycontrols button {
+    width: 42px;
+    height: 42px;
+  }
+  .storycontrols label {
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .storycontrols {
+    left: 10px;
+    right: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desert:not(.thar) .botanical img {
+    animation: none;
+  }
+}
+
+.opening {
+  touch-action: pan-y pinch-zoom;
+}
+.journeyAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.scene.departing {
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  translate: calc(-4% * var(--direction)) 0;
+  scale: 1.1;
+  transition:
+    opacity 900ms ease-in-out,
+    translate 950ms ease-in-out,
+    scale 950ms ease-in-out;
+}
+.scene.departing :is(.lettering, .introcopy) {
+  opacity: 0;
+  translate: calc(-6vw * var(--direction)) 0;
+  transition:
+    opacity 330ms ease-in,
+    translate 520ms ease-in;
+}
+.scene.departing .introcopy {
+  translate: calc(-50% - 4vw * var(--direction)) 0;
+  animation: none;
+}
+.scene.arriving {
+  animation: journeyPan 1.35s cubic-bezier(0.2, 0.65, 0.23, 1) both;
+}
+.scene.arriving .sand {
+  animation: none;
+}
+.scene.arriving .deserttitle {
+  animation: journeyFocus 900ms 290ms var(--ease) both;
+}
+.scene.arriving:not(.departing) .introcopy {
+  animation: desertin 800ms 510ms var(--ease) both;
+}
+@keyframes journeyPan {
+  from {
+    transform: translateX(calc(5% * var(--direction))) scale(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes journeyFocus {
+  from {
+    opacity: 0;
+    transform: translate(calc(6% * var(--direction)), 18px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

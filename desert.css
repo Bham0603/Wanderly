@@ -1,0 +1,573 @@
+.desert {
+  --earth: #271612;
+  --display: "Italiana", "Times New Roman", serif;
+  background: var(--earth);
+  color: #fff8f2;
+  position: relative;
+  overflow: clip;
+}
+.opening {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 450px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+}
+.horizon {
+  position: absolute;
+  inset: 0;
+  width: max(100%, 86svh);
+  height: 100%;
+  margin: auto;
+  background: url("/thar.webp") center/100% 100%;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.horizon:first-child:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#7c301942, transparent 27%, #ffb37b15);
+}
+.horizon.sand {
+  clip-path: polygon(
+    0 63.2%,
+    6% 61.4%,
+    12.5% 59.25%,
+    18.75% 56.95%,
+    20.3% 56.63%,
+    21.4% 56.64%,
+    25% 57.95%,
+    32% 60.65%,
+    38% 62.9%,
+    41% 63.55%,
+    45% 64.13%,
+    47% 64.1%,
+    50% 63.5%,
+    53.1% 62.45%,
+    54.69% 61.8%,
+    59.37% 59.18%,
+    62.5% 57.58%,
+    65.62% 56.2%,
+    67.2% 55.64%,
+    68.5% 55.64%,
+    70.3% 55.95%,
+    76.6% 57.82%,
+    82.8% 59.65%,
+    93.75% 62.87%,
+    100% 64.7%,
+    100% 100%,
+    0 100%
+  );
+  animation: sandrise 1.65s var(--ease) both;
+}
+.lettering {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.deserttitle {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  bottom: 41%;
+  animation: desertin 1.4s var(--ease) both;
+}
+.deserttitle span,
+.postcard span,
+.desertlinks button,
+.home .floating nav button {
+  font-size: clamp(11px, 0.9vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.deserttitle span {
+  background: #1c1511;
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 22px;
+  line-height: 1.2;
+  font-size: clamp(10px, 0.8vw, 13px);
+  margin-bottom: 1.7vw;
+}
+.deserttitle h1 {
+  font: 400 min(16.9vw, 26svh)/0.85 var(--display);
+  margin: 0;
+  letter-spacing: -0.055em;
+  padding-right: 0.08em;
+  color: #fff;
+  text-shadow: 0 2px 20px #b241130f;
+}
+.introcopy,
+.readon {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  color: #fff;
+}
+.introcopy {
+  top: 69%;
+  display: block;
+  text-align: center;
+  font: 400 clamp(14px, 1.15vw, 20px)/1.3 var(--sans);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px #281309b0;
+  animation: desertin 1.2s 0.32s var(--ease) both;
+  padding: 10px;
+}
+.introcopy svg {
+  vertical-align: middle;
+  width: 1em;
+  height: 1em;
+}
+.desert button:hover {
+  color: white;
+}
+.introcopy:hover svg,
+.postcard:hover svg,
+.weather button:hover svg {
+  transform: translate(3px, -3px);
+}
+.desert svg {
+  transition: transform 0.45s var(--ease);
+}
+.readon {
+  bottom: 4svh;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  background: #38201720;
+  backdrop-filter: blur(8px);
+}
+.readon:hover {
+  background: #38201760;
+}
+.passage {
+  position: relative;
+  isolation: isolate;
+  min-height: 115svh;
+  display: grid;
+  place-items: center;
+  padding: 23svh 0 27svh;
+}
+.walker {
+  position: absolute;
+  inset: -12svh 0 0;
+  background:
+    linear-gradient(180deg, transparent 40%, #27161233 60%, var(--earth) 99%),
+    url("/trekker.webp") center 50% / cover;
+  mask-image: linear-gradient(transparent, #000 9%);
+  z-index: -1;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.7vw;
+  width: min(58vw, 1060px);
+}
+.postcard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 0.8;
+  flex-direction: column;
+  color: white;
+  gap: 8px;
+  will-change: transform;
+}
+.postcard:nth-child(2) {
+  top: 10vh;
+}
+.postcard img,
+.postcard:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: scale 1.3s var(--ease);
+}
+.postcard:nth-child(2) img {
+  height: 235%;
+  top: -135%;
+  object-position: 69% 100%;
+  filter: saturate(0.7);
+}
+.postcard:before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(#20100d10, #1a0b0680 52%, #1a0905aa);
+}
+.postcard b {
+  font: 400 clamp(32px, 4.2vw, 84px)/1.1 var(--display);
+  letter-spacing: -0.06em;
+}
+.postcard svg {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+.postcard:hover img {
+  scale: 1.07;
+}
+.desert :is(h2) {
+  font: 400 clamp(64px, 7.7vw, 150px)/1.02 var(--display);
+  letter-spacing: -0.065em;
+}
+.desertrow {
+  display: grid;
+  grid-template-columns: 1fr 26%;
+  gap: 6%;
+  width: min(85%, 1580px);
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+.desertlinks {
+  display: flex;
+  flex-direction: column;
+}
+.desertlinks button {
+  color: #f8ede9;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid #fff2;
+  text-align: left;
+  min-height: 46px;
+}
+.desertlinks button:hover {
+  padding-left: 8px;
+}
+.desertlinks svg {
+  width: 16px;
+  height: 16px;
+}
+.desertlinks .readguide {
+  border: none;
+  color: #ffb48d;
+}
+.camel {
+  width: 100%;
+  margin-top: clamp(12px, 4vw, 72px);
+  mask-image: linear-gradient(black 93%, transparent);
+  pointer-events: none;
+}
+.camel img,
+.botanical img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fieldguide {
+  padding-top: 13svh;
+}
+.season {
+  min-height: 90svh;
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 6%;
+  align-items: center;
+  overflow: hidden;
+  padding-right: 7%;
+  position: relative;
+  margin-top: 8svh;
+}
+.botanical {
+  align-self: end;
+}
+.weather {
+  padding: 80px 0;
+}
+.weather > div {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12%;
+  margin: 44px 0 9vh;
+  font-size: clamp(15px, 1.15vw, 21px);
+  font-weight: 400;
+  line-height: 1.45;
+}
+.weather p {
+  margin: 0;
+}
+.weather p:last-child {
+  color: #ebdcd4;
+}
+.weather button {
+  height: 52px;
+  padding: 0 22px;
+  color: white;
+  border: 1px solid #fff6;
+  border-radius: 48px;
+  background: #ffffff09;
+}
+.weather button:hover {
+  background: #ffffff18;
+}
+.home:has(.desert) .quicksearch {
+  display: flex;
+}
+.home .floating:not(.expanded):not(.glass) {
+  text-shadow: 0 1px 9px #74311866;
+}
+.home .floating:not(.expanded):not(.glass) button {
+  text-shadow: inherit;
+}
+.home .floating:not(.expanded):not(.glass) .wordmark circle {
+  fill: currentColor;
+}
+.home .floating:not(.expanded):not(.glass) .navplan {
+  border-color: #fffb;
+}
+.home .navend {
+  gap: 10px;
+}
+.home .floating:not(.expanded) nav button {
+  font-size: 13px;
+}
+.home .cinema {
+  min-height: 0;
+  height: clamp(380px, 62svh, 760px);
+  margin: 100px auto 0;
+  border-radius: 26px;
+  width: min(87.5%, 1600px);
+  padding: 0 5% 70px;
+}
+.home .cinema .headline {
+  filter: none;
+  opacity: 1;
+}
+.home .cinema h2 {
+  color: white;
+  font-weight: 400;
+  line-height: 0.96;
+  font-size: clamp(44px, 6vw, 110px);
+  letter-spacing: -0.06em;
+  margin: 0 0 24px;
+}
+.home .cinema .filmfoot {
+  bottom: 28px;
+  width: 89%;
+}
+.home .cinema .down {
+  display: none;
+}
+.home .cinema .find {
+  height: 48px;
+}
+.home .catalog:before {
+  display: none;
+}
+@keyframes desertin {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes sandrise {
+  from {
+    transform: translate(-50%, 4%);
+  }
+}
+@media (max-width: 900px) {
+  .duo {
+    width: 78vw;
+    gap: 3vw;
+  }
+  .desertrow {
+    grid-template-columns: 1fr 34%;
+  }
+  .desert h2 {
+    font-size: 8vw;
+  }
+  .weather > div {
+    display: block;
+    margin: 26px 0;
+  }
+  .weather p + p {
+    margin-top: 20px;
+  }
+  .season {
+    min-height: 70svh;
+  }
+}
+@media (max-width: 699px) {
+  .home .navend {
+    gap: 0;
+  }
+  .home .floating .quicksearch {
+    width: 36px;
+  }
+  .deserttitle h1 {
+    font-size: 20.5vw;
+  }
+  .deserttitle {
+    bottom: 44.5%;
+  }
+  .deserttitle span {
+    margin-bottom: 22px;
+  }
+  .horizon {
+    width: 135%;
+  }
+  .introcopy {
+    top: 66%;
+    font-size: 14px;
+  }
+  .passage {
+    min-height: 88svh;
+    padding-block: 17svh 21svh;
+  }
+  .duo {
+    width: 91vw;
+    gap: 3vw;
+  }
+  .postcard {
+    aspect-ratio: 0.62;
+  }
+  .postcard b {
+    font-size: 7vw;
+  }
+  .postcard svg {
+    bottom: 12px;
+    right: 12px;
+    width: 16px;
+  }
+  .postcard span {
+    font-size: 10px;
+  }
+  .desertrow {
+    display: block;
+    width: 87%;
+  }
+  .desert h2 {
+    font-size: 12.5vw;
+  }
+  .desertlinks {
+    margin-top: 32px;
+  }
+  .camel {
+    width: 127%;
+    margin-left: -15%;
+    margin-top: 6vh;
+  }
+  .season {
+    display: block;
+    min-height: 0;
+    padding: 0 6% 0 34%;
+    margin-top: 10svh;
+  }
+  .botanical {
+    position: absolute;
+    left: -33%;
+    bottom: 0;
+    width: 72%;
+  }
+  .weather {
+    padding: 50px 0 70px;
+  }
+  .weather h2 {
+    font-size: 11vw;
+  }
+  .weather button {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+  .home .cinema {
+    margin-top: 64px;
+    width: calc(100% - 36px);
+    height: 480px;
+  }
+  .home .cinema .filmfoot {
+    width: 92%;
+  }
+  .home .cinema .motion {
+    width: 30px;
+  }
+  .home .cinema .location {
+    font-size: 14px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .deserttitle h1 {
+    font-size: min(16vw, 112px);
+  }
+  .deserttitle span {
+    margin-bottom: 10px;
+  }
+  .readon {
+    bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desert * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.home.reading .floating.glass:not(.expanded) {
+  color: white;
+  background: linear-gradient(#34181052, #2f190f35);
+  box-shadow: inset 0 0 0 1px #fff2;
+  backdrop-filter: blur(18px);
+}
+.home.reading .floating.glass:not(.expanded) .navplan {
+  background: transparent;
+  border-color: #fff9;
+}
+.home.reading .floating:not(.expanded) .wordmark circle {
+  fill: white;
+}
+.revealtext > * {
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 0.75s,
+    transform 1.05s var(--ease);
+}
+.revealtext.inview > *,
+.revealtext:focus-within > * {
+  opacity: 1;
+  transform: none;
+}
+.revealtext > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+.revealtext > :nth-child(3) {
+  transition-delay: 0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revealtext > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 700px) and (max-aspect-ratio: 1/1) {
+  .deserttitle {
+    bottom: 44%;
+  }
+}
+@media (max-width: 699px) {
+  .home .floating.expanded nav button {
+    font: 500 16px var(--sans);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .home .cinema .motion {
+    width: 36px;
+  }
+  .home .cinema .filmcontrols button {
+    width: 38px;
+    height: 38px;
+  }
+}

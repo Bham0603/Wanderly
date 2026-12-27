@@ -1,0 +1,939 @@
+import Journey from "./Journey";
+import { stories, initialStory } from "./stories";
+const Mussoorie = React.lazy(() => import("./Mussoorie.jsx"));
+import { stops as mappedStops } from "./stopData";
+import React, { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Compass,
+  Globe,
+  Heart,
+  Map,
+  Plus,
+  MapPin,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  LayoutGrid,
+  Mountain,
+  TreePalm,
+  Landmark,
+  Trees,
+  Building2,
+  Flower2,
+  X,
+  Trash2,
+} from "lucide-react";
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-500.css";
+import "@fontsource/dm-sans/latin-600.css";
+import "@fontsource/dm-sans/latin-700.css";
+import "@fontsource/playfair-display/latin-600.css";
+
+import "./style.css";
+import { Cinema, Navigation, Finder } from "./Home";
+import "./home.css";
+import "./pages.css";
+import { places } from "./places";
+
+const categories = {
+  All: LayoutGrid,
+  Mountains: Mountain,
+  Beaches: TreePalm,
+  Heritage: Landmark,
+  Nature: Trees,
+  Cities: Building2,
+  Spiritual: Flower2,
+};
+const tabs = {
+  Explore: Compass,
+  "India map": Globe,
+  "My trips": Map,
+  Saved: Heart,
+};
+const currency = (n) =>
+  "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const format = (date, offset = 0) =>
+  new Date(Date.parse(date) + offset * 86400000).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+import {
+  Atlas,
+  Guide,
+  More,
+  entries,
+  match,
+  clean,
+  localGuide,
+  nearby,
+} from "./Discovery";
+function useStored(key) {
+  const [items, set] = useState(() =>
+    JSON.parse(localStorage.getItem(key) || "[]"),
+  );
+  useEffect(() => localStorage.setItem(key, JSON.stringify(items)), [items]);
+  return [items, set];
+}
+function Modal({ children, close }) {
+  const ref = useRef();
+  React.useLayoutEffect(() => {
+    ref.current.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === ref.current) close();
+      }}
+    >
+      <article>
+        <button aria-label="Close" className="circle close" onClick={close}>
+          <X />
+        </button>
+        <React.Suspense
+          fallback={
+            <div className="pad" role="status">
+              Loading map…
+            </div>
+          }
+        >
+          {children}
+        </React.Suspense>
+      </article>
+    </dialog>
+  );
+}
+const deepLink = places.find(
+  (p) =>
+    p.name.toLowerCase() ===
+    clean(new URLSearchParams(location.search).get("place") || ""),
+);
+function App() {
+  const [story, changeStory] = useState(initialStory);
+  function selectStory(name) {
+    changeStory(name);
+    navigate("Explore");
+  }
+  const [saved, save] = useStored("wanderly.saved"),
+    [trips, setTrips] = useStored("wanderly.trips");
+  const [tab, setTab] = useState("Explore"),
+    [category, filter] = useState("All"),
+    [all, expand] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          if (e.isIntersecting) {
+            e.target.classList.add("arrived");
+            observer.unobserve(e.target);
+          }
+      },
+      { threshold: 0 },
+    );
+    document
+      .querySelectorAll(
+        ".home .gallery>.title,.home .grid,.home .atlas,.home .continue",
+      )
+      .forEach((el) => {
+        el.classList.add("enter");
+        observer.observe(el);
+      });
+    return () => observer.disconnect();
+  }, [tab]);
+  const [query, type] = useState(""),
+    [term, search] = useState(""),
+    [slide, show] = useState(0);
+  const [start, setStart] = useState(""),
+    [end, setEnd] = useState(""),
+    [people, count] = useState(1);
+  const [modal, setModal] = useState(deepLink ? "details" : ""),
+    [place, pick] = useState(deepLink),
+    [active, select] = useState(null);
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (story !== "Jaisalmer") url.searchParams.set("story", story);
+    else url.searchParams.delete("story");
+    if (modal === "details" && place && !place.local)
+      url.searchParams.set("place", place.name);
+    else url.searchParams.delete("place");
+    if (url.href !== location.href) history.replaceState(null, "", url);
+  }, [modal, place, story]);
+  const explore = tab === "Explore",
+    mine = tab === "My trips";
+  const results = places.filter(
+    (p) =>
+      (explore || saved.includes(p.id)) &&
+      match(p, term) &&
+      (category === "All" || p.tags.includes(category)),
+  );
+  const latest = trips.reduce(
+    (last, t) =>
+      !last || (t.modified || t.id) > (last.modified || last.id) ? t : last,
+    null,
+  );
+  function navigate(t) {
+    setTab(t);
+    filter("All");
+    search("");
+    type("");
+    expand(false);
+    setModal("");
+
+    window.scrollTo(0, 0);
+  }
+  function details(p) {
+    if (p.id != null) {
+      const previous = JSON.parse(
+        localStorage.getItem("wanderly.recent") || "[]",
+      );
+      localStorage.setItem(
+        "wanderly.recent",
+        JSON.stringify(
+          [p.id, ...previous.filter((i) => i !== p.id)].slice(0, 4),
+        ),
+      );
+    }
+    pick(p);
+    setModal("details");
+  }
+  const [stops, setStops] = useState([]);
+  const towns = nearby(query);
+  const [settings, setSettings] = useState();
+  function plan(p, selected = [], routeSettings) {
+    setSettings(routeSettings);
+    setStops(selected);
+    pick(p);
+    setModal("plan");
+  }
+  function edit(id) {
+    select(id);
+    setModal("edit");
+  }
+  function submit(e) {
+    e.preventDefault();
+
+    search(query.trim());
+    expand(true);
+    filter("All");
+    const found = places.filter((p) => match(p, query));
+    const exact = found.find((p) => p.name.toLowerCase() === clean(query));
+    if (exact) details(exact);
+    else if (towns.length && towns[0].name.toLowerCase() === clean(query))
+      details(localGuide(towns[0]));
+    else if (found.length === 0 && towns.length === 1)
+      details(localGuide(towns[0]));
+    else if (found.length === 1) details(found[0]);
+    else {
+      setModal("");
+      requestAnimationFrame(() =>
+        document.querySelector(".catalog").scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        }),
+      );
+    }
+  }
+  const days =
+    start && end ? (Date.parse(end) - Date.parse(start)) / 86400000 + 1 : 3;
+  function heart(p) {
+    const liked = saved.includes(p.id);
+    return (
+      <button
+        className={"circle fav " + (liked ? "liked" : "")}
+        aria-label={(liked ? "Unsave " : "Save ") + p.name}
+        onClick={() =>
+          save(liked ? saved.filter((i) => i !== p.id) : [...saved, p.id])
+        }
+      >
+        <Heart fill={liked ? "currentColor" : "none"} />
+      </button>
+    );
+  }
+  return (
+    <div className={explore ? "home" : "innerpage"}>
+      {!explore && (
+        <div
+          aria-hidden="true"
+          key={tab}
+          className="panorama"
+          style={{
+            "--photo":
+              "url(" +
+              (mine
+                ? "/scene-2.webp"
+                : tab === "Saved"
+                  ? "/scene-3.webp"
+                  : "/9.webp") +
+              ")",
+          }}
+        />
+      )}
+      <Navigation
+        tab={tab}
+        tabs={tabs}
+        navigate={navigate}
+        search={() => setModal("search")}
+        plan={() =>
+          plan(
+            places.find((p) => p.name.toLowerCase() === clean(query)) ||
+              (towns.length && towns[0].name.toLowerCase() === clean(query)
+                ? localGuide(towns[0])
+                : null),
+          )
+        }
+      />
+      {explore && (
+        <Journey
+          name={story}
+          selectStory={selectStory}
+          advanceStory={changeStory}
+          details={details}
+          plan={plan}
+          blocked={!!modal}
+        />
+      )}{" "}
+      {tab === "India map" ? (
+        <Atlas details={details} />
+      ) : (
+        <main key={tab} className={explore ? "catalog" : "wrap collection"}>
+          <div className={explore ? "wrap gallery" : ""}>
+            <div className="row title">
+              <h2>
+                {mine
+                  ? "My trips"
+                  : !explore
+                    ? "Saved destinations"
+                    : term
+                      ? "Results for “" + term + "”"
+                      : all
+                        ? "All destinations"
+                        : "Popular destinations"}
+              </h2>
+              {explore && (
+                <button
+                  className="link"
+                  onClick={() => {
+                    if (term) {
+                      search("");
+                      type("");
+                      expand(false);
+                    } else expand(!all);
+                    filter("All");
+                  }}
+                >
+                  {term ? "Clear search" : all ? "Show less" : "View all"}
+                  <ArrowRight />
+                </button>
+              )}
+            </div>
+            {!mine && (explore || saved.length > 0) && (
+              <>
+                <div className="filters">
+                  {Object.entries(categories).map(([name, Icon]) => (
+                    <button
+                      key={name}
+                      onClick={() => filter(name)}
+                      aria-pressed={category === name}
+                      className={category === name ? "primary" : ""}
+                    >
+                      <Icon />
+                      {name}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid" key={explore ? "explore" : category}>
+                  {results
+                    .slice(
+                      0,
+                      all || !explore || category !== "All" ? undefined : 4,
+                    )
+                    .map((p) => (
+                      <div className="card" key={p.id}>
+                        <button onClick={() => details(p)}>
+                          <img loading="lazy" src={p.image} alt="" />
+                          <span>
+                            <strong>{p.name}</strong>
+                            <MapPin />
+                            {p.state}
+                          </span>
+                        </button>
+                        {heart(p)}
+                      </div>
+                    ))}
+                </div>
+                {explore &&
+                  term &&
+                  nearby(term).map((t) => (
+                    <button
+                      className="trip row"
+                      key={t.name + t.state}
+                      onClick={() => details(localGuide(t))}
+                    >
+                      <MapPin />
+                      {t.name}, {t.state}
+                      <ChevronRight />
+                    </button>
+                  ))}
+                {explore && term && !results.length && !nearby(term).length && (
+                  <More name={term} />
+                )}
+                {!results.length && !nearby(term).length && (
+                  <p className="emptytext">
+                    {!explore && !saved.length
+                      ? "Tap a heart to save a destination here."
+                      : "No matching destinations. Try another search or category."}
+                  </p>
+                )}
+              </>
+            )}
+            {!mine && !explore && !saved.length && (
+              <Empty
+                action={() => navigate("Explore")}
+                details={details}
+                heart={heart}
+              />
+            )}
+            {mine &&
+              (!trips.length ? (
+                <Empty
+                  mine
+                  action={() => plan(null)}
+                  details={details}
+                  heart={heart}
+                />
+              ) : (
+                <div className="journeys">
+                  {trips.map((t) => (
+                    <button
+                      key={t.id}
+                      className="trip row"
+                      onClick={() => edit(t.id)}
+                    >
+                      <img src={(t.guide || places[t.dest]).image} alt="" />
+                      <span>
+                        {(t.guide || places[t.dest]).name}
+                        <small>
+                          {t.start || "Flexible dates"} · {t.days} days ·{" "}
+                          {currency(t.budget)} budget
+                        </small>
+                      </span>
+                      <span className="tripbalance">
+                        {currency(
+                          t.budget -
+                            t.items
+                              .filter((i) => i.paid)
+                              .reduce((sum, i) => sum + i.cost, 0),
+                        )}
+                        <small>Unspent budget</small>
+                      </span>
+                      <ChevronRight />
+                    </button>
+                  ))}
+                </div>
+              ))}
+          </div>
+          {explore && (
+            <>
+              {explore && (
+                <Cinema
+                  slide={slide}
+                  show={show}
+                  search={() => setModal("search")}
+                  details={details}
+                />
+              )}
+              <Atlas details={details} embedded />
+              <section className="continue wrap">
+                <div>
+                  <h2>{latest ? "Continue your trip" : "Where to next?"}</h2>
+                  {latest && (
+                    <p>
+                      {(latest.guide || places[latest.dest]).name} ·{" "}
+                      {latest.start || "Flexible dates"} ·{" "}
+                      {currency(
+                        latest.budget -
+                          latest.items.reduce(
+                            (sum, x) => sum + (x.paid ? x.cost : 0),
+                            0,
+                          ),
+                      )}{" "}
+                      left
+                    </p>
+                  )}
+                </div>
+                <button
+                  className="primary"
+                  onClick={() => (latest ? edit(latest.id) : plan(null))}
+                >
+                  {latest ? "Continue trip" : "Plan your first trip"}{" "}
+                  <ArrowRight />
+                </button>
+              </section>
+              <footer className="wrap">
+                <b>Wanderly</b>
+                <a href="https://commons.wikimedia.org/wiki/File:Jaisalmer_fort_at_night_(cropped).jpg">
+                  Jaisalmer Fort · CC0
+                </a>
+                <a href="https://www.geonames.org/">GeoNames</a>
+                <a href="https://www.openstreetmap.org/copyright">
+                  OpenStreetMap
+                </a>
+              </footer>
+            </>
+          )}
+        </main>
+      )}
+      {modal && (
+        <Modal key={modal} close={() => setModal("")}>
+          {modal === "search" && (
+            <Finder
+              {...{
+                query,
+                type,
+                start,
+                setStart,
+                end,
+                setEnd,
+                people,
+                count,
+                submit,
+                details,
+                navigate,
+              }}
+            />
+          )}
+          {modal === "details" && (
+            <>
+              {place.name === "Mussoorie" ? (
+                <Mussoorie
+                  place={place}
+                  rows={entries(place)}
+                  plan={plan}
+                  heart={heart(place)}
+                  story={() => selectStory(place.name)}
+                />
+              ) : (
+                <>
+                  {!place.local && heart(place)}
+                  <Guide
+                    place={place}
+                    plan={plan}
+                    story={
+                      !place.local && stories[place.name]
+                        ? () => selectStory(place.name)
+                        : null
+                    }
+                  />
+                </>
+              )}
+            </>
+          )}
+          {modal === "plan" && (
+            <form
+              className="pad"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const data = Object.fromEntries(new FormData(e.target));
+                const t = {
+                  ...data,
+                  id: Date.now(),
+                  guide: place?.local ? place : undefined,
+                  routes: { 1: settings },
+                  items: stops.map((name, i) => ({
+                    name,
+                    day: 1,
+                    paid: false,
+                    cost: 0,
+                    id: i + 1,
+                  })),
+                };
+                setTrips([t, ...trips]);
+                edit(t.id);
+              }}
+            >
+              <h2>Plan a trip</h2>
+              {stops.length > 0 && (
+                <small>
+                  Selected stops start on day 1. Move them to other days in your
+                  itinerary.
+                </small>
+              )}
+              <label>
+                Destination
+                <select name="dest" required defaultValue={place?.id ?? ""}>
+                  {place?.local && <option value="local">{place.name}</option>}
+                  <option value="">Choose a destination</option>
+                  {places
+                    .filter(
+                      (p) =>
+                        !place?.local && (!stops.length || p.id === place.id),
+                    )
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}, {p.state}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <div className="row">
+                <label>
+                  Start date (optional)
+                  <input type="date" name="start" defaultValue={start} />
+                </label>
+                <label>
+                  Days
+                  <input
+                    required
+                    type="number"
+                    name="days"
+                    max="365"
+                    min="1"
+                    defaultValue={days}
+                  />
+                </label>
+              </div>
+              <div className="row">
+                <label>
+                  Travellers
+                  <input
+                    required
+                    name="people"
+                    type="number"
+                    min="1"
+                    defaultValue={people}
+                  />
+                </label>
+                <label>
+                  Total budget (₹)
+                  <input
+                    required
+                    name="budget"
+                    type="number"
+                    min="0"
+                    placeholder="e.g. 20000"
+                  />
+                </label>
+              </div>
+              <button className="primary wide">
+                Create itinerary
+                <ArrowRight />
+              </button>
+            </form>
+          )}
+          {modal === "edit" && (
+            <Planner
+              trip={trips.find((t) => t.id === active)}
+              update={(trip) =>
+                setTrips(
+                  trips.map((t) =>
+                    t.id === active ? { ...trip, modified: Date.now() } : t,
+                  ),
+                )
+              }
+              remove={() => {
+                setTrips(trips.filter((t) => t.id !== active));
+                navigate("My trips");
+              }}
+            />
+          )}
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function Empty({ mine, action, details, heart }) {
+  return (
+    <div className="empty">
+      <section>
+        <div>
+          {mine ? <Map /> : <Heart />}
+          <h3>{mine ? "Plan your first trip" : "Save a place for later"}</h3>
+          <p>
+            {mine
+              ? "Choose a destination, build your itinerary and track spending as you go."
+              : "Tap the heart on a destination to keep its guide here."}
+          </p>
+        </div>
+        <button className="primary" onClick={action}>
+          {mine ? "Create a trip" : "Explore destinations"}
+          <ArrowRight />
+        </button>
+      </section>
+      <h3>Places to explore</h3>
+      <div className="grid">
+        {[10, 4, 1, 2].map((id) => {
+          const p = places[id];
+          return (
+            <div key={id} className="card">
+              <button onClick={() => details(p)}>
+                <img src={p.image} alt="" />
+                <span>
+                  <strong>{p.name}</strong>
+                  <MapPin />
+                  {p.state}
+                </span>
+              </button>
+              {heart(p)}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function Planner({ trip: t, update, remove }) {
+  const [preview, view] = useState(false);
+  const [day, setDay] = useState(1),
+    [name, setName] = useState("");
+  const p = t.guide || places[t.dest],
+    total = t.items.reduce((s, i) => s + i.cost, 0),
+    spent = t.items.reduce((s, i) => s + (i.paid ? i.cost : 0), 0);
+  const today = t.items.filter((i) => i.day === day);
+  if (preview)
+    return (
+      <Mussoorie
+        place={p}
+        rows={entries(p)}
+        day={day}
+        initial={today.map((i) => i.name)}
+        settings={t.routes?.[day]}
+        back={() => view(false)}
+        plan={(_, names, options) => {
+          const mapNames = new Set(mappedStops.map((s) => s.name));
+          const existing = today.filter((i) => mapNames.has(i.name));
+          const removed = existing.filter((i) => !names.includes(i.name));
+          if (
+            removed.length &&
+            !confirm(
+              "Remove " +
+                removed.length +
+                " deselected stop(s) and their costs from this day?",
+            )
+          )
+            return;
+          const updated = names.map(
+            (name, index) =>
+              existing.find((i) => i.name === name) || {
+                name,
+                day,
+                cost: 0,
+                paid: false,
+                id: Date.now() + index,
+              },
+          );
+          update({
+            ...t,
+            routes: { ...t.routes, [day]: options },
+            items: [
+              ...t.items.filter((i) => !existing.includes(i)),
+              ...updated,
+            ],
+          });
+          view(false);
+        }}
+      />
+    );
+  function change(item, props) {
+    update({
+      ...t,
+      items: t.items.map((i) => (i === item ? { ...i, ...props } : i)),
+    });
+  }
+  return (
+    <div className="pad planner">
+      <div
+        className="planhead"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg,#091c16c9,#132d222b),url(" + p.image + ")",
+        }}
+      >
+        <h2>{p.name}</h2>
+        <p>
+          {t.days} days · {t.people} traveller{t.people > 1 ? "s" : ""} · Saved
+          on this browser
+        </p>
+      </div>
+      <div className="budget">
+        <div className="row">
+          Budget (₹)
+          <input
+            aria-label="Budget"
+            type="number"
+            min="0"
+            value={t.budget}
+            onChange={(e) =>
+              update({
+                ...t,
+                budget:
+                  e.target.value === "" ? "" : Math.max(0, e.target.value),
+              })
+            }
+          />
+        </div>
+        <div className="meter" aria-hidden="true">
+          <span
+            style={{
+              width: Math.min(100, (total / Math.max(1, t.budget)) * 100) + "%",
+            }}
+          />
+          <span
+            style={{
+              width: Math.min(100, (spent / Math.max(1, t.budget)) * 100) + "%",
+            }}
+          />
+        </div>
+        Planned {currency(total)} · Spent {currency(spent)}
+        {t.people > 1 && (
+          <small>{currency(total / t.people)} planned per person</small>
+        )}
+        <strong style={{ color: total > t.budget ? "#af4119" : "inherit" }}>
+          {currency(Math.abs(t.budget - total))}{" "}
+          {total > t.budget ? "over budget" : "left to plan"}
+        </strong>
+      </div>
+      <div className="row daybar">
+        <button
+          aria-label="Previous day"
+          disabled={day === 1}
+          onClick={() => setDay(day - 1)}
+        >
+          <ChevronLeft />
+        </button>
+        <b key={day}>
+          Day {day}
+          {t.start && " · " + format(t.start, day - 1)}
+        </b>
+        <button
+          aria-label="Next day"
+          disabled={day >= t.days}
+          onClick={() => setDay(day + 1)}
+        >
+          <ChevronRight />
+        </button>
+      </div>
+      {p.name === "Mussoorie" && (
+        <button className="review dayroute" onClick={() => view(true)}>
+          <MapPin />
+          Day {day} map &amp; route
+          <ArrowRight />
+        </button>
+      )}
+      {t.items
+        .filter((i) => i.day === day)
+        .map((i) => (
+          <div className="line item" key={i.id}>
+            <label>
+              <input
+                type="checkbox"
+                checked={i.paid}
+                onChange={() => change(i, { paid: !i.paid })}
+              />
+              Paid
+            </label>
+            <span>
+              {i.name}
+              {t.days > 1 && (
+                <select
+                  aria-label={"Move " + i.name}
+                  value={i.day}
+                  onChange={(e) => change(i, { day: +e.target.value })}
+                >
+                  {Array.from({ length: +t.days }, (_, i) => (
+                    <option value={i + 1} key={i}>
+                      Day {i + 1}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </span>
+            ₹
+            <input
+              aria-label="Cost"
+              type="number"
+              min="0"
+              value={i.cost || ""}
+              placeholder="0"
+              onChange={(e) =>
+                change(i, { cost: Math.max(0, +e.target.value) })
+              }
+            />
+            <button
+              aria-label="Remove activity"
+              onClick={() =>
+                update({ ...t, items: t.items.filter((x) => x !== i) })
+              }
+            >
+              <X />
+            </button>
+          </div>
+        ))}
+      <form
+        className="row add"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!name.trim()) return;
+          update({
+            ...t,
+            items: [
+              ...t.items,
+              {
+                id: Date.now(),
+                name,
+                day,
+                cost: +e.target.cost.value,
+                paid: false,
+              },
+            ],
+          });
+          setName("");
+          e.target.reset();
+        }}
+      >
+        <input
+          required
+          placeholder="Activity or expense"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <input
+          type="number"
+          name="cost"
+          min="0"
+          step="0.01"
+          placeholder="₹ Cost"
+        />
+        <button aria-label="Add activity" className="primary">
+          <Plus />
+        </button>
+      </form>
+      <small>Suggestions for {p.name}</small>
+      <div className="ideas">
+        {entries(p).map(([, a]) => (
+          <button key={a} onClick={() => setName(a)}>
+            {a}
+          </button>
+        ))}
+      </div>
+      <button
+        className="delete"
+        onClick={() => {
+          if (confirm("Delete this trip and all its expenses?")) remove();
+        }}
+      >
+        <Trash2 />
+        Delete trip
+      </button>
+    </div>
+  );
+}
+createRoot(document.querySelector("#root")).render(<App />);

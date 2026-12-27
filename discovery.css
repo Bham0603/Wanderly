@@ -1,0 +1,283 @@
+.atlas .row {
+  flex-wrap: wrap;
+}
+.finder {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 14px 20px;
+  width: min(100%, 340px);
+  color: var(--teal);
+}
+.finder input {
+  border: 0;
+  outline: none;
+  flex: 1;
+}
+.finder .popover {
+  z-index: 3;
+  top: 108%;
+  width: 100%;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+  margin: 30px 0 18px;
+}
+.mapbox,
+.feature {
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+.mapbox {
+  background:
+    radial-gradient(#c6ddd680 1px, transparent 1px) 0 0/16px 16px,
+    #eff8f5;
+  display: grid;
+  place-items: center;
+}
+.mapbox select {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  max-width: 43%;
+  border-radius: 30px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.mapbox b {
+  position: absolute;
+  left: 18px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--teal);
+  max-width: 60%;
+  pointer-events: none;
+}
+.mapbox .india {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  padding: 14px;
+}
+.india path {
+  fill: #90cabc;
+  stroke: white;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 0.16s;
+}
+.india path:nth-child(3n) {
+  fill: #65b4a7;
+}
+.india path:nth-child(3n + 1) {
+  fill: #abd7c3;
+}
+.india path:hover,
+.india path:focus-visible {
+  fill: var(--teal);
+}
+.india path[aria-pressed="true"] {
+  fill: #ee6b36;
+}
+.photo {
+  height: 190px;
+  position: relative;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo h2 {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  background: linear-gradient(transparent, #071b21ad);
+  display: flex;
+  align-items: end;
+  color: white;
+  font-size: 34px;
+}
+.inside {
+  padding: 12px 26px 24px;
+}
+.inside .ideas {
+  margin-bottom: 8px;
+}
+.inside .line {
+  padding: 11px 0;
+}
+.inside .wide {
+  margin-top: 18px;
+}
+.guide {
+  padding: 22px 30px 0;
+}
+.guide p {
+  font-size: 14px;
+  color: #5f7070;
+}
+.guide .ideas {
+  margin-bottom: 0;
+}
+.stop a {
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+}
+.stop small {
+  color: var(--teal);
+  font-weight: 600;
+  margin: 0 0 3px;
+}
+.stop span {
+  display: block;
+  font-size: 14px;
+  color: #5b6d6a;
+  font-weight: 400;
+  margin-top: 5px;
+}
+.stop button {
+  border-radius: 50%;
+  background: #eaf5f1;
+  color: var(--teal);
+  width: 34px;
+  height: 34px;
+}
+.stop button[aria-pressed="true"] {
+  color: white;
+  background: var(--teal);
+}
+.stop svg {
+  vertical-align: middle;
+}
+.sticky {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 12px 0 18px;
+}
+.sticky .wide {
+  margin: 0;
+}
+.more {
+  margin: 18px 0;
+}
+.more a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin: 8px 14px 0 0;
+  color: var(--teal);
+  font-size: 14px;
+}
+.more a svg {
+  width: 14px;
+  height: 14px;
+}
+.item span select {
+  width: auto;
+  font-size: 12px;
+  padding: 4px;
+}
+@media (max-width: 960px) {
+  nav {
+    gap: 14px;
+    margin: 0;
+  }
+  nav button {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .inside {
+    padding: 8px 18px 16px;
+  }
+}
+@media (max-width: 800px) {
+  nav button svg {
+    display: none;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .mapbox .india {
+    padding: 22px 5px 30px;
+    max-height: 440px;
+  }
+  .photo {
+    height: 144px;
+  }
+  .finder {
+    width: 100%;
+  }
+  .guide {
+    padding: 20px 18px 0;
+  }
+  .mapbox select {
+    font-size: 12px;
+    padding: 8px;
+    right: 8px;
+    top: 6px;
+  }
+  .mapbox b {
+    font-size: 12px;
+    bottom: 6px;
+  }
+  .atlas.wrap {
+    padding-top: 22px;
+  }
+  .split {
+    margin-top: 18px;
+  }
+  .atlas h2 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 760px) {
+  .search .popover.where {
+    top: 102%;
+    max-height: 235px;
+  }
+}
+.towns {
+  font-size: 14px;
+  color: var(--teal);
+  text-overflow: ellipsis;
+}
+.atlas .feature {
+  min-width: 0;
+}
+.india path[aria-pressed="true"] {
+  fill: #ee6b36 !important;
+}
+.india path:focus-visible {
+  outline: none;
+  stroke: #154e44;
+}
+.india
+  path:is(
+    [aria-label="Chandigarh"],
+    [aria-label="Delhi"],
+    [aria-label="Puducherry"],
+    [aria-label="Lakshadweep"]
+  ) {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+.atlas > small a {
+  color: var(--teal);
+}

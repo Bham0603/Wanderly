@@ -1,0 +1,787 @@
+dialog:has(.mus) {
+  width: min(1180px, 96vw);
+  max-height: 95dvh;
+  overflow: hidden;
+}
+.mus {
+  display: flex;
+  flex-direction: column;
+  height: min(820px, 92dvh);
+  color: #173432;
+}
+.mushead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 110px 16px 24px;
+  border-bottom: 1px solid #dde5df;
+}
+.mushead h2 {
+  font-size: 32px;
+}
+.mushead span {
+  color: #61726c;
+  font-size: 14px;
+}
+dialog .mus .fav {
+  left: auto;
+  right: 62px;
+}
+.musbody {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  min-height: 0;
+  flex: 1;
+}
+.canvas {
+  position: relative;
+  isolation: isolate;
+  background: #dfeee1;
+}
+.roadmap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #e5efe8;
+}
+.roadmap .leaflet-overlay-pane svg {
+  width: revert;
+  height: revert;
+  stroke-width: revert;
+}
+.roadmap .leaflet-control-attribution {
+  font-size: 10px;
+}
+.pin span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px #102c3955;
+}
+.pin b {
+  transform: rotate(45deg);
+  font: 700 13px "DM Sans";
+}
+.pin.hot span,
+.pin:hover span {
+  scale: 1.25;
+  outline: 3px solid #ffab56;
+}
+.fit,
+.pinlabel {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 10px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #102c3930;
+}
+.pinlabel {
+  left: 14px;
+  right: auto;
+  max-width: 74%;
+  font-size: 14px;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.modes,
+.chips,
+.routeSettings,
+.facts,
+.facts span,
+.transfer,
+.suggest div,
+.selectplace {
+  display: flex;
+  align-items: center;
+}
+.modes button {
+  flex: 1;
+  border-bottom: 2px solid #e1eae4;
+  color: #586762;
+  padding: 16px 2px;
+}
+.modes .on {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.chips {
+  gap: 6px;
+  overflow: auto;
+  padding: 14px 16px;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+.chips button,
+.suggest button {
+  font-size: 13px;
+  border: 1px solid #dbe5df;
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+.chips .on {
+  background: var(--teal);
+  color: white;
+}
+.stoplist {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.suggest,
+.summary {
+  margin: 0 16px 10px;
+  background: #ecf6f1;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.suggest div {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.suggest button {
+  background: white;
+  padding: 6px 10px;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--teal);
+}
+.mus .suggest svg,
+.mus .transfer svg,
+.mus .facts svg {
+  width: 15px;
+  height: 15px;
+}
+.placeinfo {
+  border-bottom: 1px solid #dfe8e5;
+  padding: 16px 20px;
+}
+.picked {
+  background: #fff7ed;
+}
+.mus .selectplace {
+  height: auto;
+  width: auto;
+  flex: 1;
+  justify-content: start;
+  border-radius: 0;
+  text-align: left;
+  background: none;
+  color: #173432;
+  font-size: 17px;
+}
+.mus .selectplace b {
+  color: white;
+  font-size: 13px;
+  padding: 6px;
+  border-radius: 50%;
+  text-align: center;
+  min-width: 30px;
+}
+.mus .selectplace small {
+  font-size: 12px;
+  margin: 0 0 2px;
+}
+.facts {
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: #285e52;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.facts span {
+  gap: 6px;
+}
+.placeinfo p,
+.summary small,
+.fineprint {
+  font-size: 13px;
+  color: #576a66;
+  line-height: 1.5;
+  margin: 7px 0;
+}
+.placeinfo a,
+.transfer,
+.review,
+.summary button {
+  font-size: 13px;
+  color: var(--teal);
+  text-decoration: none;
+  margin-right: 14px;
+  font-weight: 600;
+}
+.fineprint {
+  padding: 8px 20px;
+}
+.musfoot {
+  padding: 12px 18px;
+  box-shadow: 0 -4px 14px #1633320a;
+}
+.musfoot button {
+  width: 100%;
+}
+.review {
+  margin: 0 0 10px;
+}
+.routeSettings {
+  gap: 10px;
+  padding: 14px 16px;
+  align-items: end;
+}
+.routeSettings label {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+.routeSettings label:first-child {
+  flex: 1;
+}
+.routeSettings select {
+  padding: 8px;
+  font-size: 14px;
+}
+.transfer {
+  margin: 0;
+  gap: 8px;
+  background: #f0f6f7;
+  padding: 10px 20px;
+}
+.mus strong {
+  display: block;
+  color: #a3461b;
+  font-size: 13px;
+  margin-top: 6px;
+}
+@media (max-width: 920px) {
+  .musbody {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .chips button {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 740px) {
+  .mus {
+    height: 94dvh;
+  }
+  .musbody {
+    display: flex;
+    flex-direction: column;
+  }
+  .canvas {
+    height: 30%;
+    min-height: 135px;
+  }
+  .sidebar {
+    flex: 1;
+  }
+  .mushead {
+    padding: 12px 14px;
+  }
+  .mushead h2 {
+    font-size: 24px;
+  }
+  .mushead span {
+    display: none;
+  }
+  dialog .mus .fav {
+    right: 52px;
+  }
+  .modes button {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  .chips,
+  .routeSettings {
+    padding: 9px;
+    gap: 4px;
+  }
+  .chips button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .musfoot {
+    padding: 8px 12px;
+  }
+  .musfoot .primary {
+    padding: 10px;
+  }
+  .placeinfo {
+    padding: 12px 14px;
+  }
+  .suggest,
+  .summary {
+    margin: 0 10px 6px;
+    padding: 10px;
+  }
+  .mus .selectplace {
+    font-size: 16px;
+  }
+  .roadmap .leaflet-control-attribution {
+    font-size: 9px;
+  }
+}
+.mus .selectplace span {
+  font-size: 17px;
+  font-weight: 700;
+  color: #173432;
+  margin: 0;
+}
+.mus .facts span {
+  display: flex;
+  color: #295d52;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 500;
+}
+.east {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 13px;
+  background: white;
+  padding: 9px 12px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px #102c3933;
+}
+.dayroute {
+  display: flex;
+  margin: 12px auto;
+  font-size: 15px;
+  padding: 10px;
+  background: #ecf6f1;
+  border-radius: 24px;
+  width: 100%;
+}
+.backtrip {
+  color: var(--teal);
+  font-size: 14px;
+}
+.mushead:has(.backtrip) {
+  padding-right: 56px;
+}
+
+/* Keep the street layer clear under floating controls. */
+dialog:has(.mus) {
+  background: #f4f8f4ef;
+}
+.mus {
+  color: var(--ink);
+  background: linear-gradient(135deg, #e5eee866, #fff8);
+}
+.mus .mushead {
+  border: 0;
+  padding: 20px 128px 20px 26px;
+  gap: 14px;
+}
+.mushead h2 {
+  font: 500 32px/1.1 var(--sans);
+  letter-spacing: -0.05em;
+}
+.mushead span {
+  color: #526158;
+}
+dialog .mus .fav {
+  right: 68px;
+}
+.musbody {
+  gap: 12px;
+  padding: 0 14px 14px;
+  grid-template-columns: 1.23fr 1fr;
+}
+.mus .canvas,
+.mus .sidebar {
+  border-radius: 21px;
+  overflow: hidden;
+  border: var(--edge);
+  box-shadow: 0 6px 28px #0e32200a;
+}
+.mus .sidebar {
+  background: #ffffffc7;
+}
+.mus .roadmap .leaflet-tile-pane {
+  filter: saturate(0.72);
+}
+.mus :is(.east, .fit, .pinlabel, .leaflet-control-zoom) {
+  background: #ffffffdc;
+  backdrop-filter: var(--glass);
+  border: var(--edge);
+  border-radius: 24px;
+  box-shadow: 0 4px 18px #122a1d1c;
+}
+.mus .leaflet-control-zoom {
+  overflow: hidden;
+}
+.mus .leaflet-control-zoom a {
+  background: none;
+  border-color: #36493d20;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+}
+.mus .pinlabel,
+.mus .east {
+  padding: 12px 16px;
+  max-width: calc(100% - 88px);
+}
+.pin span {
+  transition:
+    scale 0.32s var(--ease),
+    outline-color 0.32s;
+}
+.pin b {
+  font-family: var(--sans);
+}
+.pin.hot span,
+.pin:hover span {
+  outline: 3px solid var(--leaf);
+}
+.modes {
+  background: #eaf0eb;
+  padding: 4px;
+  margin: 14px 16px 0;
+  border-radius: 28px;
+}
+.modes button,
+.modes .on {
+  border: 0;
+  border-radius: 22px;
+  padding: 12px 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.modes .on {
+  background: white;
+  color: var(--forest);
+  box-shadow: 0 2px 10px #081e100e;
+}
+.modes button svg {
+  width: 17px;
+  height: 17px;
+}
+.mus .chips {
+  gap: 4px;
+  scrollbar-width: none;
+  justify-content: space-between;
+}
+.mus .chips button {
+  border: 0;
+  min-height: 36px;
+  padding: 8px 11px;
+  font-weight: 500;
+  flex: none;
+  color: #4f6153;
+}
+.mus .chips button:hover {
+  background: #eff3ee;
+}
+.mus .chips .on,
+.mus .chips .on:hover {
+  background: var(--forest);
+  color: white;
+}
+.mus .suggest,
+.mus .summary {
+  border-radius: 18px;
+  background: linear-gradient(130deg, #ebf4e8, #e4eee8);
+  padding: 16px;
+}
+.suggest button {
+  padding: 9px 12px;
+  font-weight: 500;
+}
+.suggest button:hover {
+  background: var(--forest);
+  color: white;
+}
+.stoplist {
+  animation: lift 0.36s var(--ease);
+}
+.mus .placeinfo {
+  padding: 18px 22px;
+  transition: background 0.28s;
+}
+.mus .placeinfo.picked {
+  background: #f0f8ec;
+}
+.mus .selectplace span {
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.mus .selectplace small {
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.mus .facts {
+  gap: 8px 14px;
+}
+.mus .facts span {
+  font-weight: 500;
+}
+.mus .placeinfo p {
+  font-size: 14px;
+}
+.mus .placeinfo a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.mus .transfer {
+  background: #f1f5ef;
+}
+.mus .musfoot {
+  padding: 12px 16px;
+  background: #ffffffdb;
+  backdrop-filter: var(--glass);
+  box-shadow: 0 -6px 24px #1b39220a;
+}
+.musfoot .review {
+  min-height: 32px;
+  margin-bottom: 6px;
+}
+.planner .dayroute {
+  min-height: 44px;
+  color: var(--forest);
+  background: #e2eee2;
+}
+@media (max-width: 940px) {
+  .musbody {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 1fr);
+  }
+  .mus .chips button {
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 740px) {
+  dialog:has(.mus) {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    max-height: 98dvh;
+    border-radius: 24px 24px 0 0;
+  }
+  .mus {
+    height: 96dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mus .mushead {
+    padding: 16px 102px 16px 18px;
+  }
+  .mus .mushead:has(.backtrip) {
+    padding-right: 58px;
+    justify-content: space-between;
+  }
+  .mushead h2 {
+    font-size: 25px;
+  }
+  .mushead .backtrip {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  dialog .mus .fav {
+    right: 56px;
+  }
+  .musbody {
+    gap: 8px;
+    padding: 0 6px;
+  }
+  .mus .canvas {
+    height: 32%;
+    min-height: 130px;
+  }
+  .mus .sidebar {
+    border-radius: 20px 20px 0 0;
+  }
+  .mus .modes {
+    margin: 8px 8px 0;
+  }
+  .mus .modes button {
+    font-size: 14px;
+    padding: 10px 2px;
+  }
+  .mus .chips {
+    padding: 6px 8px;
+  }
+  .mus .chips button {
+    padding: 7px 8px;
+  }
+  .mus .placeinfo,
+  .mus .suggest,
+  .mus .summary {
+    padding: 12px;
+  }
+  .mus .suggest,
+  .mus .summary {
+    margin: 0 8px 6px;
+  }
+  .mus .routeSettings {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .mus .routeSettings select {
+    min-height: 38px;
+    padding: 6px;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  .mus .routeSettings label:last-child {
+    flex: none;
+  }
+  .mus .musfoot {
+    padding: 8px;
+  }
+  .musfoot .review {
+    margin: 0 0 4px;
+  }
+  .mus .east,
+  .mus .fit,
+  .mus .pinlabel {
+    top: 8px;
+    font-size: 12px;
+    padding: 10px;
+  }
+  .mus .east,
+  .mus .pinlabel {
+    left: 8px;
+  }
+  .mus .fit {
+    right: 8px;
+  }
+  .mus .leaflet-control-zoom a {
+    height: 32px;
+    width: 32px;
+    line-height: 32px;
+  }
+}
+@media (max-width: 740px) and (max-height: 690px) {
+  .mus .canvas {
+    height: 26%;
+    min-height: 105px;
+  }
+  .mus .chips {
+    padding-block: 3px;
+  }
+  .mus .modes button {
+    padding: 7px 2px;
+  }
+  .mus .leaflet-control-zoom {
+    display: none;
+  }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  dialog:has(.mus) {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .mus {
+    height: 100dvh;
+  }
+  .mus .mushead {
+    padding: 10px 100px 10px 14px;
+  }
+  .mushead h2 {
+    font-size: 24px;
+  }
+  .mushead span {
+    display: none;
+  }
+  .musbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1.15fr);
+    padding: 0 6px 4px;
+  }
+  .mus .canvas {
+    height: 100%;
+  }
+  .mus .musfoot {
+    padding: 4px 8px;
+  }
+  .mus .musfoot .primary {
+    min-height: 34px;
+    padding: 6px;
+  }
+  .mus .modes {
+    margin: 4px 6px 0;
+  }
+  .mus .modes button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .mus .chips {
+    padding: 3px 6px;
+  }
+  .mus .musfoot .review {
+    min-height: 26px;
+    margin: 0;
+  }
+  dialog:has(.mus) .circle {
+    top: 4px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.maptoggle {
+  display: none;
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .maptoggle {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    right: 8px;
+    bottom: 20px;
+    background: #ffffffdc;
+    backdrop-filter: var(--glass);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    box-shadow: 0 4px 18px #14342416;
+  }
+  .mus .mapopen .canvas {
+    height: 100%;
+    flex: 1;
+  }
+  .mus .mapopen .sidebar {
+    height: 0;
+    min-height: 0;
+    flex: none;
+    visibility: hidden;
+    pointer-events: none;
+    border: none;
+  }
+  .mus .mapopen .leaflet-control-zoom {
+    display: block;
+  }
+  .mus .mapopen .maptoggle {
+    bottom: 32px;
+  }
+  .mus .mapopen .canvas {
+    animation: shade 0.27s;
+  }
+}
+@media (max-width: 740px) and (max-height: 690px) and (orientation: portrait) {
+  .mus .canvas {
+    min-height: 135px;
+  }
+  .mus .maptoggle {
+    bottom: 17px;
+  }
+}

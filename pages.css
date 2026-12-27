@@ -1,0 +1,793 @@
+/* Shared glass and typography */
+.home,
+.innerpage {
+  --forest: #183d2e;
+  --teal: #245843;
+  --serif: var(--sans);
+  --surface: #ffffffe0;
+  --glass: blur(24px) saturate(145%);
+  --edge: 1px solid #ffffffb5;
+  --shade: 0 15px 52px #193a2610, 0 2px 6px #193a2606;
+}
+.innerpage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: #f5f7f4;
+  font-family: var(--sans);
+  color: var(--ink);
+  padding-top: clamp(132px, 16vh, 175px);
+}
+.panorama {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  overflow: hidden;
+  height: clamp(480px, 62vh, 670px);
+  pointer-events: none;
+  background: #183628;
+  animation: shade 0.45s;
+}
+.panorama:before,
+.panorama:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.panorama:before {
+  background: var(--photo) center 49% / cover;
+  animation: settle 1.5s var(--ease);
+}
+.panorama:after {
+  background:
+    linear-gradient(180deg, #09181175, #061b1380 43%, #f5f7f4 99%),
+    linear-gradient(90deg, #1021146b, transparent);
+}
+.innerpage main.wrap {
+  width: min(87.5%, 1440px);
+  padding: 0 0 72px;
+}
+.innerpage main > .row:first-child,
+.collection .title {
+  margin-bottom: 36px;
+  color: white;
+  animation: lift 0.65s var(--ease);
+}
+.innerpage main > .row > h2,
+.collection .title h2 {
+  font: 400 clamp(44px, 4.5vw, 76px)/1.06 var(--sans);
+  letter-spacing: -0.055em;
+}
+.innerpage .floating:not(.glass):not(.expanded) nav [aria-current] {
+  color: var(--leaf);
+}
+.innerpage .glass nav [aria-current] {
+  font-weight: 650;
+  color: var(--forest);
+}
+.innerpage :is(.split, .empty, .journeys, .collection .filters) {
+  animation: lift 0.75s var(--ease);
+}
+.innerpage .card {
+  animation: lift 0.55s var(--ease) backwards;
+}
+.innerpage .card:nth-child(2) {
+  animation-delay: 60ms;
+}
+.innerpage .card:nth-child(3) {
+  animation-delay: 120ms;
+}
+.innerpage .card:nth-child(4) {
+  animation-delay: 180ms;
+}
+.innerpage button:active,
+dialog button:active {
+  scale: 0.975;
+}
+.innerpage .primary,
+dialog .primary,
+.atlas .wide {
+  background: var(--forest);
+  color: white;
+  min-height: 46px;
+}
+.innerpage .primary:hover,
+dialog .primary:hover,
+.atlas .wide:hover {
+  background: #295941;
+}
+.innerpage button:focus-visible,
+dialog :focus-visible {
+  outline: 3px solid #569972;
+  outline-offset: 2px;
+}
+.innerpage .floating:not(.glass):not(.expanded) button:focus-visible {
+  outline-color: white;
+}
+.empty section,
+.journeys .trip,
+.collection .filters,
+.atlas .feature,
+.atlas .mapbox,
+.atlas .finder {
+  background: var(--surface);
+  backdrop-filter: var(--glass);
+  border: var(--edge);
+  box-shadow: var(--shade);
+  border-radius: 28px;
+}
+.empty section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(32px, 4vw, 66px);
+}
+.empty section div > svg {
+  height: 32px;
+  width: 32px;
+  margin-bottom: 20px;
+  stroke-width: 1.5;
+  color: var(--forest);
+}
+.empty h3 {
+  font-size: clamp(25px, 2.35vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.empty p {
+  line-height: 1.55;
+  margin: 10px 0 0;
+  color: #516058;
+}
+.empty section button {
+  flex: none;
+}
+.empty > h3 {
+  margin: 64px 0 24px;
+  font-size: 28px;
+}
+.collection .filters {
+  border-radius: 22px;
+  padding: 10px 24px;
+  gap: 28px;
+}
+.collection .filters button {
+  padding: 0;
+  flex-shrink: 0;
+}
+.collection .card {
+  min-width: 0;
+}
+.collection .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.collection .grid + .emptytext {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 20px;
+}
+.journeys {
+  display: grid;
+  gap: 16px;
+}
+.journeys .trip {
+  padding: 16px 26px 16px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 26px;
+  transition:
+    transform 0.35s var(--ease),
+    background 0.35s;
+}
+.journeys .trip:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+.journeys .trip img {
+  width: 150px;
+  height: 105px;
+  border-radius: 18px;
+}
+.journeys .trip span {
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.journeys .trip small {
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #526358;
+  margin-top: 6px;
+}
+.journeys .trip .tripbalance {
+  text-align: right;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+/* India atlas */
+.atlas .finder {
+  border-radius: 50px;
+  color: var(--forest);
+  background: #ffffffec;
+}
+.atlas .finder:focus-within {
+  box-shadow: 0 0 0 3px #aad796;
+}
+.atlas .finder input {
+  background: none;
+}
+.atlas .finder .where {
+  background: #fffffff7;
+  animation: lift 0.24s var(--ease);
+  padding: 12px;
+}
+.atlas .where button {
+  border-radius: 12px;
+}
+.atlas .mapbox {
+  background:
+    radial-gradient(#476e5418 1px, transparent 1px) 0 0/18px 18px,
+    linear-gradient(135deg, #fafffbea, #e5efe8da);
+}
+.atlas .mapbox select,
+.atlas .mapbox b {
+  background: #ffffffcf;
+  border: var(--edge);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 4px 20px #183d2e0d;
+  border-radius: 30px;
+  font-weight: 500;
+  z-index: 1;
+}
+.atlas .mapbox b {
+  padding: 9px 14px;
+}
+.atlas .india path {
+  stroke: #fafffb;
+  fill: #a8c7b1;
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+.atlas .india path:nth-child(3n) {
+  fill: #7da88d;
+}
+.atlas .india path:nth-child(3n + 1) {
+  fill: #93b9a4;
+}
+.atlas .india path:is(:hover, :focus-visible) {
+  fill: #386e50;
+}
+.atlas .india path[aria-pressed="true"] {
+  fill: #154632 !important;
+  stroke: var(--leaf);
+  stroke-width: 2.5;
+}
+.atlas .feature .photo {
+  height: clamp(160px, 21vh, 250px);
+  overflow: hidden;
+}
+.atlas .feature .photo img {
+  animation: settle 0.85s var(--ease);
+}
+.atlas .feature .photo h2 {
+  font: 450 clamp(28px, 2.5vw, 42px)/1.05 var(--sans);
+  letter-spacing: -0.045em;
+  padding: 24px;
+  background: linear-gradient(transparent, #07160fbb);
+}
+.atlas .inside {
+  padding: 10px 24px 22px;
+}
+.atlas .inside .line {
+  border-color: #1d432518;
+  font-weight: 500;
+  animation: lift 0.38s var(--ease);
+}
+.atlas .inside .line svg {
+  opacity: 0.6;
+}
+.atlas .towns {
+  border: none;
+  text-align: center;
+  background: none;
+  padding: 10px 12px 0;
+}
+.atlas .feature .ideas button,
+.guide .ideas button,
+.planner .ideas button {
+  min-height: 38px;
+  max-width: 100%;
+  padding: 9px 16px;
+  border: 1px solid #29573d24;
+  font: 500 14px var(--sans);
+}
+.atlas .ideas .primary,
+.guide .ideas .primary {
+  background: var(--forest);
+  color: white;
+}
+.atlas .ideas button:hover,
+.guide .ideas button:hover,
+.planner .ideas button:hover {
+  border-color: var(--teal);
+}
+/* Guide and itinerary sheets */
+dialog:not(:has(.findform)) {
+  font: 16px var(--sans);
+  color: #1b2a20;
+  background: #f8fbf8ed;
+  backdrop-filter: var(--glass);
+  border: var(--edge);
+  border-radius: 28px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+dialog:not(:has(.mus, .findform)) {
+  width: min(580px, 95vw);
+}
+dialog[open]::backdrop {
+  backdrop-filter: blur(15px) saturate(85%);
+  background: #07140e70;
+}
+dialog h2 {
+  font: 500 36px/1.1 var(--sans);
+  letter-spacing: -0.05em;
+}
+dialog .circle {
+  background: #ffffffce;
+  backdrop-filter: blur(16px);
+  width: 40px;
+  height: 40px;
+  z-index: 4;
+  box-shadow: 0 4px 12px #07140e10;
+}
+dialog .circle:hover {
+  background: white;
+  transform: scale(1.04);
+}
+dialog:has(.guide) article {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+dialog:has(.guide) .close {
+  position: sticky;
+  justify-self: end;
+  margin: 14px 14px -54px 0;
+  top: 12px;
+  right: auto;
+}
+.guide {
+  --pad: 28px;
+  padding: 0 var(--pad);
+  min-width: 0;
+}
+.guidehero,
+.planhead {
+  background-position: center;
+  background-size: cover;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: clamp(190px, 27vh, 290px);
+  margin: 0 calc(-1 * var(--pad));
+  padding: 72px var(--pad) 25px;
+}
+.guidehero h2,
+.planhead h2 {
+  font: 450 clamp(35px, 4.2vw, 52px)/1 var(--sans);
+  letter-spacing: -0.05em;
+}
+.guidehero p,
+.planhead p {
+  color: white;
+  font-size: 14px;
+  margin: 10px 0 0;
+  line-height: 1.45;
+}
+.guide .ideas {
+  gap: 6px;
+  margin: 20px 0 4px;
+}
+.guide .line {
+  padding: 16px 0;
+  border-color: #13251a17;
+  animation: lift 0.32s var(--ease);
+}
+.guide .line a {
+  font-size: 17px;
+  font-weight: 500;
+}
+.guide .line small {
+  width: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4f6656;
+}
+.guide .line button,
+.mus .pickstop {
+  width: 40px;
+  height: 40px;
+  background: #e0ebe1;
+}
+.guide .stop button[aria-pressed="true"],
+.mus .stop button[aria-pressed="true"] {
+  background: var(--forest);
+}
+.guide .sticky {
+  margin: 0 calc(-1 * var(--pad));
+  padding: 14px var(--pad) max(18px, env(safe-area-inset-bottom));
+  backdrop-filter: var(--glass);
+  background: #f7faf7cc;
+  border-top: 1px solid #fff9;
+}
+.guide .more a {
+  margin: 10px 14px 8px 0;
+}
+.pad {
+  --pad: 32px;
+  padding: var(--pad);
+}
+.pad.planner {
+  padding-top: 0;
+}
+.planhead {
+  min-height: 172px;
+  margin-bottom: 20px;
+}
+.pad label {
+  font-weight: 500;
+}
+.pad input,
+.pad select,
+.mus .routeSettings select {
+  border: 1px solid #24463125;
+  background: #ffffffbd;
+  border-radius: 14px;
+  min-height: 44px;
+}
+.pad input[type="checkbox"] {
+  accent-color: var(--forest);
+  min-height: 16px;
+}
+.pad .budget {
+  background: #ffffffbc;
+  padding: 20px;
+  border: var(--edge);
+  border-radius: 20px;
+  box-shadow: var(--shade);
+  font-variant-numeric: tabular-nums;
+}
+.pad .budget input {
+  width: 130px;
+}
+.pad .budget strong {
+  font-weight: 550;
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+.meter {
+  height: 7px;
+  border-radius: 10px;
+  margin: 16px 0;
+  position: relative;
+  overflow: hidden;
+  background: #e9efe8;
+}
+.meter span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #a6c9a1;
+  border-radius: 10px;
+  transition: width 0.5s var(--ease);
+}
+.meter span + span {
+  background: var(--forest);
+}
+.daybar {
+  position: sticky;
+  top: 0;
+  background: #fbfff9d9;
+  backdrop-filter: var(--glass);
+  border-radius: 18px;
+  padding: 3px;
+  box-shadow: 0 2px 10px #15241805;
+  z-index: 2;
+}
+.daybar b,
+.pad .item {
+  animation: lift 0.35s var(--ease);
+}
+.daybar button,
+.item button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.daybar button:not(:disabled):hover {
+  background: #e6f1e6;
+}
+.planner .item span select {
+  min-height: 34px;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.planner .item button {
+  flex-shrink: 0;
+}
+.pad .ideas {
+  gap: 8px;
+}
+.pad .delete {
+  min-height: 44px;
+}
+@media (max-width: 1023px) {
+  .innerpage main.wrap {
+    width: 90%;
+  }
+  .collection .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journeys .trip img {
+    width: 115px;
+    height: 98px;
+  }
+  .empty section {
+    padding: 32px;
+  }
+  .atlas .inside {
+    padding: 8px 18px 16px;
+  }
+}
+@media (max-width: 760px) {
+  .innerpage {
+    padding-top: 118px;
+  }
+  .innerpage main.wrap {
+    width: calc(100% - 36px);
+  }
+  .innerpage main > .row:first-child,
+  .collection .title {
+    margin-bottom: 24px;
+  }
+  .innerpage main > .row > h2,
+  .collection .title h2 {
+    font-size: clamp(35px, 9.3vw, 48px);
+  }
+  .panorama {
+    height: 420px;
+  }
+  .collection .filters {
+    gap: 20px;
+    padding: 4px 16px;
+    margin-top: 0;
+  }
+  .empty section {
+    flex-direction: column;
+    align-items: start;
+    padding: 24px;
+  }
+  .empty h3 {
+    font-size: 24px;
+  }
+  .empty section div > svg {
+    margin-bottom: 12px;
+  }
+  .empty > h3 {
+    margin: 42px 0 20px;
+    font-size: 24px;
+  }
+  .journeys .trip {
+    padding: 12px;
+    gap: 8px 14px;
+    grid-template-columns: 84px 1fr 18px;
+    border-radius: 21px;
+  }
+  .journeys .trip img {
+    grid-row: 1/3;
+    width: 84px;
+    height: 100%;
+    min-height: 90px;
+    border-radius: 13px;
+  }
+  .journeys .trip span {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+  .journeys .trip small {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .journeys .trip .tripbalance {
+    text-align: left;
+    grid-column: 2;
+    font-size: 14px;
+  }
+  .journeys .tripbalance small {
+    display: inline;
+    margin-left: 5px;
+  }
+  .journeys .trip svg {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  .atlas .split {
+    margin-top: 16px;
+  }
+  .atlas .mapbox,
+  .atlas .feature {
+    border-radius: 22px;
+  }
+  .atlas .mapbox .india {
+    max-height: 420px;
+    padding: 30px 4px 34px;
+  }
+  .atlas .mapbox b {
+    padding: 6px 10px;
+    bottom: 10px;
+    left: 10px;
+  }
+  .atlas .mapbox select {
+    padding: 9px 12px;
+    max-width: 52%;
+    min-height: 40px;
+  }
+  .atlas .feature .photo h2 {
+    padding: 18px;
+    font-size: 28px;
+  }
+  .atlas .feature .ideas button,
+  .guide .ideas button,
+  .planner .ideas button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  dialog:not(:has(.mus, .findform)) {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    max-height: 95dvh;
+    border-radius: 26px 26px 0 0;
+  }
+  .guide,
+  .pad {
+    --pad: 20px;
+  }
+  .pad {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .pad h2 {
+    font-size: 30px;
+  }
+  .guidehero h2,
+  .planhead h2 {
+    font-size: 36px;
+  }
+  .guidehero {
+    min-height: 185px;
+  }
+  .planhead {
+    min-height: 145px;
+  }
+  .pad .budget input {
+    width: 105px;
+  }
+  .pad .budget {
+    padding: 14px;
+  }
+  .pad .row {
+    gap: 10px;
+  }
+  .pad .row.add {
+    gap: 6px;
+  }
+  .pad .row.add input[type="number"] {
+    width: 82px;
+  }
+  .item input[type="number"] {
+    width: 75px;
+  }
+  .pad .item button {
+    width: 32px;
+  }
+  .pad input,
+  .pad select {
+    font-size: 16px;
+  }
+  .pad input[type="date"] {
+    padding: 8px;
+    min-width: 0;
+  }
+}
+@media (max-width: 359px) {
+  .collection .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pad,
+  .guide {
+    --pad: 15px;
+  }
+  .pad .row:has(input[type="date"]) {
+    display: block;
+  }
+  .journeys .trip {
+    grid-template-columns: 64px 1fr 18px;
+  }
+  .journeys .trip img {
+    width: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .innerpage *,
+  .innerpage *:before,
+  .innerpage *:after,
+  dialog * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.panorama {
+  mask-image: linear-gradient(#000 88%, transparent 100%);
+}
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .panorama {
+      animation:
+        shade 0.45s,
+        ridge linear both;
+      animation-timeline: auto, scroll();
+      animation-range:
+        normal,
+        0px 540px;
+    }
+    @keyframes ridge {
+      to {
+        transform: translateY(65px);
+      }
+    }
+  }
+}
+.collection .filters .primary {
+  background: transparent;
+}
+.pad .add button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+.pad .item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 auto 3px;
+}
+.pad .item label {
+  text-align: center;
+  cursor: pointer;
+}
+@media (max-width: 540px) {
+  .journeys .trip .tripbalance small {
+    display: block;
+    margin-left: 0;
+  }
+  .pad .row.add input {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .innerpage .floating.glass,
+  .atlas .feature,
+  .atlas .finder,
+  .collection .filters,
+  .journeys .trip,
+  .empty section,
+  dialog:not(:has(.findform)),
+  .guide .sticky {
+    backdrop-filter: none;
+    background: #fafbf9;
+  }
+}
