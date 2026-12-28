@@ -1,3 +1,4 @@
+import { motionPreference } from "./motion";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -110,7 +111,7 @@ function RoadMap({ visible, trip, showRoute, start, focus, onPick, fit }) {
     map.refit = () => {
       map.stop();
       if (focus != null) {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+        if (motionPreference().matches)
           map.setView(position(focus), 15, { animate: false });
         else map.flyTo(position(focus), 15, { duration: 0.42 });
         return;
@@ -200,7 +201,7 @@ export default function Mussoorie({
     if (el)
       list.current.scrollTo({
         top: el.offsetTop - 5,
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        behavior: motionPreference().matches
           ? "instant"
           : "smooth",
       });

@@ -1,9 +1,13 @@
 import Lenis from "lenis";
 import { useEffect, useRef } from "react";
+export function motionPreference() {
+  return matchMedia("(prefers-reduced-motion: reduce)");
+}
+
 export function useStoryMotion(root, name) {
   useEffect(() => {
     const node = root.current,
-      media = window.matchMedia("(prefers-reduced-motion: reduce)");
+      media = motionPreference();
     const layers = [...node.querySelectorAll("[data-shift]:not(.departing *)")];
     let frame = 0,
       metrics = [];
@@ -67,28 +71,30 @@ export function useSmoothScroll(blocked) {
   const active = useRef(null);
   useEffect(() => {
     if (blocked) return;
-    const media = matchMedia(
-      "(prefers-reduced-motion: no-preference) and (pointer:fine)",
-    );
+    const media = motionPreference(),
+      pointer = matchMedia("(pointer:fine)");
     let engine;
     function reset() {
       engine?.destroy();
-      active.current = engine = media.matches
-        ? new Lenis({
-            autoRaf: true,
-            lerp: 0.115,
-            smoothWheel: true,
-            syncTouch: false,
-            prevent: (el) =>
-              el.matches?.(
-                "dialog,select,.where,.filters,[data-native-scroll]",
-              ),
-          })
-        : null;
+      active.current = engine =
+        pointer.matches && !media.matches
+          ? new Lenis({
+              autoRaf: true,
+              lerp: 0.115,
+              smoothWheel: true,
+              syncTouch: false,
+              prevent: (el) =>
+                el.matches?.(
+                  "dialog,select,.where,.filters,[data-native-scroll]",
+                ),
+            })
+          : null;
     }
     reset();
+    pointer.addEventListener("change", reset);
     media.addEventListener("change", reset);
     return () => {
+      pointer.removeEventListener("change", reset);
       media.removeEventListener("change", reset);
       engine?.destroy();
       active.current = null;

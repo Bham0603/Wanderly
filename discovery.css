@@ -264,8 +264,10 @@
 .india path[aria-pressed="true"] {
   fill: #ee6b36 !important;
 }
-.india path:focus-visible {
+.india path:focus {
   outline: none;
+}
+.india path:focus-visible {
   stroke: #154e44;
 }
 .india
@@ -277,6 +279,10 @@
   ) {
   stroke: var(--teal);
   stroke-width: 2;
+}
+.atlas .india path:focus-visible {
+  stroke-width: 3;
+  stroke-dasharray: 4 2;
 }
 .atlas > small a {
   color: var(--teal);

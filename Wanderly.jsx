@@ -1,5 +1,6 @@
 "use client";
 
+import { motionPreference } from "./motion";
 import Journey from "./Journey";
 import { itineraryFor, itineraryItems, dayRoute } from "./itineraries";
 const DayMap = dynamic(() => import("./DayMap"), { ssr: false });
@@ -52,14 +53,8 @@ const tabs = {
   "My trips": Map,
   Saved: Heart,
 };
-const currency = (n) =>
-  "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
-const format = (date, offset = 0) =>
-  new Date(Date.parse(date) + offset * 86400000).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
+import { currency, format } from "./tripFormat";
+import { tripLink } from "./tripLink";
 import {
   Atlas,
   Guide,
@@ -293,7 +288,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
       setModal("");
       requestAnimationFrame(() =>
         document.querySelector(".catalog").scrollIntoView({
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          behavior: motionPreference().matches
             ? "instant"
             : "smooth",
         }),
@@ -324,7 +319,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
           ? {
               "--earth": theme.tone,
               "--accent": theme.accent,
-              "--landscape": "url(/" + theme.hero + ".webp)",
+              "--landscape": "url(/" + theme.panorama + ".webp)",
             }
           : undefined
       }
@@ -539,7 +534,10 @@ export default function Wanderly({ initialStory, initialPlace }) {
                 details={details}
                 embedded
               />
-              <section className="continue wrap">
+              <section
+                className="continue wrap"
+                style={{ "--banner-position": theme.bannerPosition }}
+              >
                 <div>
                   <h2>{latest ? "Continue your trip" : "Where to next?"}</h2>
                   {latest && (
@@ -940,6 +938,7 @@ function Planner({ trip: t, update, remove, finish }) {
           on this browser
         </p>
       </div>
+      <ShareTrip trip={t} place={p} />
       <div className="budget">
         <div className="row">
           Budget (₹)
@@ -1243,5 +1242,56 @@ function RouteSummary({ destination, stops, route, items }) {
         </small>
       )}
     </section>
+  );
+}
+
+function ShareTrip({ trip, place }) {
+  const [costs, setCosts] = useState(true);
+  const [status, setStatus] = useState("");
+  const field = useRef(null);
+  const link = tripLink(trip, place, costs);
+  useEffect(() => setStatus(""), [link]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setStatus("Link copied");
+    } catch {
+      field.current.focus();
+      field.current.select();
+      setStatus("Copy the selected link manually.");
+    }
+  }
+  return (
+    <details className="tripShare">
+      <summary>Share trip</summary>
+      <small>
+        Anyone with this link can view a copy of your dates, group size and
+        activities. Copy a new link after edits.
+      </small>
+      <label>
+        <input
+          type="checkbox"
+          checked={costs}
+          onChange={(e) => setCosts(e.target.checked)}
+        />{" "}
+        Include budget and costs
+      </label>
+      <input
+        ref={field}
+        aria-label="Trip link"
+        readOnly
+        value={link}
+        onFocus={(e) => e.target.select()}
+      />
+      <div className="row">
+        <button className="primary" onClick={copy}>
+          Copy link
+        </button>
+        <a href={link} target="_blank" rel="noopener noreferrer">
+          Preview
+        </a>
+      </div>
+      <small role="status">{status}</small>
+    </details>
   );
 }

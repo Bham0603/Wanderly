@@ -1,3 +1,4 @@
+import { motionPreference } from "./motion";
 import React, { useState, useRef, useEffect } from "react";
 import {
   ArrowLeft,
@@ -132,7 +133,7 @@ export function Navigation({ tab, tabs, navigate, home, plan, search }) {
 export function Cinema({ featured, theme, details, search }) {
   const [slide, show] = useState(0);
   const scenes = [
-    [featured.id, theme.badge, "50%", "50%", theme.hero],
+    [featured.id, theme.badge, "50%", "50%", theme.panorama],
     ...otherScenes.filter(([id]) => id !== featured.id),
   ];
   const photo = (i) => "/" + scenes[i][4] + ".webp";
@@ -146,7 +147,7 @@ export function Cinema({ featured, theme, details, search }) {
     p = places[id];
   useEffect(() => {
     const el = hero.current,
-      media = matchMedia("(prefers-reduced-motion: reduce)");
+      media = motionPreference();
     let raf;
     function paint() {
       raf = 0;
@@ -249,7 +250,7 @@ export function Cinema({ featured, theme, details, search }) {
           </i>
           <span aria-live="polite" key={slide}>
             {p.name}, {p.state}
-            <small>{caption}</small>
+            {caption !== p.state && <small>{caption}</small>}
           </span>
         </button>
         <button
@@ -257,9 +258,7 @@ export function Cinema({ featured, theme, details, search }) {
           aria-label="Explore destinations"
           onClick={() =>
             document.querySelector(".catalog").scrollIntoView({
-              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                ? "instant"
-                : "smooth",
+              behavior: motionPreference().matches ? "instant" : "smooth",
             })
           }
         >

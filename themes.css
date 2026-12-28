@@ -124,20 +124,127 @@
   color: var(--earth);
 }
 .home .catalog .continue {
-  background:
-    linear-gradient(90deg, #09090abd, #09090a35),
-    var(--landscape) center/cover;
+  background-color: var(--earth);
+  background-image:
+    linear-gradient(100deg, #09090abd, #09090a30),
+    var(--landscape);
+  background-position: center, var(--banner-position, center);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-clip: border-box;
   border: 1px solid #fff3;
 }
-.home .catalog .atlas :is(.feature, .finder, .mapbox) {
+
+.home .cinema {
+  border: 1px solid #fff3;
+}
+.home .cinema em {
+  color: var(--accent);
+}
+@media (max-width: 699px) {
+  .home .cinema::before {
+    background:
+      linear-gradient(90deg, #0610178c, transparent 85%),
+      linear-gradient(#06101726, transparent 40%, #061017de);
+  }
+}
+.home .cinema .vapour {
+  opacity: 0.25;
+}
+.home .cinema .find,
+.home .continue .primary,
+.home .cinema .filmcontrols button,
+.home .location i {
+  color: white;
+  background: color-mix(in srgb, var(--earth) 48%, #ffffff14);
+  border: 1px solid #ffffff70;
+  box-shadow:
+    inset 0 1px #ffffff1a,
+    0 5px 18px #0002;
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.home .cinema .find:hover,
+.home .continue .primary:hover,
+.home .cinema .filmcontrols button:hover,
+.home .location:hover i {
+  background: var(--accent);
   color: var(--earth);
-  background: color-mix(in srgb, var(--accent) 13%, white);
+}
+.home .atlas {
+  --teal: var(--accent);
+  color-scheme: dark;
+  position: relative;
+  isolation: isolate;
+}
+.home .atlas::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -5% 0;
+  z-index: -1;
+  background: var(--landscape) center/cover;
+  opacity: 0.22;
+  mask-image: radial-gradient(ellipse closest-side, black, transparent);
+}
+.home
+  .catalog
+  .atlas
+  :is(.feature, .finder, .mapbox, .where, .mapbox select, .mapbox b) {
+  color: white;
+  border: 1px solid #ffffff38;
+  background:
+    linear-gradient(125deg, #ffffff16, #ffffff06),
+    color-mix(in srgb, var(--earth) 60%, transparent);
+  box-shadow:
+    inset 0 1px #ffffff0d,
+    0 16px 38px #0002;
+  backdrop-filter: blur(22px) saturate(135%);
 }
 .home .catalog .atlas .mapbox {
-  background:
-    radial-gradient(#fff2 1px, transparent 1px) 0 0/18px 18px,
-    #fff1;
-  border: 1px solid #fff3;
+  background-image:
+    radial-gradient(#fff2 1px, transparent 1px),
+    linear-gradient(125deg, #ffffff16, #ffffff06);
+  background-size:
+    18px 18px,
+    cover;
+}
+.home .atlas .finder {
+  z-index: 4;
+}
+.home .catalog .atlas .finder:focus-within {
+  border-color: var(--accent);
+}
+.home .atlas .finder input::placeholder,
+.home .atlas .line small,
+.home .atlas .where small {
+  opacity: 1;
+  color: #ffffffbf;
+}
+.home .catalog .atlas :is(.where, option) {
+  background: color-mix(in srgb, var(--earth) 94%, transparent);
+}
+.home .atlas .where button:hover,
+.home .atlas .feature .ideas button:hover {
+  background: #fff2;
+  color: white;
+}
+.home .atlas .inside .line,
+.home .atlas .feature .ideas button {
+  border-color: #fff3;
+}
+.home .atlas .feature .ideas button:not(.primary) {
+  color: white;
+}
+.home .atlas .feature .ideas button.primary,
+.home .atlas .feature .wide {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+.home .atlas .feature .wide:hover {
+  background: var(--accent);
+  color: var(--earth);
 }
 .home .catalog .atlas .india path {
   fill: color-mix(in srgb, var(--accent) 65%, var(--earth));
@@ -154,11 +261,7 @@
   fill: var(--accent) !important;
   stroke: white;
 }
-.home .atlas .feature .primary,
-.home .atlas .feature .wide {
-  background: var(--earth);
-  color: white;
-}
+
 .home .floating.glass:not(.expanded) {
   color: white;
   background: color-mix(in srgb, var(--earth) 60%, transparent);
@@ -213,4 +316,22 @@
 }
 .themeLink:hover svg {
   transform: translateX(4px);
+}
+
+@media (pointer: fine) {
+  .home .cinema .zoomfilm {
+    animation: landscapePan 18s ease-in-out infinite alternate;
+  }
+  .home .cinema:is(.paused, .away) .zoomfilm,
+  body:has(dialog[open]) .home .cinema .zoomfilm {
+    animation-play-state: paused;
+  }
+}
+@keyframes landscapePan {
+  from {
+    transform: scale(1.045) translateX(-1%);
+  }
+  to {
+    transform: scale(1) translateX(0);
+  }
 }

@@ -3,6 +3,7 @@ export const stories = {
     badge: "Thar Desert",
     hero: "thar",
     passage: "trekker",
+    bannerPosition: "center 74%",
     intro: [
       "Beyond the golden walls of Jaisalmer,",
       "the Thar stretches to the horizon.",
@@ -250,6 +251,9 @@ export const stories = {
     plant: "palm",
   },
 };
+for (const story of Object.values(stories)) {
+  story.panorama = story.hero === "thar" ? story.hero : story.passage;
+}
 export const storyFor = (name) => (name === "New Delhi" ? "Delhi" : name);
 export const storyNames = Object.keys(stories);
 

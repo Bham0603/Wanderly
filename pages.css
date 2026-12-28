@@ -735,7 +735,7 @@ dialog:has(.guide) .close {
   mask-image: linear-gradient(#000 88%, transparent 100%);
 }
 @supports (animation-timeline: scroll()) {
-  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 761px) {
     .panorama {
       animation:
         shade 0.45s,
@@ -942,4 +942,39 @@ dialog:has(.guide) .close {
   .dailyOffer {
     padding: 12px;
   }
+}
+.tripShare {
+  border: 1px solid #25473426;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #fff9;
+}
+.tripShare summary {
+  font-weight: 600;
+  color: var(--forest);
+  cursor: pointer;
+}
+.tripShare label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+.tripShare label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.tripShare a {
+  color: var(--forest);
+}
+.tripShare .row {
+  margin-top: 12px;
+}
+.dailyMap .leaflet-tile {
+  mix-blend-mode: normal;
+}
+.dailyMap .leaflet-overlay-pane svg {
+  width: auto;
+  height: auto;
 }

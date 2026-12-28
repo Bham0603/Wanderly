@@ -1,3 +1,4 @@
+import { motionPreference } from "./motion";
 import React, { useRef, useState, useEffect } from "react";
 import {
   ArrowDown,
@@ -143,7 +144,7 @@ function useRotation(blocked) {
     setWaiting(window.scrollY !== 0 || document.hidden || blocked);
   }, []);
   useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const media = motionPreference();
     const preference = () => setReduced(media.matches);
     preference();
     media.addEventListener("change", preference);
@@ -240,7 +241,7 @@ export default function Journey({
       storyNames.length;
     setTransition({
       current: name,
-      previous: matchMedia("(prefers-reduced-motion: reduce)").matches
+      previous: motionPreference().matches
         ? null
         : transition.current,
       direction: step > storyNames.length / 2 ? -1 : 1,
@@ -312,7 +313,7 @@ export default function Journey({
     }
     cards.scrollIntoView({
       block: "center",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+      behavior: motionPreference().matches
         ? "instant"
         : "smooth",
     });

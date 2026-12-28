@@ -64,4 +64,6 @@ await p.waitForFunction(
   () =>
     getComputedStyle(document.querySelector(".near")).animationName === "none",
 );
+await p.emulateMedia({ reducedMotion: 'no-preference' });
+await p.waitForFunction(() => getComputedStyle(document.querySelector('.near')).animationName === 'floatMist');
 await b.close();

@@ -413,15 +413,13 @@ body:has(dialog[open]) .vapour {
 }
 .catalog .continue {
   border-radius: 24px;
-  padding: clamp(26px, 5vw, 78px);
+  min-height: clamp(280px, 27vw, 430px);
+  padding: clamp(24px, 5vw, 78px);
   margin: 88px auto 64px;
   display: flex;
   justify-content: space-between;
   gap: 24px;
   align-items: center;
-  background:
-    linear-gradient(90deg, #081912bf, #0a191240),
-    url("/9.webp") center/cover;
   color: white;
 }
 .continue p {
@@ -794,6 +792,7 @@ dialog:has(.findform) {
     margin: 56px auto;
     flex-direction: column;
     align-items: start;
+    justify-content: center;
   }
   dialog:has(.findform) {
     margin: auto auto 0;
