@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { filters, highlights } from "./highlights";
 import shapes from "./regions.json";
 import { towns, sites } from "./local.json";
 import { places } from "./places";
@@ -225,19 +227,86 @@ export function Guide({ place: p, plan, story }) {
   );
 }
 
+const StateMap = dynamic(() => import("./StateMap"), { ssr: false });
+
 export function Atlas({ details, embedded = false, initialPlace }) {
   const Area = embedded ? "section" : "main";
+  const svg = useRef(null),
+    panel = useRef(null);
+  const [zoom, setZoom] = useState(null);
+  const [active, setActive] = useState(null);
+  const [filter, setFilter] = useState("All");
+  function reset() {
+    setZoom(null);
+    setActive(null);
+    label("");
+    svg.current
+      .querySelector('[aria-pressed="true"]')
+      .focus({ preventScroll: true });
+  }
+  function choosePin(i) {
+    panel.current.scrollTop = 0;
+    setActive(i);
+    pick(pins[i].place.id);
+    requestAnimationFrame(() =>
+      panel.current?.scrollIntoView({
+        block: "nearest",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      }),
+    );
+  }
   const [region, select] = useState(initialPlace?.state || "Uttarakhand"),
     [q, type] = useState(""),
     [hover, label] = useState("");
-  const group = places
-    .filter((p) => p.state === region)
-    .sort(
-      (a, b) => Number(b.name === "Mussoorie") - Number(a.name === "Mussoorie"),
-    );
+  const groupFor = (state) =>
+    places
+      .filter((p) => p.state === state)
+      .sort(
+        (a, b) =>
+          Number(b.name === "Mussoorie") - Number(a.name === "Mussoorie"),
+      );
+  const group = useMemo(() => groupFor(region), [region]);
+  const allPins = useMemo(() => highlights(group), [group]);
+  const pins = useMemo(
+    () =>
+      filter === "All"
+        ? allPins
+        : allPins.filter((pin) => pin.tags.includes(filter)),
+    [allPins, filter],
+  );
+  const current = pins[active];
+  const nearbyPins = current
+    ? allPins
+        .filter(
+          (pin) =>
+            pin !== current &&
+            pin.place === current.place &&
+            pin.area === current.area,
+        )
+        .slice(0, 2)
+    : [];
   const [id, pick] = useState(initialPlace?.id ?? 10),
     p = group.find((p) => p.id === id) || group[0];
   function change(state) {
+    const path = svg.current.querySelectorAll("path")[regions.indexOf(state)];
+    if (path) {
+      const box = path.getBBox();
+      const scale = 460 / Math.max(box.width, box.height);
+      setZoom({
+        transform:
+          "translate(315px,315px) scale(" +
+          scale +
+          ") translate(" +
+          (-box.x - box.width / 2) +
+          "px," +
+          (-box.y - box.height / 2) +
+          "px)",
+      });
+    }
+    setFilter("All");
+    setActive(null);
     label("");
     select(state);
     pick(state === "Uttarakhand" ? 10 : null);
@@ -315,49 +384,171 @@ export function Atlas({ details, embedded = false, initialPlace }) {
         </form>
       </div>
       <div className="split">
-        <div className="mapbox">
+        <div className={"mapbox" + (zoom ? " focusedMap" : "")}>
+          {zoom && (
+            <button className="allIndia" onClick={reset}>
+              <ArrowRight /> All India
+            </button>
+          )}
           <select
             aria-label="State or union territory"
-            value={region}
+            value={zoom ? region : ""}
             onChange={(e) => change(e.target.value)}
           >
+            <option value="" disabled>
+              Choose a state
+            </option>
             {regions.map((n) => (
               <option key={n}>{n}</option>
             ))}
           </select>
-          <svg
-            className="india"
-            viewBox="0 0 630 630"
-            aria-label="India states and union territories"
-          >
-            {regions.map((n) => (
-              <path
-                d={shapes[n]}
-                role="button"
-                tabIndex={0}
-                key={n}
-                aria-label={n}
-                aria-pressed={n === region}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse") label(n);
-                }}
-                onPointerLeave={() => label("")}
-                onClick={() => change(n)}
-                onKeyDown={(e) => {
-                  if (["Enter", " "].includes(e.key)) {
-                    e.preventDefault();
-                    change(n);
-                  }
-                }}
-              >
-                <title>{n}</title>
-              </path>
-            ))}
-          </svg>
-          <b>
-            <MapPin />
-            {hover || region}
-          </b>
+          {zoom && (
+            <div
+              className="mapFilters"
+              role="group"
+              aria-label="Filter highlights"
+            >
+              {filters.map((name) => (
+                <button
+                  key={name}
+                  aria-pressed={filter === name}
+                  onClick={() => {
+                    panel.current.scrollTop = 0;
+                    setFilter(name);
+                    setActive(null);
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="mapCanvas">
+            <svg
+              ref={svg}
+              className="india"
+              viewBox="0 0 630 630"
+              aria-label="India states and union territories"
+            >
+              <g style={{ transform: zoom?.transform }}>
+                {regions.map((n) => (
+                  <path
+                    vectorEffect="non-scaling-stroke"
+                    d={shapes[n]}
+                    role="button"
+                    tabIndex={zoom && region !== n ? -1 : 0}
+                    key={n}
+                    aria-label={n}
+                    aria-pressed={n === region}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") label(n);
+                    }}
+                    onPointerLeave={() => label("")}
+                    onClick={() => change(n)}
+                    onKeyDown={(e) => {
+                      if (["Enter", " "].includes(e.key)) {
+                        e.preventDefault();
+                        change(n);
+                      }
+                    }}
+                  >
+                    <title>{n}</title>
+                  </path>
+                ))}
+              </g>
+            </svg>
+            {zoom && (
+              <StateMap
+                key={region}
+                pins={pins}
+                active={active}
+                choosePin={choosePin}
+              />
+            )}
+          </div>
+          {!zoom && (
+            <b>
+              <MapPin />
+              {hover || region}
+            </b>
+          )}
+          {zoom && (
+            <div
+              ref={panel}
+              className="pinPanel"
+              aria-live="polite"
+              data-native-scroll
+            >
+              {current ? (
+                <>
+                  <button className="pinBack" onClick={() => setActive(null)}>
+                    All highlights
+                  </button>
+                  <h3>{current.stop.name}</h3>
+                  <div>
+                    {current.landmark ? region : current.place.name} ·{" "}
+                    {current.area}
+                  </div>
+                  {!current.landmark && (
+                    <div>Best time to visit {current.place.season}</div>
+                  )}
+                  {current.note && <div>{current.note}</div>}
+                  {current.tags.includes("Local food") && (
+                    <a
+                      className="dishLink"
+                      href={maps(
+                        current.place.activities[2] +
+                          " near " +
+                          current.stop.name +
+                          " " +
+                          current.place.name,
+                      )}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Find {current.place.activities[2]} nearby <ExternalLink />
+                    </a>
+                  )}
+                  {nearbyPins.length > 0 && (
+                    <div>
+                      Nearby ·{" "}
+                      {nearbyPins.map((pin) => pin.stop.name).join(" · ")}
+                    </div>
+                  )}
+                  <div className="pinActions">
+                    <a
+                      href={maps(current.stop.lat + "," + current.stop.lng)}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Directions <ExternalLink />
+                    </a>
+                    <button onClick={() => details(current.place)}>
+                      Explore {current.place.name} <ArrowRight />
+                    </button>
+                  </div>
+                </>
+              ) : pins.length === 0 ? (
+                <p>
+                  No mapped {filter.toLowerCase()} in {region} yet.
+                </p>
+              ) : (
+                pins.map(({ stop, place, landmark, area }, i) => (
+                  <button
+                    className="pinRow"
+                    key={place.id + "-" + stop.name}
+                    onClick={() => choosePin(i)}
+                  >
+                    <span>{i + 1}</span>
+                    {filter === "Local food"
+                      ? place.activities[2] + " near " + stop.name
+                      : stop.name}
+                    <small>{landmark ? area : place.name}</small>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
         </div>
         <section className="feature">
           <div className="photo" key={p.id}>
@@ -422,6 +613,7 @@ export function Atlas({ details, embedded = false, initialPlace }) {
       <small>
         Map adapted from{" "}
         <a href="https://github.com/udit-001/india-maps-data">India Maps</a> ·
+        Some pins mark access points. Food pins show areas to search nearby. ·
         Towns and landmarks from{" "}
         <a href="https://www.geonames.org/">GeoNames</a> (
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·

@@ -126,8 +126,7 @@
 .home .catalog .continue {
   background-color: var(--earth);
   background-image:
-    linear-gradient(100deg, #09090abd, #09090a30),
-    var(--landscape);
+    linear-gradient(100deg, #09090abd, #09090a30), var(--landscape);
   background-position: center, var(--banner-position, center);
   background-size: cover;
   background-repeat: no-repeat;
@@ -334,4 +333,269 @@
   to {
     transform: scale(1) translateX(0);
   }
+}
+
+.atlas .mapbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 54px 8px 42px;
+  min-width: 0;
+}
+.atlas .mapbox.focusedMap {
+  padding-bottom: 10px;
+}
+.mapCanvas {
+  position: relative;
+  width: min(100%, 510px);
+  aspect-ratio: 1;
+  flex: none;
+}
+.atlas .mapbox .mapCanvas .india {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+}
+.india g {
+  transition: transform 0.72s cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+.atlas .india path {
+  transition:
+    opacity 0.36s,
+    fill 0.3s,
+    stroke 0.3s;
+}
+.focusedMap .india path[aria-pressed="false"] {
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.focusedMap .mapCanvas {
+  width: 100%;
+  height: clamp(310px, 42vh, 430px);
+  max-width: none;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.focusedMap .india {
+  pointer-events: none;
+}
+.mapFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  padding: 10px 4px;
+}
+.mapFilters button {
+  padding: 8px 11px;
+  border: 1px solid #81989577;
+  border-radius: 24px;
+  font-size: 13px;
+  min-height: 38px;
+  color: inherit;
+}
+.mapFilters button[aria-pressed="true"] {
+  background: #153c32;
+  color: white;
+}
+.home .mapFilters button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--earth);
+}
+.stateMap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #dde7de;
+  animation: mapArrival 0.38s 0.38s both;
+  isolation: isolate;
+}
+@keyframes mapArrival {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.stateMap .leaflet-tile {
+  mix-blend-mode: normal;
+}
+.stateMap .statePin {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.stateMap .leaflet-control-attribution {
+  font-size: 10px;
+}
+.focusedMap .pinPanel {
+  margin-top: 10px;
+  max-height: 222px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pinPanel p {
+  color: inherit;
+}
+.pinPanel .dishLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal);
+  margin: 6px 0;
+}
+.pinPanel .pinRow {
+  text-align: left;
+}
+.atlas .split:has(.focusedMap) {
+  align-items: start;
+}
+.statePin span,
+.pinRow span {
+  display: grid;
+  place-items: center;
+  background: #143d34;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid white;
+  font: 600 14px var(--sans);
+  box-shadow: 0 3px 12px #06152040;
+  flex: none;
+}
+.statePin:is(:hover, [aria-pressed="true"]) span {
+  background: #ffdb93;
+  color: #182a26;
+  border-color: #17382f;
+}
+.allIndia,
+.pinPanel {
+  color: #153c32;
+  background: #ffffffdc;
+  backdrop-filter: blur(18px);
+  border: 1px solid #fff7;
+  box-shadow: 0 5px 18px #0001;
+}
+.home .allIndia,
+.home .pinPanel {
+  background: color-mix(in srgb, var(--earth) 82%, transparent);
+  color: white;
+  border-color: #fff3;
+}
+.allIndia {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 0 14px;
+  min-height: 42px;
+  font-size: 14px;
+  border-radius: 30px;
+}
+.allIndia svg {
+  transform: rotate(180deg);
+}
+.pinPanel {
+  width: calc(100% - 10px);
+  border-radius: 19px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  scroll-margin-bottom: 12px;
+}
+.pinPanel h3 {
+  font-size: 21px;
+  margin: 0 0 4px;
+}
+.pinRow {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 5px 0;
+}
+.pinRow + .pinRow {
+  border-top: 1px solid #8884;
+}
+.pinRow small {
+  margin-left: auto;
+  text-align: right;
+  color: inherit;
+}
+.pinRow span {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  border: 1px solid #fff6;
+}
+.pinActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  justify-content: space-between;
+}
+.pinActions a,
+.pinActions button,
+.pinBack {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.pinPanel .pinRow:hover,
+.mapbox .allIndia:hover {
+  color: var(--teal);
+}
+@media (max-width: 800px) {
+  .mapbox:not(.focusedMap) .mapCanvas {
+    max-width: 360px;
+  }
+  .mapbox .allIndia {
+    top: 7px;
+    left: 8px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .pinPanel {
+    padding: 6px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .india g {
+    transition: none;
+  }
+  .stateMap {
+    animation: none;
+  }
+}
+.stateMap .pinCount span {
+  background: #fff;
+  color: #123e32;
+  border: 2px solid #154a38;
+  box-shadow: 0 0 0 5px #16483554, 0 3px 10px #0003;
+  width: 36px;
+  height: 36px;
+}
+.stateMap .pinCount span::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 16px;
+  line-height: 16px;
+  border-radius: 50%;
+  background: #143d34;
+  color: white;
 }
