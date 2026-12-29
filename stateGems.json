@@ -1,0 +1,1324 @@
+[
+  {
+    "state": "Andhra Pradesh",
+    "name": "Belum Caves",
+    "kind": "Caves",
+    "lat": 15.10212,
+    "lng": 78.11188,
+    "season": "Nov–Feb · morning",
+    "area": "Site"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "name": "Sangetsar Lake (Madhuri Lake)",
+    "kind": "Lakes",
+    "lat": 27.72,
+    "lng": 91.82,
+    "season": "Apr–May or Oct · check road access",
+    "area": "Lake"
+  },
+  {
+    "state": "Assam",
+    "name": "Chandubi Lake",
+    "kind": "Lakes",
+    "lat": 25.87977,
+    "lng": 91.4196,
+    "season": "Nov–Feb · early morning",
+    "area": "Lake"
+  },
+  {
+    "state": "Bihar",
+    "name": "Barabar Caves",
+    "kind": "Caves",
+    "lat": 25.005798,
+    "lng": 85.063619,
+    "season": "Nov–Feb · before midday",
+    "area": "Site"
+  },
+  {
+    "state": "Chhattisgarh",
+    "name": "Kotumsar Cave",
+    "kind": "Caves",
+    "lat": 18.87174,
+    "lng": 81.935,
+    "season": "Nov–Feb · outside the monsoon",
+    "area": "Site"
+  },
+  {
+    "state": "Goa",
+    "name": "Harvalem Waterfall",
+    "kind": "Waterfalls",
+    "lat": 15.55101,
+    "lng": 74.02672,
+    "season": "Sep–Nov · after the rains",
+    "area": "Site"
+  },
+  {
+    "state": "Gujarat",
+    "name": "Modhera Sun Temple",
+    "kind": "Heritage",
+    "lat": 23.583806,
+    "lng": 72.132686,
+    "season": "Nov–Feb · early morning",
+    "area": "Site"
+  },
+  {
+    "state": "Haryana",
+    "name": "Sultanpur National Park",
+    "kind": "Nature",
+    "lat": 28.4623,
+    "lng": 76.8899,
+    "season": "Nov–Feb · morning birdwatching",
+    "area": "Park"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "name": "Prashar Lake",
+    "kind": "Lakes",
+    "lat": 31.75426,
+    "lng": 77.10141,
+    "season": "Apr–Jun or Sep–Oct · clear mornings",
+    "area": "Lake"
+  },
+  {
+    "state": "Jharkhand",
+    "name": "Dassam Falls",
+    "kind": "Waterfalls",
+    "lat": 23.1468,
+    "lng": 85.4671,
+    "season": "Oct–Mar · daylight",
+    "area": "Site"
+  },
+  {
+    "state": "Karnataka",
+    "name": "Gaganachukki Falls",
+    "kind": "Waterfalls",
+    "lat": 12.29339,
+    "lng": 77.16883,
+    "season": "Aug–Oct · post-monsoon flow",
+    "area": "Site"
+  },
+  {
+    "state": "Kerala",
+    "name": "Pookode Lake",
+    "kind": "Lakes",
+    "lat": 11.54246,
+    "lng": 76.02722,
+    "season": "Oct–Feb · first boating slot",
+    "area": "Lake"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "name": "Udayagiri Caves, Vidisha",
+    "kind": "Caves",
+    "lat": 23.536389,
+    "lng": 77.77222,
+    "season": "Nov–Feb · morning",
+    "area": "Site"
+  },
+  {
+    "state": "Maharashtra",
+    "name": "Karla Caves",
+    "kind": "Caves",
+    "lat": 18.78333,
+    "lng": 73.47056,
+    "season": "Oct–Feb · morning climb",
+    "area": "Site"
+  },
+  {
+    "state": "Manipur",
+    "name": "Keibul Lamjao National Park",
+    "kind": "Nature",
+    "lat": 24.4846,
+    "lng": 93.8464,
+    "season": "Nov–Mar · early morning",
+    "area": "Park"
+  },
+  {
+    "state": "Meghalaya",
+    "name": "Krang Suri Falls",
+    "kind": "Waterfalls",
+    "lat": 25.28736,
+    "lng": 92.1257,
+    "season": "Oct–Mar · 11 am–2 pm for sunlight",
+    "area": "Site"
+  },
+  {
+    "state": "Mizoram",
+    "name": "Vantawng Falls",
+    "kind": "Waterfalls",
+    "lat": 23.25692,
+    "lng": 92.76246,
+    "season": "Sep–Nov · after the rains",
+    "area": "Site"
+  },
+  {
+    "state": "Nagaland",
+    "name": "Dzuleke village",
+    "kind": "Villages",
+    "lat": 25.620995,
+    "lng": 93.956588,
+    "season": "Oct–Apr · daylight village walks",
+    "area": "Site"
+  },
+  {
+    "state": "Odisha",
+    "name": "Dhauli Shanti Stupa",
+    "kind": "Heritage",
+    "lat": 20.19245,
+    "lng": 85.83958,
+    "season": "Nov–Feb · late afternoon",
+    "area": "Site"
+  },
+  {
+    "state": "Punjab",
+    "name": "Harike Wetland",
+    "kind": "Nature",
+    "lat": 31.16163,
+    "lng": 74.98815,
+    "season": "Nov–Feb · winter birdwatching",
+    "area": "Wetland"
+  },
+  {
+    "state": "Rajasthan",
+    "name": "Chand Baori, Abhaneri",
+    "kind": "Heritage",
+    "lat": 27.00723,
+    "lng": 76.60649,
+    "season": "Oct–Mar · morning light",
+    "area": "Site"
+  },
+  {
+    "state": "Sikkim",
+    "name": "Buddha Park, Ravangla",
+    "kind": "Viewpoints",
+    "lat": 27.31163,
+    "lng": 88.36393,
+    "season": "Mar–May or Oct–Nov · morning views",
+    "area": "Site"
+  },
+  {
+    "state": "Tamil Nadu",
+    "name": "Pichavaram mangroves",
+    "kind": "Nature",
+    "lat": 11.4315,
+    "lng": 79.78087,
+    "season": "Nov–Feb · early boat ride",
+    "area": "Boathouse"
+  },
+  {
+    "state": "Telangana",
+    "name": "Ramappa Temple",
+    "kind": "Heritage",
+    "lat": 18.25917,
+    "lng": 79.94333,
+    "season": "Nov–Feb · morning",
+    "area": "Site"
+  },
+  {
+    "state": "Tripura",
+    "name": "Unakoti rock carvings",
+    "kind": "Heritage",
+    "lat": 24.31661,
+    "lng": 92.06661,
+    "season": "Oct–Mar · morning walk",
+    "area": "Site"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Panch Mahal, Fatehpur Sikri",
+    "kind": "Heritage",
+    "lat": 27.096866,
+    "lng": 77.665508,
+    "season": "Nov–Feb · early morning",
+    "area": "Palace"
+  },
+  {
+    "state": "Uttarakhand",
+    "name": "Bhimtal Lake",
+    "kind": "Lakes",
+    "lat": 29.34306,
+    "lng": 79.55917,
+    "season": "Mar–Jun or Oct–Nov · morning",
+    "area": "Lake"
+  },
+  {
+    "state": "West Bengal",
+    "name": "Sumendu Lake, Mirik",
+    "kind": "Lakes",
+    "lat": 26.88944,
+    "lng": 88.18278,
+    "season": "Mar–May or Oct–Nov · morning reflections",
+    "area": "Lake"
+  },
+  {
+    "state": "Andaman and Nicobar Islands",
+    "name": "Wandoor Beach",
+    "kind": "Beaches",
+    "lat": 11.595765,
+    "lng": 92.607944,
+    "season": "Oct–May · morning or late afternoon",
+    "area": "Beach",
+    "note": "Swimming is prohibited at Wandoor Beach."
+  },
+  {
+    "state": "Chandigarh",
+    "name": "Government Museum and Art Gallery",
+    "kind": "Museums",
+    "lat": 30.74899,
+    "lng": 76.78747,
+    "season": "Oct–Mar · late morning",
+    "area": "Sector 10 museum"
+  },
+  {
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "name": "Vanganga Lake Garden",
+    "kind": "Lakes",
+    "lat": 20.3118,
+    "lng": 72.9703,
+    "season": "Nov–Feb · late afternoon",
+    "area": "Dadra garden"
+  },
+  {
+    "state": "Delhi",
+    "name": "Agrasen ki Baoli",
+    "kind": "Heritage",
+    "lat": 28.62609,
+    "lng": 77.22501,
+    "season": "Nov–Feb · first hour after opening",
+    "area": "Stepwell"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "name": "Manasbal Lake",
+    "kind": "Lakes",
+    "lat": 34.25417,
+    "lng": 74.68618,
+    "season": "May–Sep · early morning",
+    "area": "Manasbal Park shoreline"
+  },
+  {
+    "state": "Ladakh",
+    "name": "Basgo Monastery",
+    "kind": "Heritage",
+    "lat": 34.22435,
+    "lng": 77.27658,
+    "season": "Jun–Aug · morning",
+    "area": "Hilltop monastery"
+  },
+  {
+    "state": "Lakshadweep",
+    "name": "Anthan Beach, Agatti",
+    "kind": "Beaches",
+    "lat": 10.83355,
+    "lng": 72.18146,
+    "season": "Nov–Mar · late afternoon",
+    "area": "Lagoon shore",
+    "note": "A Lakshadweep entry permit is required.",
+    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/"
+  },
+  {
+    "state": "Puducherry",
+    "name": "Arikamedu",
+    "kind": "Heritage",
+    "lat": 11.90263,
+    "lng": 79.81938,
+    "season": "Nov–Feb · morning",
+    "area": "Archaeological site"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "name": "Gandikota Gorge",
+    "kind": "Viewpoints",
+    "lat": 14.81472,
+    "lng": 78.28667,
+    "season": "Nov–Feb · first light",
+    "area": "Gorge viewpoint"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "name": "Veerabhadra Temple, Lepakshi",
+    "kind": "Heritage",
+    "lat": 13.80184,
+    "lng": 77.60955,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "Lepakshi|Veerabhadra Temple"
+  },
+  {
+    "state": "Andhra Pradesh",
+    "name": "Borra Caves",
+    "kind": "Caves",
+    "lat": 18.28099,
+    "lng": 83.03957,
+    "season": "Oct–Mar · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "name": "Ziro Valley",
+    "kind": "Lakes",
+    "lat": 27.54167,
+    "lng": 93.81611,
+    "season": "Mar–May or Sep–Nov",
+    "area": "Valley"
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "name": "Sela Pass",
+    "kind": "Viewpoints",
+    "lat": 27.5035,
+    "lng": 92.1045,
+    "season": "Apr–May or Sep–Oct · check road conditions",
+    "area": "Visitor site",
+    "note": "Check pass conditions before travelling."
+  },
+  {
+    "state": "Arunachal Pradesh",
+    "name": "Bomdila Monastery",
+    "kind": "Heritage",
+    "lat": 27.2705,
+    "lng": 92.4186,
+    "season": "Oct–Nov or Apr–May · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Assam",
+    "name": "Kamalabari Satra",
+    "kind": "Heritage",
+    "lat": 26.952866,
+    "lng": 94.171714,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Assam",
+    "name": "Rang Ghar",
+    "kind": "Heritage",
+    "lat": 26.967055,
+    "lng": 94.619086,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "Sivasagar|Rang Ghar"
+  },
+  {
+    "state": "Assam",
+    "name": "Talatal Ghar",
+    "kind": "Heritage",
+    "lat": 26.966305555555557,
+    "lng": 94.62469166666666,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "Sivasagar|Talatal Ghar"
+  },
+  {
+    "state": "Bihar",
+    "name": "Kesaria Stupa",
+    "kind": "Heritage",
+    "lat": 26.33418,
+    "lng": 84.854816,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Bihar",
+    "name": "Vikramashila ruins",
+    "kind": "Heritage",
+    "lat": 25.3244,
+    "lng": 87.2867,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Bihar",
+    "name": "Cyclopean Wall of Rajgir",
+    "kind": "Heritage",
+    "lat": 24.980861,
+    "lng": 85.429456,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Chhattisgarh",
+    "name": "Chitrakote Falls",
+    "kind": "Waterfalls",
+    "lat": 19.206497222222,
+    "lng": 81.699977777778,
+    "season": "Sep–Nov · after the monsoon",
+    "area": "Visitor site",
+    "existingPin": "Jagdalpur|Chitrakote Falls"
+  },
+  {
+    "state": "Chhattisgarh",
+    "name": "Tirathgarh Falls",
+    "kind": "Waterfalls",
+    "lat": 18.9142,
+    "lng": 81.8653,
+    "season": "Oct–Feb · after the monsoon",
+    "area": "Visitor site",
+    "existingPin": "Jagdalpur|Tirathgarh Falls"
+  },
+  {
+    "state": "Chhattisgarh",
+    "name": "Surang Tila, Sirpur",
+    "kind": "Heritage",
+    "lat": 21.3468,
+    "lng": 82.1853,
+    "season": "Oct–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Goa",
+    "name": "Cabo de Rama Fort",
+    "kind": "Heritage",
+    "lat": 15.08861,
+    "lng": 73.92194,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Goa",
+    "name": "Tambdi Surla Mahadev Temple",
+    "kind": "Heritage",
+    "lat": 15.44343,
+    "lng": 74.2454,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Goa",
+    "name": "Fontainhas heritage quarter",
+    "kind": "Heritage",
+    "lat": 15.495,
+    "lng": 73.831,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "Goa|Walk through Fontainhas"
+  },
+  {
+    "state": "Gujarat",
+    "name": "Rani ki Vav",
+    "kind": "Heritage",
+    "lat": 23.85892,
+    "lng": 72.10162,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Gujarat",
+    "name": "Dholavira",
+    "kind": "Heritage",
+    "lat": 23.88611111,
+    "lng": 70.21666667,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Gujarat",
+    "name": "Lothal",
+    "kind": "Heritage",
+    "lat": 22.521388888889,
+    "lng": 72.249444444444,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Haryana",
+    "name": "Pinjore Gardens",
+    "kind": "Heritage",
+    "lat": 30.79428,
+    "lng": 76.91469,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Haryana",
+    "name": "Morni Hills",
+    "kind": "Viewpoints",
+    "lat": 30.7,
+    "lng": 77.08333333,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Haryana",
+    "name": "Sheikh Chilli's Tomb",
+    "kind": "Heritage",
+    "lat": 29.976633,
+    "lng": 76.828133,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "name": "Tabo Monastery",
+    "kind": "Heritage",
+    "lat": 32.09381937,
+    "lng": 78.38227847,
+    "season": "May–Jun or Sep–Oct · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "name": "Chitkul",
+    "kind": "Villages",
+    "lat": 31.351841666667,
+    "lng": 78.436825,
+    "season": "Jun–Sep · check road access",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Himachal Pradesh",
+    "name": "Hatu Peak",
+    "kind": "Treks",
+    "lat": 31.242472,
+    "lng": 77.500306,
+    "season": "Apr–Jun or Sep–Oct · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Jharkhand",
+    "name": "Hundru Falls",
+    "kind": "Waterfalls",
+    "lat": 23.45058,
+    "lng": 85.6661,
+    "season": "Oct–Feb · daylight",
+    "area": "Visitor site",
+    "existingPin": "Ranchi|Hundru Falls"
+  },
+  {
+    "state": "Jharkhand",
+    "name": "Hirni Falls",
+    "kind": "Waterfalls",
+    "lat": 22.80766,
+    "lng": 85.36451,
+    "season": "Oct–Feb · daylight",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Jharkhand",
+    "name": "Patratu Dam",
+    "kind": "Lakes",
+    "lat": 23.6135,
+    "lng": 85.29383,
+    "season": "Oct–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Karnataka",
+    "name": "Durga Temple, Aihole",
+    "kind": "Heritage",
+    "lat": 16.018888888889,
+    "lng": 75.881944444444,
+    "season": "Oct–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Karnataka",
+    "name": "Pattadakal temple complex",
+    "kind": "Heritage",
+    "lat": 15.951333333333,
+    "lng": 75.814638888889,
+    "season": "Oct–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Karnataka",
+    "name": "Yana Rocks",
+    "kind": "Caves",
+    "lat": 14.58898,
+    "lng": 74.5659,
+    "season": "Oct–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Kerala",
+    "name": "Bekal Fort",
+    "kind": "Heritage",
+    "lat": 12.3929,
+    "lng": 75.0336,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Kerala",
+    "name": "Gavi Ecotourism Centre",
+    "kind": "Nature",
+    "lat": 9.44047778,
+    "lng": 77.16034722,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Kerala",
+    "name": "Thenmala Dam",
+    "kind": "Lakes",
+    "lat": 8.95734,
+    "lng": 77.0652,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "name": "Bhojeshwar Temple",
+    "kind": "Heritage",
+    "lat": 23.1003,
+    "lng": 77.5797,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "name": "Bagh Caves",
+    "kind": "Caves",
+    "lat": 22.322675,
+    "lng": 74.80621111,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Madhya Pradesh",
+    "name": "Rani Roopmati Pavilion",
+    "kind": "Viewpoints",
+    "lat": 22.32429,
+    "lng": 75.40519,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Maharashtra",
+    "name": "Arthur Lake, Bhandardara",
+    "kind": "Lakes",
+    "lat": 19.52916667,
+    "lng": 73.75138889,
+    "season": "Nov–Feb · morning",
+    "area": "Lake shore"
+  },
+  {
+    "state": "Maharashtra",
+    "name": "Murud-Janjira Fort",
+    "kind": "Heritage",
+    "lat": 18.299772222222,
+    "lng": 72.964238888889,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Maharashtra",
+    "name": "Sindhudurg Fort",
+    "kind": "Heritage",
+    "lat": 16.04199662,
+    "lng": 73.45985873,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Manipur",
+    "name": "Kangla Fort",
+    "kind": "Heritage",
+    "lat": 24.808,
+    "lng": 93.94,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "Imphal|Kangla Fort"
+  },
+  {
+    "state": "Manipur",
+    "name": "Loktak Lake at Sendra",
+    "kind": "Lakes",
+    "lat": 24.5083,
+    "lng": 93.8139,
+    "season": "Nov–Feb · early morning for birds",
+    "area": "Sendra viewpoint"
+  },
+  {
+    "state": "Manipur",
+    "name": "INA Memorial, Moirang",
+    "kind": "Museums",
+    "lat": 24.5067,
+    "lng": 93.7714,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Meghalaya",
+    "name": "Nartiang Monoliths",
+    "kind": "Heritage",
+    "lat": 25.5792,
+    "lng": 92.2181,
+    "season": "Oct–Apr · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Meghalaya",
+    "name": "Umiam Lake",
+    "kind": "Lakes",
+    "lat": 25.6532,
+    "lng": 91.8843,
+    "season": "Oct–Apr · morning",
+    "area": "Visitor site",
+    "existingPin": "Shillong|Umiam Lake"
+  },
+  {
+    "state": "Meghalaya",
+    "name": "Balpakram National Park",
+    "kind": "Nature",
+    "lat": 25.41667,
+    "lng": 90.86667,
+    "season": "Oct–Apr · morning",
+    "area": "National park"
+  },
+  {
+    "state": "Mizoram",
+    "name": "Solomon’s Temple",
+    "kind": "Heritage",
+    "lat": 23.72508,
+    "lng": 92.69455,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Mizoram",
+    "name": "Tam Dil",
+    "kind": "Lakes",
+    "lat": 23.738888888888887,
+    "lng": 92.95277777777778,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Mizoram",
+    "name": "Mizoram State Museum",
+    "kind": "Museums",
+    "lat": 23.727696,
+    "lng": 92.708096,
+    "season": "Oct–Mar · check the museum schedule",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Nagaland",
+    "name": "Khonoma",
+    "kind": "Villages",
+    "lat": 25.6522,
+    "lng": 94.0229,
+    "season": "Oct–Mar · morning",
+    "area": "Visitor site",
+    "existingPin": "Kohima|Khonoma"
+  },
+  {
+    "state": "Nagaland",
+    "name": "Dzükou Valley",
+    "kind": "Treks",
+    "lat": 25.553479,
+    "lng": 94.067024,
+    "season": "Jun–Jul for lilies or Sep–Nov for clearer trails",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Nagaland",
+    "name": "Kisama Heritage Village",
+    "kind": "Heritage",
+    "lat": 25.616182,
+    "lng": 94.114627,
+    "season": "Early Dec for the Hornbill Festival",
+    "area": "Visitor site",
+    "existingPin": "Kohima|Kisama Heritage Village"
+  },
+  {
+    "state": "Odisha",
+    "name": "Ratnagiri Buddhist Complex",
+    "kind": "Heritage",
+    "lat": 20.641194444444444,
+    "lng": 86.33533333333334,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Odisha",
+    "name": "Lalitgiri Buddhist Complex",
+    "kind": "Heritage",
+    "lat": 20.5894,
+    "lng": 86.2506,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Odisha",
+    "name": "Udayagiri Buddhist Complex",
+    "kind": "Heritage",
+    "lat": 20.653599,
+    "lng": 86.29081,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Punjab",
+    "name": "Qila Mubarak, Patiala",
+    "kind": "Heritage",
+    "lat": 30.3242743,
+    "lng": 76.4007578,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Punjab",
+    "name": "Sheesh Mahal, Patiala",
+    "kind": "Heritage",
+    "lat": 30.306528,
+    "lng": 76.396111,
+    "season": "Nov–Feb · late afternoon",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Punjab",
+    "name": "Rupnagar Wetland",
+    "kind": "Nature",
+    "lat": 30.9811,
+    "lng": 76.5189,
+    "season": "Nov–Feb · morning",
+    "area": "Wetland outlet"
+  },
+  {
+    "state": "Rajasthan",
+    "name": "Kumbhalgarh Fort",
+    "kind": "Heritage",
+    "lat": 25.14916667,
+    "lng": 73.58111111,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "|Kumbhalgarh"
+  },
+  {
+    "state": "Rajasthan",
+    "name": "Bhangarh Fort",
+    "kind": "Heritage",
+    "lat": 27.095833333333335,
+    "lng": 76.2875,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Rajasthan",
+    "name": "Kiradu temples",
+    "kind": "Heritage",
+    "lat": 25.7528,
+    "lng": 71.0977,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Sikkim",
+    "name": "Yuksom village",
+    "kind": "Villages",
+    "lat": 27.369166666667,
+    "lng": 88.222222222222,
+    "season": "Mar–May or Oct–Nov · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Sikkim",
+    "name": "Dubdi Monastery",
+    "kind": "Heritage",
+    "lat": 27.36358,
+    "lng": 88.2268,
+    "season": "Mar–May or Oct–Nov · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Sikkim",
+    "name": "Rumtek Monastery",
+    "kind": "Heritage",
+    "lat": 27.288611111111,
+    "lng": 88.561388888889,
+    "season": "Mar–May or Oct–Nov · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Tamil Nadu",
+    "name": "Gingee Fort",
+    "kind": "Heritage",
+    "lat": 12.250833333333,
+    "lng": 79.395833333333,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Tamil Nadu",
+    "name": "Danish Fort, Tharangambadi",
+    "kind": "Heritage",
+    "lat": 11.024475,
+    "lng": 79.855319,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Tamil Nadu",
+    "name": "Gangaikonda Cholapuram",
+    "kind": "Heritage",
+    "lat": 11.20524,
+    "lng": 79.45278,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Telangana",
+    "name": "Bhongir Fort",
+    "kind": "Heritage",
+    "lat": 17.51642941215642,
+    "lng": 78.8925417417046,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Telangana",
+    "name": "Medak Cathedral",
+    "kind": "Heritage",
+    "lat": 18.0537,
+    "lng": 78.2671,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Telangana",
+    "name": "Pakhal Lake",
+    "kind": "Lakes",
+    "lat": 17.95,
+    "lng": 79.983333333333,
+    "season": "Nov–Feb · morning for birds",
+    "area": "Lake"
+  },
+  {
+    "state": "Tripura",
+    "name": "Neermahal",
+    "kind": "Heritage",
+    "lat": 23.506665,
+    "lng": 91.315441,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Tripura",
+    "name": "Shyam Sundar Tilla, Pilak",
+    "kind": "Heritage",
+    "lat": 23.22974,
+    "lng": 91.59772,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Tripura",
+    "name": "Chabimura rock carvings",
+    "kind": "Heritage",
+    "lat": 23.541959,
+    "lng": 91.60572,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Chunar Fort",
+    "kind": "Heritage",
+    "lat": 25.1255,
+    "lng": 82.8747,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Kalinjar Fort",
+    "kind": "Heritage",
+    "lat": 24.9997,
+    "lng": 80.4852,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Dhamek Stupa, Sarnath",
+    "kind": "Heritage",
+    "lat": 25.38063,
+    "lng": 83.02456,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Uttarakhand",
+    "name": "Jageshwar",
+    "kind": "Heritage",
+    "lat": 29.637305555556,
+    "lng": 79.854722222222,
+    "season": "Apr–Jun or Oct–Nov · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Uttarakhand",
+    "name": "Binsar Wildlife Sanctuary",
+    "kind": "Nature",
+    "lat": 29.716,
+    "lng": 79.7666,
+    "season": "Apr–Jun or Oct–Nov · morning",
+    "area": "Zero Point viewpoint"
+  },
+  {
+    "state": "Uttarakhand",
+    "name": "Kausani",
+    "kind": "Viewpoints",
+    "lat": 29.843055555556,
+    "lng": 79.603333333333,
+    "season": "Apr–Jun or Oct–Nov · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "West Bengal",
+    "name": "Radha Shyam Temple, Bishnupur",
+    "kind": "Heritage",
+    "lat": 23.073888888889,
+    "lng": 87.32,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "West Bengal",
+    "name": "Dakhil Darwaza, Gour",
+    "kind": "Heritage",
+    "lat": 24.860725,
+    "lng": 88.137073,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "West Bengal",
+    "name": "Cooch Behar Palace",
+    "kind": "Heritage",
+    "lat": 26.32689,
+    "lng": 89.4421,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Andaman and Nicobar Islands",
+    "name": "Baratang Limestone Cave",
+    "kind": "Caves",
+    "lat": 12.09299,
+    "lng": 92.74542,
+    "season": "Nov–Apr · start early for the convoy",
+    "area": "Limestone cave",
+    "note": "Forest permits are checked on the route. Confirm the convoy and boat schedule before setting off."
+  },
+  {
+    "state": "Andaman and Nicobar Islands",
+    "name": "Chidiya Tapu",
+    "kind": "Beaches",
+    "lat": 11.490664,
+    "lng": 92.709369,
+    "season": "Nov–Apr · late afternoon",
+    "area": "Visitor site",
+    "existingPin": "Sri Vijaya Puram|Chidiya Tapu"
+  },
+  {
+    "state": "Andaman and Nicobar Islands",
+    "name": "Mount Manipur National Park",
+    "kind": "Nature",
+    "lat": 11.72222,
+    "lng": 92.73278,
+    "season": "Nov–Apr · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Chandigarh",
+    "name": "Le Corbusier Centre",
+    "kind": "Museums",
+    "lat": 30.73039,
+    "lng": 76.799545,
+    "season": "Oct–Mar · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Chandigarh",
+    "name": "Chandigarh Capitol Complex",
+    "kind": "Heritage",
+    "lat": 30.759166666666665,
+    "lng": 76.80472222222222,
+    "season": "Oct–Mar · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Chandigarh",
+    "name": "Garden of Silence",
+    "kind": "Viewpoints",
+    "lat": 30.738500000000002,
+    "lng": 76.82966666666667,
+    "season": "Oct–Mar · late afternoon",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "name": "Moti Daman Fort",
+    "kind": "Heritage",
+    "lat": 20.4085,
+    "lng": 72.8331,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "name": "Gangeshwar Temple",
+    "kind": "Heritage",
+    "lat": 20.70538,
+    "lng": 70.95663,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "Diu|Gangeshwar Temple"
+  },
+  {
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "name": "St Paul’s Church, Diu",
+    "kind": "Heritage",
+    "lat": 20.71454415,
+    "lng": 70.99067212,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site",
+    "existingPin": "Diu|St Paul’s Church"
+  },
+  {
+    "state": "Delhi",
+    "name": "Tughlaqabad Fort",
+    "kind": "Heritage",
+    "lat": 28.514614343,
+    "lng": 77.259971285,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Delhi",
+    "name": "Mehrauli Archaeological Park",
+    "kind": "Heritage",
+    "lat": 28.52083333,
+    "lng": 77.18666667,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Delhi",
+    "name": "Sunder Nursery",
+    "kind": "Nature",
+    "lat": 28.596874,
+    "lng": 77.245339,
+    "season": "Nov–Feb · weekday morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "name": "Martand Sun Temple",
+    "kind": "Heritage",
+    "lat": 33.7454,
+    "lng": 75.21999,
+    "season": "Apr–Oct · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "name": "Aharbal Falls",
+    "kind": "Waterfalls",
+    "lat": 33.64596,
+    "lng": 74.780686,
+    "season": "May–Oct · daylight",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Jammu and Kashmir",
+    "name": "Verinag Spring",
+    "kind": "Lakes",
+    "lat": 33.534828,
+    "lng": 75.249681,
+    "season": "Apr–Oct · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Ladakh",
+    "name": "Alchi Monastery",
+    "kind": "Heritage",
+    "lat": 34.223611111111,
+    "lng": 77.175277777778,
+    "season": "Jun–Sep · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Ladakh",
+    "name": "Lamayuru Monastery",
+    "kind": "Heritage",
+    "lat": 34.28277778,
+    "lng": 76.77444444,
+    "season": "Jun–Sep · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Ladakh",
+    "name": "Likir Monastery",
+    "kind": "Heritage",
+    "lat": 34.29423,
+    "lng": 77.22308,
+    "season": "Jun–Sep · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Lakshadweep",
+    "name": "Minicoy Island",
+    "kind": "Beaches",
+    "lat": 8.294,
+    "lng": 73.0617,
+    "season": "Nov–Mar · late afternoon",
+    "area": "Island",
+    "note": "A Lakshadweep entry permit is required.",
+    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/"
+  },
+  {
+    "state": "Lakshadweep",
+    "name": "Bangaram Island",
+    "kind": "Beaches",
+    "lat": 10.938888888889,
+    "lng": 72.286111111111,
+    "season": "Nov–Mar · morning lagoon light",
+    "area": "Island",
+    "note": "A Lakshadweep entry permit is required.",
+    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/"
+  },
+  {
+    "state": "Lakshadweep",
+    "name": "Tip Beach, Kalpeni",
+    "kind": "Beaches",
+    "lat": 10.1148,
+    "lng": 73.6519,
+    "season": "Nov–Mar · late afternoon",
+    "area": "Tip Beach",
+    "note": "A Lakshadweep entry permit is required.",
+    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/"
+  },
+  {
+    "state": "Puducherry",
+    "name": "French War Memorial, Puducherry",
+    "kind": "Heritage",
+    "lat": 11.93192,
+    "lng": 79.83535,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  },
+  {
+    "state": "Puducherry",
+    "name": "Paradise Beach, Puducherry",
+    "kind": "Beaches",
+    "lat": 11.86984,
+    "lng": 79.81975,
+    "season": "Nov–Feb · before midday",
+    "area": "Beach"
+  },
+  {
+    "state": "Puducherry",
+    "name": "Ousteri Lake",
+    "kind": "Lakes",
+    "lat": 11.955,
+    "lng": 79.745,
+    "season": "Nov–Feb · morning",
+    "area": "Visitor site"
+  }
+]

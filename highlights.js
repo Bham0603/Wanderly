@@ -1,9 +1,12 @@
 import { itineraryFor } from "./itineraries";
+import { additionalCategories } from "./additionalGuides";
+import { gems } from "./hiddenGems";
 import { sites } from "./local.json";
 import { stops } from "./stopData";
 
 export const filters = [
   "All",
+  "Hidden gems",
   "Tourist places",
   "Trek points",
   "Viewpoints",
@@ -13,6 +16,7 @@ export const filters = [
 // Indices refer to the same ordered stop records used by the trip planner.
 // Food markers identify areas to look for the local dish, not individual vendors.
 const categories = {
+  ...additionalCategories,
   // Destination: [views, food areas, walks and treks]
   Jaisalmer: [[2, 3, 8], [0]],
   Jaipur: [[0, 4, 5], [8]],
@@ -97,6 +101,7 @@ export function highlights(group) {
     const pins = plan.stops.map((stop, i) => {
       const hill = place.name === "Mussoorie" ? stops[i] : null;
       const tags = [];
+      if (gems[place.name + "|" + stop.name]) tags.push("Hidden gems");
       if (views.includes(i) || hill?.tag === "Views") tags.push("Viewpoints");
       if (food.includes(i)) tags.push("Local food");
       if (treks.includes(i) || hill?.tag === "Treks") tags.push("Trek points");

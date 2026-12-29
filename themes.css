@@ -92,6 +92,7 @@
 }
 .home .catalog .title h2,
 .home .catalog .atlas > .row h2,
+.home .catalog .gemShelf h2,
 .home .continue h2 {
   font:
     400 clamp(34px, 5.3vw, 90px)/1.05 "Italiana",
@@ -407,6 +408,96 @@
   background: var(--accent);
   color: var(--earth);
 }
+.gemShelf {
+  margin: clamp(48px, 7vw, 108px) 0;
+}
+.gemShelf .mapFilters {
+  padding: 20px 0;
+}
+.gemShelf select {
+  max-width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #81989577;
+  border-radius: 24px;
+  color: inherit;
+  background: #81989519;
+  font: inherit;
+  font-size: 14px;
+}
+.gemShelf option { color: #142e25; background: white; }
+.gemCoordinates { display: block; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.gemGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 24px);
+}
+.gemCard {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  min-height: 215px;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  text-align: left;
+  color: white;
+  background: #18362f;
+}
+.gemCard img, .gemCard::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 800ms ease;
+}
+.gemCard::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(transparent 28%, #06191450 54%, #03100df2);
+  box-shadow: inset 0 0 0 1px #ffffff38;
+  border-radius: inherit;
+}
+.gemCard > svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 1px solid #ffffff85;
+  border-radius: 50%;
+  background: #081c174d;
+  backdrop-filter: blur(14px);
+  transform: rotate(-45deg);
+}
+.gemCard span {
+  position: absolute;
+  inset: auto 8% 8%;
+  display: grid;
+  gap: 5px;
+}
+.atlas .gemCard small {
+  color: #fff;
+  opacity: .95;
+  text-shadow: 0 1px 4px #000;
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+.gemCard strong {
+  font-size: clamp(17px, 1.65vw, 28px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gemCard:is(:hover, :focus-visible) img { transform: scale(1.06); }
+}
+@media (max-width: 820px) {
+  .gemGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gemCard { border-radius: 15px; }
+}
 .stateMap {
   position: absolute;
   inset: 0;
@@ -584,7 +675,9 @@
   background: #fff;
   color: #123e32;
   border: 2px solid #154a38;
-  box-shadow: 0 0 0 5px #16483554, 0 3px 10px #0003;
+  box-shadow:
+    0 0 0 5px #16483554,
+    0 3px 10px #0003;
   width: 36px;
   height: 36px;
 }
@@ -598,4 +691,102 @@
   border-radius: 50%;
   background: #143d34;
   color: white;
+}
+.focusedMap .pinDetails {
+  max-height: min(78svh, 690px);
+  padding: 0 16px 14px;
+}
+.visitPhoto {
+  position: relative;
+  margin: 0 0 14px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 13px;
+}
+.visitPhoto img {
+  display: block;
+  width: 100%;
+  height: clamp(135px, 22vh, 235px);
+  object-fit: cover;
+  border-radius: 13px;
+}
+.visitPhoto figcaption {
+  max-width: calc(100% - 14px);
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  padding: 4px 9px;
+  border-radius: 16px;
+  background: #071824c9;
+  color: white;
+  font-size: 11px;
+}
+.visitPhoto a {
+  color: inherit;
+}
+.visitNote {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+.visitFacts {
+  display: grid;
+  grid-template-columns: minmax(88px, 30%) 1fr;
+  gap: 9px 14px;
+  margin: 14px 0 8px;
+}
+.visitFacts dt {
+  opacity: 0.8;
+}
+.visitFacts dd {
+  margin: 0;
+  font-weight: 500;
+}
+.visitFacts a,
+.visitSources a {
+  color: var(--teal);
+}
+.visitSources {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.pinTrip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid #8885;
+}
+.pinTrip label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+}
+.atlas .mapbox .pinTrip :is(select, input) {
+  position: static;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid #829b9580;
+  color: inherit;
+  background: #ffffff14;
+  box-shadow: none;
+}
+.pinTrip button {
+  grid-column: 1/-1;
+}
+.home .pinTrip .primary {
+  background: var(--accent);
+  color: var(--earth);
 }

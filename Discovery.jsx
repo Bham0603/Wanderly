@@ -1,6 +1,10 @@
 import React, { useMemo, useRef, useState } from "react";
+import PinVisit from "./PinVisit";
 import dynamic from "next/dynamic";
 import { filters, highlights } from "./highlights";
+import { gems } from "./hiddenGems";
+import stateGems from "./stateGems.json";
+import pinPhotos from "./pinPhotos.json";
 import shapes from "./regions.json";
 import { towns, sites } from "./local.json";
 import { places } from "./places";
@@ -15,6 +19,14 @@ import {
 } from "lucide-react";
 
 const aliases = {
+  spiti: "spiti valley",
+  deoriatal: "deoria tal",
+  chikmagalur: "chikkamagaluru",
+  chikmagaluru: "chikkamagaluru",
+  cherrapunjee: "cherrapunji",
+  sohra: "cherrapunji",
+  nongriat: "double decker living root bridge",
+  nohsngithiang: "seven sisters falls",
   massorie: "mussoorie",
   massoorie: "mussoorie",
   musorie: "mussoorie",
@@ -52,14 +64,22 @@ export function entries(p) {
   ];
 }
 export const match = (p, q) =>
-  [p.name, p.state, p.tags, ...entries(p).flatMap(([tag, a]) => [tag, a])]
+  [
+    p.name,
+    p.state,
+    p.tags,
+    ...entries(p).flatMap(([tag, a]) => [tag, a]),
+    ...gemCards.filter((card) => card.place === p).map((card) => card.name),
+  ]
     .join(" ")
     .toLowerCase()
     .includes(clean(q));
 export function nearby(q) {
   const s = clean(q);
   if (s.length < 2) return [];
-  const list = [];
+  const list = stateGems
+    .filter(({ name }) => name.toLowerCase().includes(s))
+    .map((gem) => ({ ...gem, x: gem.lat, y: gem.lng }));
   for (const [name, state, x, y] of towns) {
     if (
       name.toLowerCase().startsWith(s) &&
@@ -75,7 +95,7 @@ export function nearby(q) {
     )
     .slice(0, 8);
 }
-export function localGuide({ name, state, x, y }) {
+export function localGuide({ name, state, x, y, season, kind }) {
   const points = sites
     .map(([n, kind, lat, lng]) => ({
       n,
@@ -97,14 +117,21 @@ export function localGuide({ name, state, x, y }) {
       kind + " · " + d.toFixed(1) + " km",
       lat + "," + lng,
     ]);
+  const key = state + "|" + name;
+  if (season) points.unshift(["Visit", name, season, x + "," + y]);
   return {
     name,
     state,
+    season,
+    kind,
     local: true,
     id: "local",
     points,
     activities: points.map((p) => p[1]),
-    image: places.find((p) => p.state === state)?.image || "/9.webp",
+    image:
+      pinPhotos[key]?.[0] ||
+      places.find((p) => p.state === state)?.image ||
+      "/9.webp",
   };
 }
 export function More({ name }) {
@@ -229,7 +256,132 @@ export function Guide({ place: p, plan, story }) {
 
 const StateMap = dynamic(() => import("./StateMap"), { ssr: false });
 
-export function Atlas({ details, embedded = false, initialPlace }) {
+const regionalCards = stateGems.map((site) => ({
+  key: site.state + "|" + site.name,
+  name: site.name,
+  kind: site.kind,
+  place: site,
+}));
+const gemCards = Object.entries(gems)
+  .map(([key, kind]) => {
+    const [city, name] = key.split("|");
+    return { key, name, kind, place: places.find((p) => p.name === city) };
+  })
+  .concat(regionalCards);
+
+function pinsFor(group) {
+  const pins = highlights(group);
+  for (const { place: site, key } of regionalCards) {
+    if (site.state !== group[0]?.state) continue;
+    const { name, lat, lng, area, kind } = site;
+    const tags = ["Hidden gems", "Tourist places"];
+    if (["Lakes", "Waterfalls", "Viewpoints", "Nature"].includes(kind))
+      tags.push("Viewpoints");
+    if (kind === "Treks" || name === "Prashar Lake" || name === "Karla Caves")
+      tags.push("Trek points");
+    const existing = pins.find(
+      (pin) =>
+        site.existingPin ===
+        (pin.landmark ? "" : pin.place.name) + "|" + pin.stop.name,
+    );
+    if (existing) {
+      existing.key = key;
+      existing.title = name;
+      existing.season = site.season;
+      existing.stop = { ...existing.stop, lat, lng };
+      existing.tags = [...new Set([...existing.tags, ...tags])];
+      continue;
+    }
+    pins.push({
+      key,
+      place: localGuide({ ...site, x: lat, y: lng }),
+      area,
+      stop: { name, lat, lng },
+      tags,
+      note: site.note,
+      accessSource: site.accessSource,
+    });
+  }
+  return pins;
+}
+
+function HiddenGems({ open }) {
+  const [kind, setKind] = useState("All");
+  const [state, setState] = useState("");
+  const [expanded, setExpanded] = useState(false);
+  const regional = gemCards.filter(
+    (card) => !state || card.place.state === state,
+  );
+  const cards = regional.filter((card) => kind === "All" || card.kind === kind);
+  return (
+    <section className="gemShelf" aria-label="Hidden gems">
+      <div className="row">
+        <h2>Hidden gems</h2>
+        {cards.length > 4 && (
+          <button
+            className="link"
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+          >
+            {expanded ? "Show fewer gems" : "View all " + cards.length}{" "}
+            <ArrowRight />
+          </button>
+        )}
+      </div>
+      <div className="mapFilters" role="group" aria-label="Browse hidden gems">
+        <select
+          aria-label="Hidden gems by state"
+          value={state}
+          onChange={(e) => {
+            setState(e.target.value);
+            setKind("All");
+            setExpanded(false);
+          }}
+        >
+          <option value="">All states and union territories</option>
+          {regions
+            .filter((region) => stateGems.some((site) => site.state === region))
+            .map((state) => (
+              <option key={state}>{state}</option>
+            ))}
+        </select>
+        {["All", ...new Set(regional.map((card) => card.kind))].map((label) => (
+          <button
+            key={label}
+            aria-label={label + " · Hidden gems"}
+            aria-pressed={kind === label}
+            onClick={() => {
+              setKind(label);
+              setExpanded(false);
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="gemGrid">
+        {cards.slice(0, expanded ? undefined : 4).map((card) => (
+          <button className="gemCard" key={card.key} onClick={() => open(card)}>
+            <img loading="lazy" src={pinPhotos[card.key][0]} alt="" />
+            <ArrowRight aria-hidden="true" />
+            <span>
+              <small>{card.place.state}</small>
+              <strong>{card.name}</strong>
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Atlas({
+  details,
+  embedded = false,
+  initialPlace,
+  trips,
+  onAdd,
+}) {
   const Area = embedded ? "section" : "main";
   const svg = useRef(null),
     panel = useRef(null);
@@ -268,7 +420,7 @@ export function Atlas({ details, embedded = false, initialPlace }) {
           Number(b.name === "Mussoorie") - Number(a.name === "Mussoorie"),
       );
   const group = useMemo(() => groupFor(region), [region]);
-  const allPins = useMemo(() => highlights(group), [group]);
+  const allPins = useMemo(() => pinsFor(group), [group]);
   const pins = useMemo(
     () =>
       filter === "All"
@@ -325,6 +477,31 @@ export function Atlas({ details, embedded = false, initialPlace }) {
     pick(item.id);
     details(item);
   }
+  function openGem({ place, name, key }) {
+    const choices = pinsFor(groupFor(place.state)).filter((pin) =>
+      pin.tags.includes("Hidden gems"),
+    );
+    const index = choices.findIndex(
+      (pin) =>
+        pin.key === key || (pin.place === place && pin.stop.name === name),
+    );
+    if (index < 0) return;
+    change(place.state);
+    setFilter("Hidden gems");
+    pick(place.id ?? null);
+    setActive(index);
+    requestAnimationFrame(() => {
+      if (!panel.current) return;
+      panel.current.scrollTop = 0;
+      panel.current.querySelector(".pinBack")?.focus({ preventScroll: true });
+      panel.current.scrollIntoView({
+        block: "center",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    });
+  }
   return (
     <Area className="atlas wrap">
       <div className="row">
@@ -337,6 +514,10 @@ export function Atlas({ details, embedded = false, initialPlace }) {
             const exact = found.find((p) => p.name.toLowerCase() === clean(q));
             if (r) change(r);
             else if (exact) visit(exact);
+            else if (local[0]?.season)
+              openGem(
+                regionalCards.find((card) => card.name === local[0].name),
+              );
             else if (local.length && local[0].name.toLowerCase() === clean(q))
               visit(localGuide(local[0]));
             else if (found.length) visit(found[0]);
@@ -372,7 +553,13 @@ export function Atlas({ details, embedded = false, initialPlace }) {
                 <button
                   type="button"
                   key={g.name + g.state}
-                  onClick={() => visit(localGuide(g))}
+                  onClick={() =>
+                    g.season
+                      ? openGem(
+                          regionalCards.find((card) => card.name === g.name),
+                        )
+                      : visit(localGuide(g))
+                  }
                 >
                   {g.name}
                   <small>{g.state}</small>
@@ -475,7 +662,7 @@ export function Atlas({ details, embedded = false, initialPlace }) {
           {zoom && (
             <div
               ref={panel}
-              className="pinPanel"
+              className={current ? "pinPanel pinDetails" : "pinPanel"}
               aria-live="polite"
               data-native-scroll
             >
@@ -484,15 +671,26 @@ export function Atlas({ details, embedded = false, initialPlace }) {
                   <button className="pinBack" onClick={() => setActive(null)}>
                     All highlights
                   </button>
-                  <h3>{current.stop.name}</h3>
-                  <div>
-                    {current.landmark ? region : current.place.name} ·{" "}
-                    {current.area}
-                  </div>
-                  {!current.landmark && (
-                    <div>Best time to visit {current.place.season}</div>
+                  <PinVisit
+                    key={current.place.id + "-" + current.stop.name}
+                    pin={current}
+                    trips={trips}
+                    onAdd={onAdd}
+                  />
+                  {current.note && (
+                    <div>
+                      {current.note}{" "}
+                      {current.accessSource && (
+                        <a
+                          href={current.accessSource}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Entry permits <ExternalLink size={14} />
+                        </a>
+                      )}
+                    </div>
                   )}
-                  {current.note && <div>{current.note}</div>}
                   {current.tags.includes("Local food") && (
                     <a
                       className="dishLink"
@@ -531,9 +729,10 @@ export function Atlas({ details, embedded = false, initialPlace }) {
               ) : pins.length === 0 ? (
                 <p>
                   No mapped {filter.toLowerCase()} in {region} yet.
+                  {filter === "Hidden gems" && " Browse other states below."}
                 </p>
               ) : (
-                pins.map(({ stop, place, landmark, area }, i) => (
+                pins.map(({ stop, place, landmark, area, title }, i) => (
                   <button
                     className="pinRow"
                     key={place.id + "-" + stop.name}
@@ -542,8 +741,8 @@ export function Atlas({ details, embedded = false, initialPlace }) {
                     <span>{i + 1}</span>
                     {filter === "Local food"
                       ? place.activities[2] + " near " + stop.name
-                      : stop.name}
-                    <small>{landmark ? area : place.name}</small>
+                      : title || stop.name}
+                    <small>{landmark || place.local ? area : place.name}</small>
                   </button>
                 ))
               )}
@@ -619,6 +818,7 @@ export function Atlas({ details, embedded = false, initialPlace }) {
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
         Illustrative imagery
       </small>
+      <HiddenGems open={openGem} />
     </Area>
   );
 }

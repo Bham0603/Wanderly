@@ -119,6 +119,23 @@ export function itineraryItems(template, people, dailyTransport) {
 // Mussoorie uses the same hill-road allowance as its detailed route editor.
 function transfer(place, a, b) {
   if (!a || a === b) return { travel: 0 };
+  const includesStop = (name) => a.name === name || b.name === name;
+  // Uttarakhand Tourism estimates 1–2 hours for the 3 km trail.
+  if (
+    place === "Chopta" &&
+    includesStop("Sari village") &&
+    includesStop("Deoria Tal")
+  )
+    return { travel: 90, mode: "on foot · allow 1–2 hours" };
+  // Karnataka Tourism gives 30 minutes for the trail from Om Beach.
+  if (place === "Gokarna" && includesStop("Half Moon Beach")) {
+    if (includesStop("Om Beach")) return { travel: 30, mode: "on foot" };
+    const road = seconds.Gokarna[a.index === 1 ? 1 : 0][b.index === 1 ? 1 : 0];
+    return {
+      travel: 30 + Math.ceil((road * 1.25) / 300) * 5,
+      mode: "by car and on foot via Om Beach",
+    };
+  }
   const distance = Math.hypot(
     (a.lat - b.lat) * 111,
     (a.lng - b.lng) * 111 * Math.cos((a.lat * Math.PI) / 180),
@@ -137,7 +154,25 @@ function transfer(place, a, b) {
     place === "Mussoorie"
       ? 5 + Math.ceil(duration / 300) * 5
       : Math.ceil((duration * 1.25) / 300) * 5;
-  return { travel: Math.max(5, travel), mode: "by car" };
+  let mode = "by car";
+  if (place === "Champaner" && includesStop("Kalika Mata Temple"))
+    mode = "by car · hill ascent or descent extra";
+  if (
+    place === "Wayanad" ||
+    place === "Chikkamagaluru" ||
+    place === "Pelling" ||
+    place === "Pachmarhi" ||
+    place === "Spiti Valley" ||
+    place === "Agumbe" ||
+    place === "Yercaud" ||
+    place === "Chopta" ||
+    place === "Cherrapunji"
+  )
+    mode = "road time only · allow extra time for trails";
+  return {
+    travel: Math.max(5, travel),
+    mode,
+  };
 }
 
 export function dayRoute(place, template, items) {

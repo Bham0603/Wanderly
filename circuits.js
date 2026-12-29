@@ -1,6 +1,9 @@
+import { additionalRoutes } from "./additionalGuides.js";
+
 // Each day lists an area followed by stops at approximate access points.
 // The daily transport amount is an editable group allowance in rupees.
 export const routes = {
+  ...additionalRoutes,
   Jaisalmer: [
     950,
     [
@@ -445,7 +448,7 @@ export const routes = {
     ],
     [
       "Reiek road",
-      ["Tlawng river crossing", 23.71, 92.65],
+      ["Tlawng river crossing", 23.712071, 92.664214],
       ["Reiek village", 23.696, 92.606],
     ],
   ],

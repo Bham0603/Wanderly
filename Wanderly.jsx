@@ -258,15 +258,42 @@ export default function Wanderly({ initialStory, initialPlace }) {
   const [planDays, setPlanDays] = useState(3);
   const [useSuggestion, setUseSuggestion] = useState(true);
   const offer = planDays === 3 && !stops.length ? itineraryFor(place) : null;
-  function plan(p, selected = [], routeSettings) {
-    setPlanDays(days);
+  const [stopDay, setStopDay] = useState(1);
+  const [editorDay, setEditorDay] = useState(1);
+  function addFromPin(pin, trip, day) {
+    if (!trip) {
+      plan(pin.place, [pin.stop.name], undefined, day);
+      return;
+    }
+    const name = pin.stop.name;
+    const now = Date.now();
+    setTrips((previous) =>
+      previous.map((t) => {
+        if (
+          t.id !== trip.id ||
+          t.items.some((item) => item.name === name && Number(item.day) === day)
+        )
+          return t;
+        return {
+          ...t,
+          modified: now,
+          items: [...t.items, { id: now, day, name, cost: 0, paid: false }],
+        };
+      }),
+    );
+    edit(trip.id, day);
+  }
+  function plan(p, selected = [], routeSettings, initialDay = 1) {
+    setStopDay(initialDay);
+    setPlanDays(Math.max(days, initialDay));
     setUseSuggestion(true);
     setSettings(routeSettings);
     setStops(selected);
     pick(p);
     setModal("plan");
   }
-  function edit(id) {
+  function edit(id, selectedDay = 1) {
+    setEditorDay(selectedDay);
     select(id);
     setModal("edit");
   }
@@ -288,9 +315,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
       setModal("");
       requestAnimationFrame(() =>
         document.querySelector(".catalog").scrollIntoView({
-          behavior: motionPreference().matches
-            ? "instant"
-            : "smooth",
+          behavior: motionPreference().matches ? "instant" : "smooth",
         }),
       );
     }
@@ -369,7 +394,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
         />
       )}{" "}
       {tab === "India map" ? (
-        <Atlas details={details} />
+        <Atlas details={details} trips={trips} onAdd={addFromPin} />
       ) : (
         <main key={tab} className={explore ? "catalog" : "wrap collection"}>
           <div className={explore ? "wrap gallery" : ""}>
@@ -530,6 +555,8 @@ export default function Wanderly({ initialStory, initialPlace }) {
               />
               <Atlas
                 key={story}
+                trips={trips}
+                onAdd={addFromPin}
                 initialPlace={featured}
                 details={details}
                 embedded
@@ -645,21 +672,21 @@ export default function Wanderly({ initialStory, initialPlace }) {
                         )
                       : stops.map((name, i) => ({
                           name,
-                          day: 1,
+                          day: stopDay,
                           paid: false,
                           cost: 0,
                           id: i + 1,
                         })),
                 };
                 setTrips([t, ...trips]);
-                edit(t.id);
+                edit(t.id, stopDay);
               }}
             >
               <h2>Plan a trip</h2>
               {stops.length > 0 && (
                 <small>
-                  Selected stops start on day 1. Move them to other days in your
-                  itinerary.
+                  Selected stops start on day {stopDay}. Move them to other days
+                  in your itinerary.
                 </small>
               )}
               <label>
@@ -702,7 +729,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
                     type="number"
                     name="days"
                     max="365"
-                    min="1"
+                    min={stopDay}
                     defaultValue={planDays}
                     onChange={(e) => setPlanDays(Number(e.target.value))}
                   />
@@ -799,6 +826,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
           )}
           {modal === "edit" && (
             <Planner
+              initialDay={editorDay}
               finish={() => navigate("My trips")}
               trip={trips.find((t) => t.id === active)}
               update={(trip) =>
@@ -860,9 +888,9 @@ function Empty({ mine, action, details, heart }) {
     </div>
   );
 }
-function Planner({ trip: t, update, remove, finish }) {
+function Planner({ trip: t, update, remove, finish, initialDay }) {
   const [preview, view] = useState(false);
-  const [day, setDay] = useState(1),
+  const [day, setDay] = useState(initialDay),
     [name, setName] = useState("");
   const p = t.guide || places[t.dest],
     total = t.items.reduce((s, i) => s + i.cost, 0),

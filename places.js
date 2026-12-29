@@ -1,4 +1,6 @@
 import { guides } from "./guides";
+import { additionalGuides } from "./additionalGuides";
+import pinPhotos from "./pinPhotos.json";
 import { stories, storyFor } from "./stories";
 
 function destinationImage(name, id) {
@@ -86,12 +88,13 @@ export const places = [
     "Oct – Mar",
     "Jaisalmer Fort|Sam Sand Dunes|Ker sangri|Gadisar Lake|Patwon Ki Haveli",
   ],
-].map(([name, state, tags, season, list], id) => ({
+  ...additionalGuides,
+].map(([name, state, tags, season, list, cover], id) => ({
   id,
   name,
   state,
   tags,
   season,
   activities: list.split("|"),
-  image: destinationImage(name, id),
+  image: cover ? pinPhotos[name + "|" + cover][0] : destinationImage(name, id),
 }));
