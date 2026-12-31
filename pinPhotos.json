@@ -3995,5 +3995,75 @@
       "license": "CC BY-SA 4.0",
       "terms": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  ],
+  "Delhi|Sanjay Van": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Deer_at_Sanjay_van_2016.jpg/960px-Deer_at_Sanjay_van_2016.jpg",
+    "Deer at Sanjay van 2016.jpg",
+    {
+      "author": "Vis M",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Deer_at_Sanjay_van_2016.jpg"
+    }
+  ],
+  "Delhi|Rajon Ki Baoli": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Arched_walkways_at_Rajon_ki_Baoli.jpg/960px-Arched_walkways_at_Rajon_ki_Baoli.jpg",
+    "Arched walkways at Rajon ki Baoli.jpg",
+    {
+      "author": "Udit Kapoor",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Arched_walkways_at_Rajon_ki_Baoli.jpg"
+    }
+  ],
+  "Delhi|Jahaz Mahal": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Jahaz_Mahal%2C_Mehrauli.jpg/960px-Jahaz_Mahal%2C_Mehrauli.jpg",
+    "Jahaz Mahal, Mehrauli.jpg",
+    {
+      "author": "Abhishek Khanna",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Jahaz_Mahal%2C_Mehrauli.jpg"
+    }
+  ],
+  "Delhi|Bijay Mandal": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Pillared_Hall_At_Bijay_mandal.jpg/960px-Pillared_Hall_At_Bijay_mandal.jpg",
+    "Pillared Hall At Bijay mandal.jpg",
+    {
+      "author": "Sabyasachi Dasgupta",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pillared_Hall_At_Bijay_mandal.jpg"
+    }
+  ],
+  "Tamil Nadu|Dhanushkodi Church Ruins": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Dhanushkodi-church.jpg/960px-Dhanushkodi-church.jpg",
+    "Dhanushkodi-church.jpg",
+    {
+      "author": "Soubhik",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dhanushkodi-church.jpg"
+    }
+  ],
+  "Gujarat|Lakhpat Fort": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Distant_View_of_fort_wall.jpg/960px-Distant_View_of_fort_wall.jpg",
+    "Distant View of fort wall.jpg",
+    {
+      "author": "Aalokmjoshi",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Distant_View_of_fort_wall.jpg"
+    }
+  ],
+  "Maharashtra|Pandavleni Caves": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Pandavleni_Caves_Nashik.jpg/960px-Pandavleni_Caves_Nashik.jpg",
+    "Pandavleni Caves Nashik.jpg",
+    {
+      "author": "Katyare",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pandavleni_Caves_Nashik.jpg"
+    }
   ]
 }

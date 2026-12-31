@@ -700,11 +700,7 @@
   padding: 0 16px 14px;
 }
 .visitPhoto {
-  position: relative;
   margin: 0 0 14px;
-  background-size: cover;
-  background-position: center;
-  border-radius: 13px;
 }
 .visitPhoto img {
   display: block;
@@ -713,21 +709,25 @@
   object-fit: cover;
   border-radius: 13px;
 }
-.visitPhoto figcaption {
-  max-width: calc(100% - 14px);
+.sourceNote {
   overflow-wrap: anywhere;
-  line-height: 1.35;
-  position: absolute;
-  bottom: 7px;
-  right: 7px;
-  padding: 4px 9px;
-  border-radius: 16px;
-  background: #071824c9;
-  color: white;
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.5;
 }
-.visitPhoto a {
+.sourceNote summary {
+  width: fit-content;
+  padding-block: 4px;
+  cursor: pointer;
+}
+.sourceNote a {
   color: inherit;
+  text-decoration: underline;
+}
+.visitPhoto figcaption {
+  margin-top: 6px;
+}
+.atlasSources {
+  margin-top: 24px;
 }
 .visitNote {
   display: block;
@@ -735,6 +735,21 @@
   font-size: 12px;
   line-height: 1.45;
   opacity: 0.82;
+}
+.adventureAccess {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #8885;
+  border-radius: 12px;
+  background: #8881;
+}
+.adventureAccess p {
+  margin: 4px 0 0;
+}
+.adventureAccess a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--teal);
 }
 .visitFacts {
   display: grid;

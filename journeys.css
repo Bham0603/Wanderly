@@ -638,6 +638,8 @@
 }
 
 .storycontrols .rotationToggle {
+  position: absolute;
+  visibility: hidden;
   width: 122px;
   padding: 0 15px;
   gap: 11px;

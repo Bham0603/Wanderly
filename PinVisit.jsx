@@ -153,10 +153,7 @@ export default function PinVisit({ pin, trips, onAdd }) {
   );
   return (
     <>
-      <figure
-        className="visitPhoto"
-        style={{ backgroundImage: "url(" + place.image + ")" }}
-      >
+      <figure className="visitPhoto">
         <img
           src={photo ? photo[0] : place.image}
           alt={
@@ -172,50 +169,61 @@ export default function PinVisit({ pin, trips, onAdd }) {
           referrerPolicy="no-referrer"
           onError={() => setFailed(key)}
         />
-        <figcaption>
-          {photo ? (
-            <>
-              {credit?.satellite && (
-                <strong>
-                  Satellite view · 10 m/pixel
-                  <br />
-                </strong>
-              )}
-              {!credit?.satellite &&
-                (credit?.caption || (credit?.source && credit.author)) && (
-                  <span>{credit.caption || photo[1]} · </span>
-                )}
-              <a
-                href={
-                  credit?.source ||
-                  (photo[0].includes("/commons/")
-                    ? "https://commons.wikimedia.org/wiki/File:"
-                    : "https://en.wikipedia.org/wiki/File:") +
-                    encodeURIComponent(photo[1])
-                }
-                target="_blank"
-                rel="noreferrer"
-              >
-                {credit?.author ||
-                  (credit?.source ? photo[1] : "Photo credits")}
-              </a>
-              {credit?.license && (
+        <figcaption className="sourceNote">
+          <details>
+            <summary>
+              {!photo
+                ? "Destination preview"
+                : credit?.satellite
+                  ? "Satellite image credits"
+                  : "Photo credits"}
+            </summary>
+            <div>
+              {photo ? (
                 <>
-                  {" "}
-                  ·{" "}
-                  {credit.terms ? (
-                    <a href={credit.terms} target="_blank" rel="noreferrer">
-                      {credit.license}
-                    </a>
-                  ) : (
-                    credit.license
+                  {credit?.satellite && (
+                    <strong>
+                      Satellite view · 10 m/pixel
+                      <br />
+                    </strong>
+                  )}
+                  {!credit?.satellite &&
+                    (credit?.caption || (credit?.source && credit.author)) && (
+                      <span>{credit.caption || photo[1]} · </span>
+                    )}
+                  <a
+                    href={
+                      credit?.source ||
+                      (photo[0].includes("/commons/")
+                        ? "https://commons.wikimedia.org/wiki/File:"
+                        : "https://en.wikipedia.org/wiki/File:") +
+                        encodeURIComponent(photo[1])
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {credit?.author ||
+                      (credit?.source ? photo[1] : "Photo credits")}
+                  </a>
+                  {credit?.license && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      {credit.terms ? (
+                        <a href={credit.terms} target="_blank" rel="noreferrer">
+                          {credit.license}
+                        </a>
+                      ) : (
+                        credit.license
+                      )}
+                    </>
                   )}
                 </>
+              ) : (
+                place.name + " · Destination preview"
               )}
-            </>
-          ) : (
-            place.name + " · Destination preview"
-          )}
+            </div>
+          </details>
         </figcaption>
       </figure>
       <h3>{pin.title || stop.name}</h3>
@@ -227,6 +235,17 @@ export default function PinVisit({ pin, trips, onAdd }) {
           </small>
         )}
       </div>
+      {pin.adventure && (
+        <div className="adventureAccess">
+          <strong>{pin.adventure.kind} · Visitor access</strong>
+          <p>{pin.adventure.access}</p>
+          {pin.adventure.source && pin.adventure.source !== source && (
+            <a href={pin.adventure.source} target="_blank" rel="noreferrer">
+              Access information ↗
+            </a>
+          )}
+        </div>
+      )}
       <dl className="visitFacts">
         <dt>Entry fee</dt>
         <dd>{fee || "Fee unconfirmed"}</dd>

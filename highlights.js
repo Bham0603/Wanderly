@@ -7,6 +7,7 @@ import { stops } from "./stopData";
 export const filters = [
   "All",
   "Hidden gems",
+  "Adventure",
   "Tourist places",
   "Trek points",
   "Viewpoints",

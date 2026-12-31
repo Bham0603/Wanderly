@@ -1351,5 +1351,75 @@
     "season": "Nov–Feb · morning",
     "area": "Outseri Boat House",
     "mapSource": "https://www.indiabiz.info/en/outseri-boat-house-puducherry"
+  },
+  {
+    "state": "Delhi",
+    "name": "Sanjay Van",
+    "kind": "Forest walks",
+    "lat": 28.53697,
+    "lng": 77.18189,
+    "season": "Oct–Mar · early morning",
+    "area": "IIFT entrance, Qutub Institutional Area",
+    "mapSource": "https://mapcarta.com/N12229128501"
+  },
+  {
+    "state": "Delhi",
+    "name": "Rajon Ki Baoli",
+    "kind": "Ruins",
+    "lat": 28.520377,
+    "lng": 77.183393,
+    "season": "Oct–Mar · morning",
+    "area": "Mehrauli Archaeological Park",
+    "mapSource": "https://dpgs.delhi.gov.in/sites/default/files/DPGS/generic_multiple_files/wb_list_1040.pdf#page=59"
+  },
+  {
+    "state": "Delhi",
+    "name": "Jahaz Mahal",
+    "kind": "Ruins",
+    "lat": 28.514,
+    "lng": 77.1783,
+    "season": "Oct–Mar · daylight",
+    "area": "Hauz-i-Shamsi, Mehrauli",
+    "mapSource": "https://mapcarta.com/N5205802423"
+  },
+  {
+    "state": "Delhi",
+    "name": "Bijay Mandal",
+    "kind": "Ruins",
+    "lat": 28.540719,
+    "lng": 77.206061,
+    "season": "Oct–Mar · cooler mornings",
+    "area": "Begumpur, Malviya Nagar",
+    "mapSource": "https://commons.wikimedia.org/wiki/Category:Bijay_Mandal"
+  },
+  {
+    "state": "Tamil Nadu",
+    "name": "Dhanushkodi Church Ruins",
+    "kind": "Ruins",
+    "lat": 9.178192,
+    "lng": 79.415794,
+    "season": "Dec–Feb · daylight in calm weather",
+    "area": "Old town roadside viewpoint, Rameswaram",
+    "mapSource": "https://commons.wikimedia.org/wiki/File:Dhanushkodi-church.jpg"
+  },
+  {
+    "state": "Gujarat",
+    "name": "Lakhpat Fort",
+    "kind": "Ruins",
+    "lat": 23.823611,
+    "lng": 68.78,
+    "season": "Nov–Feb · daylight",
+    "area": "Walled town, Kutch",
+    "mapSource": "https://commons.wikimedia.org/wiki/Category:Lakhpat_Fort"
+  },
+  {
+    "state": "Maharashtra",
+    "name": "Pandavleni Caves",
+    "kind": "Caves",
+    "lat": 19.941667,
+    "lng": 73.748611,
+    "season": "Nov–Feb · morning",
+    "area": "Rock-cut caves on Trirashmi Hill, Nashik",
+    "mapSource": "https://commons.wikimedia.org/wiki/Category:Nasik_Caves"
   }
 ]

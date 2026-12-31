@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { wheelPixels } from "./mapWheel";
 import { filters, highlights } from "./highlights";
 import { gems } from "./hiddenGems";
+import adventureSpots from "./adventureSpots.json";
 import stateGems from "./stateGems.json";
 import pinPhotos from "./pinPhotos.json";
 import shapes from "./regions.json";
@@ -267,6 +268,13 @@ const gemCards = Object.entries(gems)
   })
   .concat(regionalCards);
 
+const adventureCards = Object.entries(adventureSpots).map(([key, { kind }]) => {
+  const indexed = regionalCards.find((card) => card.key === key);
+  if (indexed) return { ...indexed, kind };
+  const [city, name] = key.split("|");
+  return { key, kind, name, place: places.find((place) => place.name === city) };
+});
+
 function pinsFor(group) {
   const pins = highlights(group);
   for (const { place: site, key } of regionalCards) {
@@ -303,35 +311,38 @@ function pinsFor(group) {
       mapSource: site.mapSource,
     });
   }
-  return pins;
+  return pins.map((pin) => {
+    const adventure = adventureSpots[pin.key ?? `${pin.place.name}|${pin.stop.name}`];
+    return adventure ? { ...pin, adventure, tags: [...pin.tags, "Adventure"] } : pin;
+  });
 }
 
-function HiddenGems({ open }) {
+function DiscoveryShelf({ title, options, open }) {
   const [kind, setKind] = useState("All");
   const [state, setState] = useState("");
   const [expanded, setExpanded] = useState(false);
-  const regional = gemCards.filter(
+  const regional = options.filter(
     (card) => !state || card.place.state === state,
   );
   const cards = regional.filter((card) => kind === "All" || card.kind === kind);
   return (
-    <section className="gemShelf" aria-label="Hidden gems">
+    <section className="gemShelf" aria-label={title}>
       <div className="row">
-        <h2>Hidden gems</h2>
+        <h2>{title}</h2>
         {cards.length > 4 && (
           <button
             className="link"
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
           >
-            {expanded ? "Show fewer gems" : "View all " + cards.length}{" "}
+            {expanded ? "Show fewer" : "View all " + cards.length}{" "}
             <ArrowRight />
           </button>
         )}
       </div>
-      <div className="mapFilters" role="group" aria-label="Browse hidden gems">
+      <div className="mapFilters" role="group" aria-label={`Browse ${title.toLowerCase()}`}>
         <select
-          aria-label="Hidden gems by state"
+          aria-label={`${title} by state`}
           value={state}
           onChange={(e) => {
             setState(e.target.value);
@@ -341,7 +352,7 @@ function HiddenGems({ open }) {
         >
           <option value="">All states and union territories</option>
           {regions
-            .filter((region) => stateGems.some((site) => site.state === region))
+            .filter((region) => options.some((card) => card.place.state === region))
             .map((state) => (
               <option key={state}>{state}</option>
             ))}
@@ -349,7 +360,7 @@ function HiddenGems({ open }) {
         {["All", ...new Set(regional.map((card) => card.kind))].map((label) => (
           <button
             key={label}
-            aria-label={label + " · Hidden gems"}
+            aria-label={`${label} · ${title}`}
             aria-pressed={kind === label}
             onClick={() => {
               setKind(label);
@@ -366,7 +377,7 @@ function HiddenGems({ open }) {
             <img loading="lazy" src={pinPhotos[card.key][0]} alt="" />
             <ArrowRight aria-hidden="true" />
             <span>
-              <small>{card.place.state}</small>
+              <small>{card.place.state}{title === "Adventure" && ` · ${card.kind}`}</small>
               <strong>{card.name}</strong>
             </span>
           </button>
@@ -558,9 +569,9 @@ export function Atlas({
     pick(item.id);
     details(item);
   }
-  function openGem({ place, name, key }) {
+  function openGem({ place, name, key }, category = "Hidden gems") {
     const choices = pinsFor(groupFor(place.state)).filter((pin) =>
-      pin.tags.includes("Hidden gems"),
+      pin.tags.includes(category),
     );
     const index = choices.findIndex(
       (pin) =>
@@ -568,7 +579,7 @@ export function Atlas({
     );
     if (index < 0) return;
     change(place.state);
-    setFilter("Hidden gems");
+    setFilter(category);
     pick(place.id ?? null);
     setActive(index);
     requestAnimationFrame(() => {
@@ -900,16 +911,22 @@ export function Atlas({
           </div>
         </section>
       </div>
-      <small>
-        Map adapted from{" "}
-        <a href="https://github.com/udit-001/india-maps-data">India Maps</a> ·
-        Some pins mark access points. Food pins show areas to search nearby. ·
-        Towns and landmarks from{" "}
-        <a href="https://www.geonames.org/">GeoNames</a> (
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
-        Illustrative imagery
-      </small>
-      <HiddenGems open={openGem} />
+      <DiscoveryShelf title="Adventure" options={adventureCards} open={(card) => openGem(card, "Adventure")} />
+      <DiscoveryShelf title="Hidden gems" options={gemCards} open={openGem} />
+      <details className="sourceNote atlasSources">
+        <summary>Map sources and pin notes</summary>
+        <p>
+          State outlines adapted from{" "}
+          <a href="https://github.com/udit-001/india-maps-data">India Maps</a>.
+          Towns and landmarks from{" "}
+          <a href="https://www.geonames.org/">GeoNames</a> (
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+        </p>
+        <p>
+          Some pins mark access points. Food pins show areas to search nearby.
+          Some images are illustrative.
+        </p>
+      </details>
     </Area>
   );
 }

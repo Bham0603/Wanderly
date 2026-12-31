@@ -1,0 +1,199 @@
+{
+  "Rajasthan|Bhangarh Fort": {
+    "kind": "Ruins",
+    "access": "Visit through the official gate and stay on open paths in the fort. Visitor access ends at sunset.",
+    "source": "https://www.tourism.rajasthan.gov.in/bhangarh-fort.html"
+  },
+  "Jaisalmer|Kuldhara": {
+    "kind": "Ruins",
+    "access": "Explore the abandoned village via the managed visitor entrance and use open paths around the old houses.",
+    "source": "https://www.tourism.rajasthan.gov.in/haunted-places-of-rajasthan.html"
+  },
+  "Delhi|Tughlaqabad Fort": {
+    "kind": "Ruins",
+    "access": "Use the ticketed public approach and follow barriers around structures under conservation."
+  },
+  "Delhi|Mehrauli Archaeological Park": {
+    "kind": "Ruins",
+    "access": "Follow the visitor circuit between the park's tombs, stepwells and landscaped paths.",
+    "source": "https://delhitourism.gov.in/booking/heritage_walk.html"
+  },
+  "Andhra Pradesh|Gandikota Gorge": {
+    "kind": "Viewpoints",
+    "access": "Take designated paths to the fort and gorge overlooks. Keep back from unprotected cliff edges.",
+    "source": "https://www.utsav.gov.in/view-event/gandikota-festival-1"
+  },
+  "Andhra Pradesh|Belum Caves": {
+    "kind": "Caves",
+    "access": "Enter via the staffed visitor entrance and use the designated underground route."
+  },
+  "Cherrapunji|Arwah Cave": {
+    "kind": "Caves",
+    "access": "Use the public hillside trail to the cave. Ask at the entrance about local guides.",
+    "source": "https://www.meghalayatourism.in/explore/destinations/by-region/khasi-hills/arwah-cave/"
+  },
+  "Mussoorie|George Everest Peak": {
+    "kind": "Treks",
+    "access": "Use the visitor approach from Heritage Park and follow the designated ridge trail when it is open.",
+    "source": "https://indiahikes.com/documented-trek/george-everest-peak-trek"
+  },
+  "Delhi|Sanjay Van": {
+    "kind": "Forest walks",
+    "access": "Use the public gate near IIFT and follow the signed forest paths in daylight."
+  },
+  "Delhi|Rajon Ki Baoli": {
+    "kind": "Ruins",
+    "access": "See the stepwell from the open terraces on the heritage circuit. The listed fee is for the park."
+  },
+  "Delhi|Jahaz Mahal": {
+    "kind": "Ruins",
+    "access": "See the former palace from the public lakeside approach. Ask on site about access to the interior."
+  },
+  "Delhi|Bijay Mandal": {
+    "kind": "Ruins",
+    "access": "See the remains of medieval Jahanpanah from the public approach. Keep to open ground and follow on-site signs."
+  },
+  "Tamil Nadu|Dhanushkodi Church Ruins": {
+    "kind": "Ruins",
+    "access": "View the former church from the public roadside area. Follow local closures and stay outside the damaged structure."
+  },
+  "Gujarat|Lakhpat Fort": {
+    "kind": "Ruins",
+    "access": "Explore public lanes in the walled town. Follow local signage and respect active places of worship."
+  },
+  "Maharashtra|Pandavleni Caves": {
+    "kind": "Caves",
+    "access": "Take the visitor stairway to the rock-cut caves. The pin is at the cave complex, uphill from the approach."
+  },
+  "Andaman and Nicobar Islands|Baratang Limestone Cave": {
+    "kind": "Caves",
+    "access": "Use the authorised visitor boat and forest permit process. Follow the visitor boardwalk and stay in the open cave sections."
+  },
+  "Arunachal Pradesh|Sela Pass": {
+    "kind": "Viewpoints",
+    "access": "Plan this as a high-pass road stop. Use designated stopping areas and check road conditions and permit requirements before leaving.",
+    "source": "https://www.eilp.arunachal.gov.in/preTuristEIlpKYC"
+  },
+  "Assam|Chandubi Lake": {
+    "kind": "Scenic walks",
+    "access": "Start at the visitor lakeshore. Ask locally which paths and boat services are open before heading out.",
+    "source": "https://kamrup.assam.gov.in/tourist-place-detail/275"
+  },
+  "Bihar|Barabar Caves": {
+    "kind": "Caves",
+    "access": "Follow the visitor path up Barabar Hill to the rock-cut chambers. Check access at the foot of the hill.",
+    "source": "https://jehanabad.nic.in/en/tourist-place/barabar-caves/"
+  },
+  "Chandigarh|Garden of Silence": {
+    "kind": "Scenic walks",
+    "access": "Walk along the public lakeside paths to the garden at the end of Sukhna Lake."
+  },
+  "Chhattisgarh|Kotumsar Cave": {
+    "kind": "Caves",
+    "access": "Check with Kanger Valley park staff that the cave is open. Use the managed visitor route and follow staff directions underground.",
+    "source": "https://bastar.gov.in/en/tourist-place/kotumsar-cave/"
+  },
+  "Dadra and Nagar Haveli and Daman and Diu|Vanganga Lake Garden": {
+    "kind": "Scenic walks",
+    "access": "Use the garden paths and bridges around the lake. Check onsite which facilities are operating."
+  },
+  "Diu|Diu Fort": {
+    "kind": "Ruins",
+    "access": "Follow the public fort paths for views of the coast, and respect barriers along the ramparts."
+  },
+  "Goa|Harvalem Waterfall": {
+    "kind": "Viewpoints",
+    "access": "Use the public waterfall viewing area. Stay outside barriers and away from the plunge pool.",
+    "source": "https://goa-tourism.com/water-bodies/arvalem-falls/"
+  },
+  "Haryana|Morni Hills": {
+    "kind": "Viewpoints",
+    "access": "The map opens at Tikkar Taal in the Morni Hills. Use the lakeside visitor area and ask about any locally operated activities.",
+    "source": "https://haryanatourism.gov.in/places_of_interest/morni-and-tikkar-tal/"
+  },
+  "Himachal Pradesh|Hatu Peak": {
+    "kind": "Treks",
+    "access": "Check trail and road conditions in Narkanda, then use the public approach to the summit and temple."
+  },
+  "Jammu and Kashmir|Aharbal Falls": {
+    "kind": "Viewpoints",
+    "access": "Use the riverside visitor viewpoint above the falls and stay back from the water and cliff edges.",
+    "source": "https://shopian.nic.in/tourist-place/aharbal-waterfall/"
+  },
+  "Jharkhand|Dassam Falls": {
+    "kind": "Viewpoints",
+    "access": "Follow the visitor path to the public waterfall overlooks. Keep to open areas away from the river edge.",
+    "source": "https://www.incredibleindia.gov.in/en/jharkhand/ranchi/dassam-falls"
+  },
+  "Karnataka|Yana Rocks": {
+    "kind": "Caves",
+    "access": "Follow the forest visitor trail to the rock formations. Check current trail access and respect the active shrine at the site.",
+    "source": "https://karnatakatourism.org/en/attractions/yana-caves/"
+  },
+  "Kerala|Gavi Ecotourism Centre": {
+    "kind": "Forest walks",
+    "access": "Book through the official ecotourism operator and check the forest entry pass and package schedule for your date.",
+    "source": "https://www.keralatourism.org/periyar/gavi-ecotourism-experiences.php"
+  },
+  "Ladakh|Basgo Monastery": {
+    "kind": "Ruins",
+    "access": "See the historic hilltop complex from visitor areas. Ask locally which shrine interiors are open."
+  },
+  "Lakshadweep|Bangaram Island": {
+    "kind": "Coast",
+    "access": "Arrange the island transfer in advance and check permit eligibility. Follow the visitor operator's guidance for water activities.",
+    "source": "https://lakshadweep.gov.in/tourist-place/bangaram/"
+  },
+  "Madhya Pradesh|Udayagiri Caves, Vidisha": {
+    "kind": "Caves",
+    "access": "Take the visitor circuit through the rock-cut site near Vidisha. Individual cave interiors may have separate access.",
+    "source": "https://www.mptourism.com/vidisha-gyaraspur-udaigiri-caves.html"
+  },
+  "Manipur|Loktak Lake at Sendra": {
+    "kind": "Viewpoints",
+    "access": "Start at the Sendra visitor hill for a view over the lake and its floating islands. Ask locally about access to other lakeside areas.",
+    "source": "https://bishnupur.nic.in/tourist-place/loktak-lake/"
+  },
+  "Mizoram|Vantawng Falls": {
+    "kind": "Viewpoints",
+    "access": "See the falls from the official viewpoint near Thenzawl. Use the viewpoint approach through the forest."
+  },
+  "Nagaland|Dzükou Valley": {
+    "kind": "Treks",
+    "access": "This pin marks the Jakhama trail entrance. Check current trail conditions, local guide arrangements and any closure before setting out.",
+    "source": "https://www.incredibleindia.gov.in/en/nagaland/kohima/dzukou-valley"
+  },
+  "Odisha|Ratnagiri Buddhist Complex": {
+    "kind": "Ruins",
+    "access": "Use the official visitor circuit through the excavated monasteries and stupas. The museum is a separate stop."
+  },
+  "Puducherry|Paradise Beach, Puducherry": {
+    "kind": "Coast",
+    "access": "Use the visitor ferry from Chunnambar Boathouse when it is operating. Check the last return boat onsite."
+  },
+  "Punjab|Harike Wetland": {
+    "kind": "Scenic walks",
+    "access": "Start at the sanctuary visitor area and ask which birdwatching paths are open. Keep off closed wetland tracks."
+  },
+  "Sikkim|Buddha Park, Ravangla": {
+    "kind": "Viewpoints",
+    "access": "Use the public park paths for views over Ravangla and the surrounding hills. Visibility depends on the weather."
+  },
+  "Telangana|Pakhal Lake": {
+    "kind": "Viewpoints",
+    "access": "The pin opens at the district-listed lakeshore approach. Confirm locally which trails or boating services are operating.",
+    "source": "https://warangal.telangana.gov.in/tourist-place/pakhal-lake/"
+  },
+  "Tripura|Unakoti rock carvings": {
+    "kind": "Ruins",
+    "access": "Follow the public stairways and paths to the rock reliefs. Check access locally after heavy rain."
+  },
+  "Uttar Pradesh|Chunar Fort": {
+    "kind": "Ruins",
+    "access": "Use the public visitor entrance above the Ganga. Follow posted directions and stay in sections open to visitors."
+  },
+  "West Bengal|Sumendu Lake, Mirik": {
+    "kind": "Scenic walks",
+    "access": "Follow the public lakeside paths near Mirik. Check the jetty onsite if you plan to go boating."
+  }
+}

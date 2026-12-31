@@ -2824,5 +2824,48 @@
     "Hours unconfirmed",
     "https://lak.e-permit.utl.gov.in/fee",
     "regionalPermit"
+  ],
+  "Delhi|Sanjay Van": [
+    null,
+    null,
+    "https://www.dda.gov.in/sites/default/files/sanjay_van.pdf",
+    "access"
+  ],
+  "Delhi|Rajon Ki Baoli": [
+    "Park: ₹50 general adult · ₹200 foreign nationals",
+    null,
+    "https://delhitourism.gov.in/dt/unexplored_delhi/rajon_ki_baoli.html",
+    "fee",
+    "https://dda.gov.in/sites/default/files/2025-05/revised_entry_fee_rates_for_mehrauli_archaeological_park.pdf"
+  ],
+  "Delhi|Jahaz Mahal": [
+    null,
+    null,
+    "https://delhitourism.gov.in/dt/unexplored_delhi/jahaz_mahal.html",
+    "access"
+  ],
+  "Delhi|Bijay Mandal": [
+    null,
+    null,
+    "https://delhitourism.gov.in/dt/unexplored_delhi/bijay_mandal.html",
+    "access"
+  ],
+  "Tamil Nadu|Dhanushkodi Church Ruins": [
+    null,
+    null,
+    "https://ramanathapuram.nic.in/tourist-place/dhanushkodi/",
+    "access"
+  ],
+  "Gujarat|Lakhpat Fort": [
+    null,
+    null,
+    "https://gujarattourism.com/kutch-zone/kutch/lakhpat-fort-and-gurudwara.html",
+    "access"
+  ],
+  "Maharashtra|Pandavleni Caves": [
+    null,
+    null,
+    "https://maharashtratourism.gov.in/cave/pandavleni/",
+    "access"
   ]
 }
