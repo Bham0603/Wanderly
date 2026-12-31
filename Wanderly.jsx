@@ -1,8 +1,14 @@
 "use client";
 
 import { motionPreference } from "./motion";
+import TripStopPicker from "./TripStopPicker";
 import Journey from "./Journey";
-import { itineraryFor, itineraryItems, dayRoute } from "./itineraries";
+import {
+  itineraryFor,
+  itineraryItems,
+  dayRoute,
+  groupStops,
+} from "./itineraries";
 const DayMap = dynamic(() => import("./DayMap"), { ssr: false });
 import {
   destinationPath,
@@ -13,7 +19,7 @@ import {
 } from "./stories";
 import dynamic from "next/dynamic";
 import { stops as mappedStops } from "./stopData";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   Compass,
   Globe,
@@ -23,6 +29,7 @@ import {
   MapPin,
   ChevronLeft,
   ChevronRight,
+  ArrowLeft,
   ArrowRight,
   LayoutGrid,
   Mountain,
@@ -53,7 +60,7 @@ const tabs = {
   "My trips": Map,
   Saved: Heart,
 };
-import { currency, format } from "./tripFormat";
+import { currency, format, spentOn } from "./tripFormat";
 import { tripLink } from "./tripLink";
 import {
   Atlas,
@@ -89,7 +96,7 @@ function useStored(key) {
   }, [key, items]);
   return [items ?? [], set];
 }
-function Modal({ children, close }) {
+function Modal({ children, close, kind, theme, guide }) {
   const ref = useRef();
   React.useLayoutEffect(() => {
     ref.current.showModal();
@@ -101,6 +108,21 @@ function Modal({ children, close }) {
   return (
     <dialog
       ref={ref}
+      className={guide ? "glassSheet guideSheet" : "glassSheet"}
+      aria-labelledby={guide ? "guide-title" : undefined}
+      aria-label={
+        guide
+          ? undefined
+          : {
+              search: "Find a destination",
+              details: "Mussoorie map and attractions",
+              plan: "Plan a trip",
+            }[kind]
+      }
+      style={{
+        "--earth": theme.tone,
+        "--accent": theme.accent,
+      }}
       onCancel={close}
       onClick={(e) => {
         if (e.target === ref.current) close();
@@ -204,6 +226,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
       );
       changeStory(name);
       setTab("Explore");
+      select(null);
       filter("All");
       search("");
       type("");
@@ -216,6 +239,12 @@ export default function Wanderly({ initialStory, initialPlace }) {
   }, []);
   const explore = tab === "Explore",
     mine = tab === "My trips";
+  const activeTrip = trips.find((t) => t.id === active);
+  const tripPlace = activeTrip?.guide || places[activeTrip?.dest];
+  const tripTheme = tripPlace && stories[storyFor(tripPlace.name)];
+  const pageTheme = tripTheme || theme;
+  const modalPlace = modal === "search" ? null : place;
+  const modalTheme = stories[storyFor(modalPlace?.name)] || theme;
   const results = places.filter(
     (p) =>
       (explore || saved.includes(p.id)) &&
@@ -229,6 +258,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
   );
   function navigate(t) {
     setTab(t);
+    select(null);
     filter("All");
     search("");
     type("");
@@ -256,8 +286,14 @@ export default function Wanderly({ initialStory, initialPlace }) {
   const towns = nearby(query);
   const [settings, setSettings] = useState();
   const [planDays, setPlanDays] = useState(3);
+  const [tripStart, setTripStart] = useState("");
   const [useSuggestion, setUseSuggestion] = useState(true);
-  const offer = planDays === 3 && !stops.length ? itineraryFor(place) : null;
+  const [organize, setOrganize] = useState(true);
+  const planTemplate = useMemo(() => itineraryFor(place), [place]);
+  const offer = planDays === 3 && !stops.length ? planTemplate : null;
+  const mappedCount =
+    planTemplate?.stops.filter((stop) => stops.includes(stop.name)).length ?? 0;
+  const canOrganize = planDays > 1 && mappedCount > 1;
   const [stopDay, setStopDay] = useState(1);
   const [editorDay, setEditorDay] = useState(1);
   function addFromPin(pin, trip, day) {
@@ -271,7 +307,10 @@ export default function Wanderly({ initialStory, initialPlace }) {
       previous.map((t) => {
         if (
           t.id !== trip.id ||
-          t.items.some((item) => item.name === name && Number(item.day) === day)
+          t.items.some(
+            (item) =>
+              !item.expense && item.name === name && Number(item.day) === day,
+          )
         )
           return t;
         return {
@@ -286,16 +325,18 @@ export default function Wanderly({ initialStory, initialPlace }) {
   function plan(p, selected = [], routeSettings, initialDay = 1) {
     setStopDay(initialDay);
     setPlanDays(Math.max(days, initialDay));
+    setTripStart(start);
     setUseSuggestion(true);
+    setOrganize(initialDay === 1);
     setSettings(routeSettings);
     setStops(selected);
     pick(p);
     setModal("plan");
   }
   function edit(id, selectedDay = 1) {
+    navigate("My trips");
     setEditorDay(selectedDay);
     select(id);
-    setModal("edit");
   }
   function submit(e) {
     e.preventDefault();
@@ -313,8 +354,10 @@ export default function Wanderly({ initialStory, initialPlace }) {
     else if (found.length === 1) details(found[0]);
     else {
       setModal("");
+      setTab("Explore");
+      select(null);
       requestAnimationFrame(() =>
-        document.querySelector(".catalog").scrollIntoView({
+        document.querySelector(".catalog")?.scrollIntoView({
           behavior: motionPreference().matches ? "instant" : "smooth",
         }),
       );
@@ -338,34 +381,19 @@ export default function Wanderly({ initialStory, initialPlace }) {
   }
   return (
     <div
-      className={explore ? "home" : "innerpage"}
-      style={
-        explore
-          ? {
-              "--earth": theme.tone,
-              "--accent": theme.accent,
-              "--landscape": "url(/" + theme.panorama + ".webp)",
-            }
-          : undefined
+      className={
+        explore ? "home" : activeTrip ? "innerpage tripPage" : "innerpage"
       }
+      style={{
+        "--earth": pageTheme.tone,
+        "--accent": pageTheme.accent,
+        "--landscape":
+          tripPlace && !tripTheme
+            ? `url(${tripPlace.image})`
+            : `url(/${pageTheme.panorama}.webp)`,
+      }}
     >
-      {!explore && (
-        <div
-          aria-hidden="true"
-          key={tab}
-          className="panorama"
-          style={{
-            "--photo":
-              "url(" +
-              (mine
-                ? "/manali-view.webp"
-                : tab === "Saved"
-                  ? "/alleppey-view.webp"
-                  : "/9.webp") +
-              ")",
-          }}
-        />
-      )}
+      {!explore && <div aria-hidden="true" key={tab} className="panorama" />}
       <Navigation
         tab={tab}
         tabs={tabs}
@@ -393,7 +421,28 @@ export default function Wanderly({ initialStory, initialPlace }) {
           blocked={!!modal}
         />
       )}{" "}
-      {tab === "India map" ? (
+      {activeTrip ? (
+        <Planner
+          key={activeTrip.id}
+          initialDay={editorDay}
+          theme={pageTheme}
+          finish={() => navigate("My trips")}
+          trip={activeTrip}
+          update={(trip) =>
+            setTrips((current) =>
+              current.map((t) =>
+                t.id === activeTrip.id ? { ...trip, modified: Date.now() } : t,
+              ),
+            )
+          }
+          remove={() => {
+            setTrips((current) =>
+              current.filter((t) => t.id !== activeTrip.id),
+            );
+            navigate("My trips");
+          }}
+        />
+      ) : tab === "India map" ? (
         <Atlas details={details} trips={trips} onAdd={addFromPin} />
       ) : (
         <main key={tab} className={explore ? "catalog" : "wrap collection"}>
@@ -525,18 +574,25 @@ export default function Wanderly({ initialStory, initialPlace }) {
                       <span>
                         {(t.guide || places[t.dest]).name}
                         <small>
-                          {t.start || "Flexible dates"} · {t.days} days ·{" "}
-                          {currency(t.budget)} budget
+                          {t.start
+                            ? new Date(
+                                t.start + "T00:00:00Z",
+                              ).toLocaleDateString("en-IN", {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                                timeZone: "UTC",
+                              })
+                            : "Flexible dates"}{" "}
+                          · {t.days} {Number(t.days) === 1 ? "day" : "days"}
                         </small>
                       </span>
                       <span className="tripbalance">
                         {currency(
                           t.budget -
-                            t.items
-                              .filter((i) => i.paid)
-                              .reduce((sum, i) => sum + i.cost, 0),
+                            t.items.reduce((sum, i) => sum + spentOn(i), 0),
                         )}
-                        <small>Unspent budget</small>
+                        <small>Budget left</small>
                       </span>
                       <ChevronRight />
                     </button>
@@ -573,10 +629,7 @@ export default function Wanderly({ initialStory, initialPlace }) {
                       {latest.start || "Flexible dates"} ·{" "}
                       {currency(
                         latest.budget -
-                          latest.items.reduce(
-                            (sum, x) => sum + (x.paid ? x.cost : 0),
-                            0,
-                          ),
+                          latest.items.reduce((sum, x) => sum + spentOn(x), 0),
                       )}{" "}
                       left
                     </p>
@@ -605,7 +658,13 @@ export default function Wanderly({ initialStory, initialPlace }) {
         </main>
       )}
       {modal && (
-        <Modal key={modal} close={() => setModal("")}>
+        <Modal
+          key={modal}
+          close={() => setModal("")}
+          kind={modal}
+          theme={modalTheme}
+          guide={modal === "details" && place.name !== "Mussoorie"}
+        >
           {modal === "search" && (
             <Finder
               {...{
@@ -651,76 +710,100 @@ export default function Wanderly({ initialStory, initialPlace }) {
           )}
           {modal === "plan" && (
             <form
-              className="pad"
+              className="pad tripSetup"
               onSubmit={(e) => {
                 e.preventDefault();
                 const { dailyTransport, ...data } = Object.fromEntries(
                   new FormData(e.target),
                 );
+                const auto = canOrganize && organize;
+                const items =
+                  offer && useSuggestion
+                    ? itineraryItems(offer, data.people, Number(dailyTransport))
+                    : stops.map((name, i) => ({
+                        name,
+                        day: stopDay,
+                        paid: false,
+                        cost: 0,
+                        id: i + 1,
+                      }));
                 const t = {
                   ...data,
                   id: Date.now(),
                   guide: place?.local ? place : undefined,
-                  suggested: Boolean(offer && useSuggestion),
-                  routes: { 1: settings },
-                  items:
-                    offer && useSuggestion
-                      ? itineraryItems(
-                          offer,
-                          data.people,
-                          Number(dailyTransport),
-                        )
-                      : stops.map((name, i) => ({
-                          name,
-                          day: stopDay,
-                          paid: false,
-                          cost: 0,
-                          id: i + 1,
-                        })),
+                  suggested: Boolean((offer && useSuggestion) || mappedCount),
+                  organized: auto,
+                  routes: { [stopDay]: settings },
+                  items: auto
+                    ? groupStops(
+                        place.name,
+                        planTemplate,
+                        items,
+                        Number(data.days),
+                      )
+                    : items,
                 };
                 setTrips([t, ...trips]);
                 edit(t.id, stopDay);
               }}
             >
               <h2>Plan a trip</h2>
-              {stops.length > 0 && (
+              {stops.length > 0 && !(canOrganize && organize) && (
                 <small>
-                  Selected stops start on day {stopDay}. Move them to other days
-                  in your itinerary.
+                  Selected stops start on day {stopDay}. You can move them in
+                  the itinerary.
                 </small>
               )}
               <label>
                 Destination
                 <select
                   name="dest"
+                  aria-label="Destination"
                   required
-                  defaultValue={place?.id ?? ""}
-                  onChange={(e) =>
-                    pick(
-                      e.target.value === "local"
-                        ? place
-                        : places[e.target.value],
-                    )
-                  }
+                  value={place?.id ?? ""}
+                  onChange={(e) => {
+                    setStops([]);
+                    setSettings(undefined);
+                    setStopDay(1);
+                    setOrganize(true);
+                    setUseSuggestion(true);
+                    pick(places[e.target.value] ?? null);
+                  }}
                 >
                   {place?.local && <option value="local">{place.name}</option>}
-                  <option value="">Choose a destination</option>
-                  {places
-                    .filter(
-                      (p) =>
-                        !place?.local && (!stops.length || p.id === place.id),
-                    )
-                    .map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}, {p.state}
-                      </option>
-                    ))}
+                  <option value="" disabled>
+                    Choose a destination
+                  </option>
+                  {places.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}, {p.state}
+                    </option>
+                  ))}
                 </select>
               </label>
+              {place && (
+                <TripStopPicker
+                  key={`${place.state}-${place.name}`}
+                  place={place}
+                  selected={stops}
+                  toggle={(name) =>
+                    setStops((current) =>
+                      current.includes(name)
+                        ? current.filter((stop) => stop !== name)
+                        : [...current, name],
+                    )
+                  }
+                />
+              )}
               <div className="row">
                 <label>
                   Start date (optional)
-                  <input type="date" name="start" defaultValue={start} />
+                  <input
+                    type="date"
+                    name="start"
+                    value={tripStart}
+                    onChange={(e) => setTripStart(e.target.value)}
+                  />
                 </label>
                 <label>
                   Days
@@ -735,6 +818,14 @@ export default function Wanderly({ initialStory, initialPlace }) {
                   />
                 </label>
               </div>
+              {tripStart &&
+                Number.isInteger(planDays) &&
+                planDays >= stopDay &&
+                planDays <= 365 && (
+                  <small className="tripEnd">
+                    Last day · {format(tripStart, planDays - 1)}
+                  </small>
+                )}
               <div className="row">
                 <label>
                   Travellers
@@ -757,6 +848,22 @@ export default function Wanderly({ initialStory, initialPlace }) {
                   />
                 </label>
               </div>
+              {canOrganize && (
+                <section className="dailyOffer">
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={organize}
+                      onChange={(e) => setOrganize(e.target.checked)}
+                    />
+                    Group nearby stops across {planDays} days
+                  </label>
+                  <small>
+                    Wanderly groups stops with route data by estimated travel
+                    and visit time. You can move stops afterwards.
+                  </small>
+                </section>
+              )}
               {offer && (
                 <section className="dailyOffer" key={place.id}>
                   <label>
@@ -818,29 +925,12 @@ export default function Wanderly({ initialStory, initialPlace }) {
                   )}
                 </section>
               )}
-              <button className="primary wide">
-                Create itinerary
-                <ArrowRight />
-              </button>
+              <div className="tripSetupFooter">
+                <button className="primary wide">
+                  Create itinerary <ArrowRight />
+                </button>
+              </div>
             </form>
-          )}
-          {modal === "edit" && (
-            <Planner
-              initialDay={editorDay}
-              finish={() => navigate("My trips")}
-              trip={trips.find((t) => t.id === active)}
-              update={(trip) =>
-                setTrips(
-                  trips.map((t) =>
-                    t.id === active ? { ...trip, modified: Date.now() } : t,
-                  ),
-                )
-              }
-              remove={() => {
-                setTrips(trips.filter((t) => t.id !== active));
-                navigate("My trips");
-              }}
-            />
           )}
         </Modal>
       )}
@@ -888,21 +978,27 @@ function Empty({ mine, action, details, heart }) {
     </div>
   );
 }
-function Planner({ trip: t, update, remove, finish, initialDay }) {
+function Planner({ trip: t, update, remove, finish, initialDay, theme }) {
   const [preview, view] = useState(false);
+  const [spending, showSpending] = useState(false);
   const [day, setDay] = useState(initialDay),
     [name, setName] = useState("");
   const p = t.guide || places[t.dest],
     total = t.items.reduce((s, i) => s + i.cost, 0),
-    spent = t.items.reduce((s, i) => s + (i.paid ? i.cost : 0), 0);
-  const today = t.items.filter((i) => i.day === day);
-  const template = React.useMemo(
-    () => (t.suggested || p.name === "Goa" ? itineraryFor(p) : null),
-    [p, t.suggested],
-  );
+    spent = t.items.reduce((s, i) => s + spentOn(i), 0);
+  const dayItems = t.items.filter((i) => Number(i.day) === day);
+  const today = dayItems.filter((i) => !i.expense);
+  const available = useMemo(() => itineraryFor(p), [p]);
+  const template = t.suggested || p.name === "Goa" ? available : null;
   const route = template ? dayRoute(p.name, template, today) : null;
-  if (preview)
-    return (
+  const grouped = useMemo(
+    () => groupStops(p.name, available, t.items, Number(t.days)),
+    [p.name, available, t.items, t.days],
+  );
+  const title = useRef(null);
+  useEffect(() => title.current?.focus({ preventScroll: true }), []);
+  const routeEditor = preview && (
+    <Modal close={() => view(false)} kind="details" theme={theme}>
       <Mussoorie
         place={p}
         rows={entries(p)}
@@ -919,7 +1015,7 @@ function Planner({ trip: t, update, remove, finish, initialDay }) {
             !confirm(
               "Remove " +
                 removed.length +
-                " deselected stop(s) and their costs from this day?",
+                " deselected stop(s) from this day? Recorded spending will stay in your trip.",
             )
           )
             return;
@@ -938,13 +1034,17 @@ function Planner({ trip: t, update, remove, finish, initialDay }) {
             routes: { ...t.routes, [day]: options },
             items: [
               ...t.items.filter((i) => !existing.includes(i)),
+              ...removed
+                .filter((i) => i.paid || i.actual != null)
+                .map(asExpense),
               ...updated,
             ],
           });
           view(false);
         }}
       />
-    );
+    </Modal>
+  );
   function change(item, props) {
     update({
       ...t,
@@ -952,304 +1052,469 @@ function Planner({ trip: t, update, remove, finish, initialDay }) {
     });
   }
   return (
-    <div className="pad planner">
-      <div
-        className="planhead"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg,#091c16c9,#132d222b),url(" + p.image + ")",
-        }}
-      >
-        <h2>{p.name}</h2>
+    <main className="wrap pad planner glassSheet" aria-labelledby="trip-name">
+      <header className="tripHeading">
+        <button className="tripBack" onClick={finish}>
+          <ArrowLeft /> Back to trips
+        </button>
+        <h1 id="trip-name" ref={title} tabIndex={-1}>
+          {p.name}
+        </h1>
         <p>
-          {t.days} days · {t.people} traveller{t.people > 1 ? "s" : ""} · Saved
-          on this browser
+          {t.start && <>{format(t.start)} · </>}
+          {t.days} {Number(t.days) === 1 ? "day" : "days"} · {t.people}{" "}
+          traveller{t.people > 1 ? "s" : ""} · Saved on this device
         </p>
+      </header>
+      <div className="tripToolbar">
+        <div className="plannerViews" role="group" aria-label="Trip view">
+          <button aria-pressed={!spending} onClick={() => showSpending(false)}>
+            Itinerary
+          </button>
+          <button aria-pressed={spending} onClick={() => showSpending(true)}>
+            Spending
+          </button>
+        </div>
+        <details className="tripSettings">
+          <summary>Trip settings</summary>
+          <div className="tripSettingsBody">
+            <ShareTrip trip={t} place={p} />
+            {Number(t.days) > 1 && grouped !== t.items && (
+              <button
+                className="tripAction"
+                onClick={() => {
+                  update({
+                    ...t,
+                    items: grouped,
+                    suggested: true,
+                    organized: true,
+                  });
+                  setDay(1);
+                }}
+              >
+                <MapPin /> Organize nearby stops
+              </button>
+            )}
+            <button
+              className="delete"
+              onClick={() => {
+                if (confirm("Delete this trip and all its expenses?")) remove();
+              }}
+            >
+              <Trash2 /> Delete trip
+            </button>
+          </div>
+        </details>
       </div>
-      <ShareTrip trip={t} place={p} />
-      <div className="budget">
-        <div className="row">
-          Budget (₹)
-          <input
-            aria-label="Budget"
-            type="number"
-            min="0"
-            value={t.budget}
-            onChange={(e) =>
+      {spending && (
+        <div className="budget">
+          <div className="row">
+            Budget (₹)
+            <input
+              aria-label="Budget"
+              type="number"
+              min="0"
+              value={t.budget}
+              onChange={(e) =>
+                update({
+                  ...t,
+                  budget:
+                    e.target.value === "" ? "" : Math.max(0, e.target.value),
+                })
+              }
+            />
+          </div>
+          <div className="meter" aria-hidden="true">
+            <span
+              style={{
+                width:
+                  Math.min(100, (total / Math.max(1, t.budget)) * 100) + "%",
+              }}
+            />
+            <span
+              style={{
+                width:
+                  Math.min(100, (spent / Math.max(1, t.budget)) * 100) + "%",
+              }}
+            />
+          </div>
+          Planned {currency(total)} · Spent {currency(spent)}
+          {t.people > 1 && (
+            <small>{currency(total / t.people)} planned per person</small>
+          )}
+          <strong className={total > t.budget ? "overBudget" : undefined}>
+            {currency(Math.abs(t.budget - total))}{" "}
+            {total > t.budget ? "over budget" : "left to plan"}
+          </strong>
+        </div>
+      )}
+      <section
+        className="tripDayPanel"
+        aria-label={`Day ${day} ${spending ? "spending" : "itinerary"}`}
+      >
+        <div className="row daybar">
+          <button
+            aria-label="Previous day"
+            disabled={day === 1}
+            onClick={() => setDay(day - 1)}
+          >
+            <ChevronLeft />
+          </button>
+          <select
+            aria-label="Trip day"
+            value={day}
+            onChange={(e) => setDay(Number(e.target.value))}
+          >
+            {Array.from({ length: Number(t.days) }, (_, index) => (
+              <option value={index + 1} key={index}>
+                Day {index + 1}
+                {t.start && ` · ${format(t.start, index)}`}
+              </option>
+            ))}
+          </select>
+          <button
+            aria-label="Next day"
+            disabled={day >= t.days}
+            onClick={() => setDay(day + 1)}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+        {spending ? (
+          <TripSpending
+            items={dayItems}
+            balance={Number(t.budget) - spent}
+            change={change}
+            add={(expense) =>
               update({
                 ...t,
-                budget:
-                  e.target.value === "" ? "" : Math.max(0, e.target.value),
+                items: [
+                  ...t.items,
+                  {
+                    ...expense,
+                    id: Date.now(),
+                    day,
+                    cost: 0,
+                    paid: true,
+                    expense: true,
+                  },
+                ],
               })
             }
+            remove={(item) =>
+              update({ ...t, items: t.items.filter((i) => i !== item) })
+            }
           />
-        </div>
-        <div className="meter" aria-hidden="true">
-          <span
-            style={{
-              width: Math.min(100, (total / Math.max(1, t.budget)) * 100) + "%",
-            }}
-          />
-          <span
-            style={{
-              width: Math.min(100, (spent / Math.max(1, t.budget)) * 100) + "%",
-            }}
-          />
-        </div>
-        Planned {currency(total)} · Spent {currency(spent)}
-        {t.people > 1 && (
-          <small>{currency(total / t.people)} planned per person</small>
-        )}
-        <strong style={{ color: total > t.budget ? "#af4119" : "inherit" }}>
-          {currency(Math.abs(t.budget - total))}{" "}
-          {total > t.budget ? "over budget" : "left to plan"}
-        </strong>
-      </div>
-      {template && Number(t.days) === 3 && (
-        <div className="dailyDays">
-          {template.areas.map((area, index) => {
-            const items = t.items.filter((item) => item.day === index + 1);
-            return (
-              <button
-                key={area}
-                aria-pressed={day === index + 1}
-                onClick={() => setDay(index + 1)}
-              >
-                <small>Day {index + 1}</small>
-                <b>{area}</b>
-                <small>
-                  {dayRoute(p.name, template, items).points.length} mapped ·{" "}
-                  {currency(items.reduce((sum, item) => sum + item.cost, 0))}
-                </small>
+        ) : (
+          <>
+            {p.name === "Mussoorie" && (
+              <button className="review dayroute" onClick={() => view(true)}>
+                <MapPin />
+                Day {day} map &amp; route
+                <ArrowRight />
               </button>
-            );
-          })}
-        </div>
-      )}
-      <div className="row daybar">
-        <button
-          aria-label="Previous day"
-          disabled={day === 1}
-          onClick={() => setDay(day - 1)}
-        >
-          <ChevronLeft />
-        </button>
-        <b key={day}>
-          Day {day}
-          {t.start && " · " + format(t.start, day - 1)}
-        </b>
-        <button
-          aria-label="Next day"
-          disabled={day >= t.days}
-          onClick={() => setDay(day + 1)}
-        >
-          <ChevronRight />
-        </button>
-      </div>
-      {p.name === "Mussoorie" && (
-        <button className="review dayroute" onClick={() => view(true)}>
-          <MapPin />
-          Day {day} map &amp; route
-          <ArrowRight />
-        </button>
-      )}
-      {template && (
-        <RouteSummary
-          destination={p.name}
-          stops={template.stops}
-          route={route}
-          items={today}
-        />
-      )}
-      {today.map((i, index) => {
-        const leg = route?.legs[index];
-        return (
-          <React.Fragment key={i.id}>
-            {leg?.travel > 0 && (
-              <div className="dailyLeg">
-                ↓ About {leg.travel} min {leg.mode}
-              </div>
             )}
-            {leg?.stop && (
-              <div className="dailyStop">
-                <b>
-                  {leg.number} · {template.areas[leg.stop.day - 1] ?? p.name}
-                </b>{" "}
-                · {leg.stop.note}
-              </div>
+            {route?.points.length > 0 && p.name !== "Mussoorie" && (
+              <RouteSummary
+                destination={p.name}
+                stops={template.stops}
+                route={route}
+                items={today}
+              />
             )}
-            <div
-              className={template ? "line item dailyItem" : "line item"}
-              data-mapped={leg?.stop ? "true" : undefined}
-            >
-              <label>
-                <input
-                  type="checkbox"
-                  checked={i.paid}
-                  onChange={() => change(i, { paid: !i.paid })}
-                />
-                Paid
-              </label>
-              <span>
-                {i.name}
-                {t.days > 1 && (
-                  <select
-                    aria-label={"Move " + i.name}
-                    value={i.day}
-                    onChange={(e) => {
-                      const target = Number(e.target.value);
-                      if (template)
+            {!today.length && <p className="tripEmptyDay">No stops planned for this day.</p>}
+            {today.map((i, index) => {
+              const leg = route?.legs[index];
+              return (
+                <details
+                  key={i.id}
+                  className="item tripStop"
+                  data-mapped={leg?.stop ? "true" : undefined}
+                >
+                  <summary>
+                    <span className="tripStopName">
+                      {i.name}
+                      {leg?.travel > 0 && (
+                        <small>{leg.travel} min from previous stop</small>
+                      )}
+                    </span>
+                    <ChevronRight aria-hidden="true" />
+                  </summary>
+                  <div className="tripStopControls">
+                    {leg?.stop?.note && (
+                      <small className="tripStopNote">{leg.stop.note}</small>
+                    )}
+                    {i.actual != null ? (
+                      <small>Spent {currency(i.actual)}</small>
+                    ) : (
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={i.paid}
+                          onChange={() => change(i, { paid: !i.paid })}
+                        />
+                        Paid
+                      </label>
+                    )}
+                    {t.days > 1 && (
+                      <label>
+                        Move to day
+                        <select
+                          aria-label={"Move " + i.name}
+                          value={i.day}
+                          onChange={(e) => {
+                            const target = Number(e.target.value);
+                            if (template)
+                              update({
+                                ...t,
+                                items: [
+                                  ...t.items.filter((item) => item !== i),
+                                  { ...i, day: target },
+                                ],
+                              });
+                            else change(i, { day: target });
+                          }}
+                        >
+                          {Array.from({ length: +t.days }, (_, i) => (
+                            <option value={i + 1} key={i}>
+                              Day {i + 1}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                    <label>
+                      Estimated cost (₹)
+                      <input
+                        aria-label="Cost"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={i.cost || ""}
+                        placeholder="0"
+                        onChange={(e) =>
+                          change(i, { cost: Math.max(0, +e.target.value) })
+                        }
+                      />
+                    </label>
+                    <button
+                      aria-label="Remove activity"
+                      onClick={() =>
                         update({
                           ...t,
-                          items: [
-                            ...t.items.filter((item) => item !== i),
-                            { ...i, day: target },
-                          ],
-                        });
-                      else change(i, { day: target });
-                    }}
-                  >
-                    {Array.from({ length: +t.days }, (_, i) => (
-                      <option value={i + 1} key={i}>
-                        Day {i + 1}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </span>
-              ₹
+                          items: t.items.flatMap((item) =>
+                            item !== i
+                              ? [item]
+                              : item.paid || item.actual != null
+                                ? [asExpense(item)]
+                                : [],
+                          ),
+                        })
+                      }
+                    >
+                      <X /> Remove
+                    </button>
+                  </div>
+                </details>
+              );
+            })}
+            <form
+              className="row add"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!name.trim()) return;
+                update({
+                  ...t,
+                  items: [
+                    ...t.items,
+                    {
+                      id: Date.now(),
+                      name,
+                      day,
+                      cost: +e.target.cost.value,
+                      paid: false,
+                    },
+                  ],
+                });
+                setName("");
+                e.target.reset();
+              }}
+            >
               <input
-                aria-label="Cost"
-                type="number"
-                min="0"
-                value={i.cost || ""}
-                placeholder="0"
-                onChange={(e) =>
-                  change(i, { cost: Math.max(0, +e.target.value) })
-                }
+                required
+                aria-label="Activity name"
+                placeholder="Add a place or activity"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
               />
-              <button
-                aria-label="Remove activity"
-                onClick={() =>
-                  update({ ...t, items: t.items.filter((x) => x !== i) })
-                }
-              >
-                <X />
+              <input
+                type="number"
+                name="cost"
+                aria-label="Estimated cost"
+                min="0"
+                step="0.01"
+                placeholder="₹ Cost"
+              />
+              <button aria-label="Add activity" className="primary">
+                <Plus />
               </button>
-            </div>
-          </React.Fragment>
-        );
-      })}
+            </form>
+            <details className="tripSuggestions">
+              <summary>Suggested places</summary>
+              {template && (
+                <div className="ideas">
+                  {template.stops
+                    .filter(
+                      (stop) =>
+                        !t.items.some(
+                          (item) => !item.expense && item.name === stop.name,
+                        ),
+                    )
+                    .map((stop) => (
+                      <button
+                        key={stop.name}
+                        onClick={() =>
+                          update({
+                            ...t,
+                            items: [
+                              ...t.items,
+                              {
+                                name: stop.name,
+                                day,
+                                cost: stop.allowance * t.people,
+                                id: Date.now(),
+                                paid: false,
+                              },
+                            ],
+                          })
+                        }
+                      >
+                        + {stop.name}
+                      </button>
+                    ))}
+                </div>
+              )}
+              <div className="ideas">
+                {entries(p)
+                  .filter(
+                    ([, a]) =>
+                      !template ||
+                      !template.stops.some((stop) => stop.name === a),
+                  )
+                  .map(([, a]) => (
+                    <button key={a} onClick={() => setName(a)}>
+                      {a}
+                    </button>
+                  ))}
+              </div>
+            </details>
+          </>
+        )}
+      </section>
+      {routeEditor}
+    </main>
+  );
+}
+
+function asExpense(item) {
+  return { ...item, cost: 0, actual: spentOn(item), paid: true, expense: true };
+}
+
+function TripSpending({ items, balance, change, add, remove }) {
+  const actual = items.reduce((sum, item) => sum + spentOn(item), 0);
+  return (
+    <section className="tripSpending" aria-label="Actual spending">
+      <div className="row">
+        <h3>Actual spending</h3>
+        <strong>{currency(actual)}</strong>
+      </div>
+      <small>
+        Record what you paid for each stop or add an expense for this day.
+      </small>
+      <small>
+        {currency(Math.abs(balance))}{" "}
+        {balance < 0 ? "over the trip budget" : "left in the trip budget"}
+      </small>
+      {items.map((item) => (
+        <div key={item.id} className="spendingRow">
+          <div>
+            {item.name}
+            {!item.expense && <small>{currency(item.cost)} estimated</small>}
+          </div>
+          <label>
+            Paid (₹)
+            <input
+              aria-label={`Actual spending for ${item.name}`}
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="0"
+              value={item.actual ?? (item.paid ? item.cost : "")}
+              onChange={(e) => {
+                const value = e.target.value;
+                change(item, {
+                  actual: value === "" ? null : Math.max(0, Number(value)),
+                  paid: value !== "",
+                });
+              }}
+            />
+          </label>
+          {item.expense && (
+            <button
+              aria-label={`Remove expense ${item.name}`}
+              onClick={() => remove(item)}
+            >
+              <X />
+            </button>
+          )}
+        </div>
+      ))}
       <form
         className="row add"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!name.trim()) return;
-          update({
-            ...t,
-            items: [
-              ...t.items,
-              {
-                id: Date.now(),
-                name,
-                day,
-                cost: +e.target.cost.value,
-                paid: false,
-              },
-            ],
-          });
-          setName("");
-          e.target.reset();
+          const fields = new FormData(e.currentTarget);
+          const name = fields.get("description").trim();
+          if (!name) return;
+          add({ name, actual: Number(fields.get("amount")) });
+          e.currentTarget.reset();
         }}
       >
         <input
+          name="description"
+          aria-label="Expense description"
+          placeholder="Expense description"
           required
-          placeholder="Activity or expense"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
         />
         <input
+          name="amount"
+          aria-label="Actual amount"
           type="number"
-          name="cost"
           min="0"
           step="0.01"
-          placeholder="₹ Cost"
+          placeholder="₹ Paid"
+          required
         />
-        <button aria-label="Add activity" className="primary">
+        <button className="primary" aria-label="Add expense">
           <Plus />
         </button>
       </form>
-      {template && (
-        <div className="ideas">
-          {template.stops
-            .filter((stop) => !t.items.some((item) => item.name === stop.name))
-            .map((stop) => (
-              <button
-                key={stop.name}
-                onClick={() =>
-                  update({
-                    ...t,
-                    items: [
-                      ...t.items,
-                      {
-                        name: stop.name,
-                        day,
-                        cost: stop.allowance * t.people,
-                        id: Date.now(),
-                        paid: false,
-                      },
-                    ],
-                  })
-                }
-              >
-                + {stop.name}
-              </button>
-            ))}
-        </div>
-      )}
-      <small>Suggestions for {p.name}</small>
-      <div className="ideas">
-        {entries(p)
-          .filter(
-            ([, a]) =>
-              !template || !template.stops.some((stop) => stop.name === a),
-          )
-          .map(([, a]) => (
-            <button key={a} onClick={() => setName(a)}>
-              {a}
-            </button>
-          ))}
-      </div>
-      {template && (
-        <button className="primary wide" onClick={finish}>
-          Save to My trips <ArrowRight />
-        </button>
-      )}
-      <button
-        className="delete"
-        onClick={() => {
-          if (confirm("Delete this trip and all its expenses?")) remove();
-        }}
-      >
-        <Trash2 />
-        Delete trip
-      </button>
-    </div>
+    </section>
   );
 }
 
 function RouteSummary({ destination, stops, route, items }) {
   const { minutes, points } = route;
-  const amount = items.reduce((sum, item) => sum + item.cost, 0);
+  const [open, setOpen] = useState(false);
   return (
-    <section className="dailyDay">
-      <div className="row">
-        <strong>
-          {points.length} mapped · {minutes} min travel
-        </strong>
-        <b>{currency(amount)} planned</b>
-      </div>
-      {points.length > 0 && (
+    <details
+      className="dailyDay tripDayMap"
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
+      <summary>
+        Day map <small>{minutes} min travel</small>
+      </summary>
+      {open && (
         <DayMap
           destination={destination}
           locations={stops}
@@ -1269,7 +1534,7 @@ function RouteSummary({ destination, stops, route, items }) {
           <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
         </small>
       )}
-    </section>
+    </details>
   );
 }
 

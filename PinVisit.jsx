@@ -108,12 +108,23 @@ const sourceNotes = {
   gazette:
     "Government-listed hours · check current rates against the 2021 tariff",
   permit: "Official island permit charges · no site schedule verified",
+  regionalPermit:
+    "Official regional permit rates · site fee and hours unconfirmed",
+  ticketRequired: "Official ticket requirement · fee and hours unconfirmed",
+  publishedFee: "Published tariff · confirm current charges before visiting",
+  service: "Official service time · visitor hours and admission unconfirmed",
+  scopedHours:
+    "Official activity or area schedule · site-specific hours and prices unconfirmed",
   approx: "Approximate visitor information from Rajasthan Tourism",
+  estimatedFee: "Official hours · estimated fee listed by the tourism board",
   suggested: "Tourism board recommendation · fee and gate hours unconfirmed",
   historical:
     "Ministry of Culture directory · current price and hours unconfirmed",
   masterPlan: "Fees and hours listed in the tourism master plan",
   access: "No confirmed admission or timetable",
+  accessHours:
+    "Official access restriction · exact gate hours and fees unconfirmed",
+  boat: "Official boathouse hours and boat fares · beach admission and hours unconfirmed",
 };
 
 export default function PinVisit({ pin, trips, onAdd }) {
@@ -242,7 +253,10 @@ export default function PinVisit({ pin, trips, onAdd }) {
           </a>
           {prices && (
             <a href={prices} target="_blank" rel="noreferrer">
-              Ticket prices ↗
+              {guide?.[3] === "scopedHours"
+                ? "Ticket information"
+                : "Ticket prices"}{" "}
+              ↗
             </a>
           )}
         </div>
@@ -257,6 +271,7 @@ export default function PinVisit({ pin, trips, onAdd }) {
         <label>
           Trip
           <select
+            aria-label="Trip"
             value={tripId}
             onChange={(e) => {
               pick(e.target.value);
@@ -276,6 +291,7 @@ export default function PinVisit({ pin, trips, onAdd }) {
           Day
           {trip ? (
             <select
+              aria-label="Day"
               value={day}
               onChange={(e) => setDay(Number(e.target.value))}
             >

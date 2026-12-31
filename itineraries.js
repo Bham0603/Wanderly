@@ -38,7 +38,7 @@ function mussooriePlan(place) {
     [6, 2, 10],
     [7, 15, 1],
   ];
-  const stops = hillStops.map(({ name, lat, lng, id }) => {
+  const stops = hillStops.map(({ name, lat, lng, id, stay }) => {
     const dayIndex = groups.findIndex((ids) => ids.includes(id));
     const position = groups[dayIndex]?.indexOf(id);
     return {
@@ -46,6 +46,7 @@ function mussooriePlan(place) {
       lat,
       lng,
       index: id,
+      stay,
       day: dayIndex + 1,
       ...(dayIndex < 0
         ? { allowance: 0, note: "Additional stop" }
@@ -189,4 +190,90 @@ export function dayRoute(place, template, items) {
     return { ...leg, stop, number: points.length };
   });
   return { legs, minutes, points };
+}
+
+export function groupStops(place, template, items, days) {
+  if (!template || days < 1) return items;
+  const mapped = new Map(template.stops.map((stop) => [stop.name, stop]));
+  const occurrences = new Map();
+  for (const { name, expense } of items)
+    if (!expense) occurrences.set(name, (occurrences.get(name) || 0) + 1);
+  const movable = items.filter(
+    (item) =>
+      mapped.has(item.name) &&
+      occurrences.get(item.name) === 1 &&
+      !item.expense &&
+      !item.paid &&
+      item.actual == null,
+  );
+  if (movable.length < 2) return items;
+
+  // Try each first stop, then follow the closest available road connection.
+  const travel = movable.map((a) =>
+    movable.map(
+      (b) => transfer(place, mapped.get(a.name), mapped.get(b.name)).travel,
+    ),
+  );
+  const stays = movable.map((item) => mapped.get(item.name).stay ?? 60);
+  const count = Math.min(days, movable.length);
+  const target = stays.reduce((sum, stay) => sum + stay, 0) / count;
+  let best;
+
+  for (const first of movable.keys()) {
+    const remaining = new Set(movable.keys());
+    remaining.delete(first);
+    const path = [first];
+    while (remaining.size) {
+      const from = path.at(-1);
+      let closest;
+      for (const next of remaining)
+        if (closest === undefined || travel[from][next] < travel[from][closest])
+          closest = next;
+      path.push(closest);
+      remaining.delete(closest);
+    }
+
+    // Cut the path at day boundaries, preferring short daily drives and
+    // balanced workloads. A long jump costs nothing if it falls between days.
+    const costs = Array.from({ length: count + 1 }, () =>
+      Array(path.length + 1).fill(Infinity),
+    );
+    const cuts = costs.map((row) => row.map(() => 0));
+    costs[0][0] = 0;
+    for (let day = 1; day <= count; day++) {
+      for (let end = day; end <= path.length; end++) {
+        let visit = 0,
+          drive = 0;
+        for (let start = end - 1; start >= day - 1; start--) {
+          visit += stays[path[start]];
+          if (start < end - 1) drive += travel[path[start]][path[start + 1]];
+          const load = visit + drive;
+          const penalty =
+            (visit - target) ** 2 / 600 + Math.max(0, load - 480) ** 2 / 45;
+          const score = costs[day - 1][start] + drive + penalty;
+          if (score < costs[day][end]) {
+            costs[day][end] = score;
+            cuts[day][end] = start;
+          }
+        }
+      }
+    }
+    const score = costs[count][path.length];
+    if (!best || score < best.score) best = { score, path, cuts };
+  }
+
+  const groups = [];
+  let end = best.path.length;
+  for (let day = count; day > 0; day--) {
+    const start = best.cuts[day][end];
+    groups.unshift(
+      best.path.slice(start, end).map((index) => ({
+        ...movable[index],
+        day,
+      })),
+    );
+    end = start;
+  }
+  const moved = new Set(movable);
+  return [...groups.flat(), ...items.filter((item) => !moved.has(item))];
 }

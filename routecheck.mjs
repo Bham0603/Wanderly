@@ -17,6 +17,7 @@ await p.setViewportSize({ width: 390, height: 844 });
 assert.equal(await p.locator(".transfer").count(), 5);
 await p.getByLabel("Leave at").selectOption("10");
 await click("Plan with 6 stops");
+await p.getByLabel("Group nearby stops across 3 days").uncheck();
 await p.locator("[name=budget]").fill("6500");
 await click("Create itinerary");
 await p.reload();

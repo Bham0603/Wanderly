@@ -50,6 +50,7 @@ export default function SharedTrip() {
       style={{
         "--photo": "url(" + photo + ")",
         "--tone": story?.tone || "#0a282b",
+        "--accent": story?.accent || "#b1e8d4",
       }}
     >
       <header>

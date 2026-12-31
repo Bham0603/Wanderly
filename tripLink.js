@@ -8,7 +8,7 @@ export function tripLink(trip, place, includeCosts) {
     start: trip.start || "",
     people: Number(trip.people),
     budget: includeCosts ? Number(trip.budget) : null,
-    items: trip.items.map(({ day, name, cost }) =>
+    items: trip.items.filter((item) => !item.expense).map(({ day, name, cost }) =>
       includeCosts ? [day, name, cost] : [day, name],
     ),
   };

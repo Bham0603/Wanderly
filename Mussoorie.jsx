@@ -1,4 +1,5 @@
 import { motionPreference } from "./motion";
+import { enableWheelPan } from "./mapWheel";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -39,11 +40,13 @@ function RoadMap({ visible, trip, showRoute, start, focus, onPick, fit }) {
     instance = useRef();
   useEffect(() => {
     const map = L.map(container.current, {
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
+      touchZoom: true,
       zoomControl: false,
       attributionControl: true,
     }).setView(position(0), 13);
     instance.current = map;
+    const removeWheelPan = enableWheelPan(map);
     L.control.zoom({ position: "bottomleft" }).addTo(map);
     map.attributionControl.setPrefix(false);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -58,6 +61,7 @@ function RoadMap({ visible, trip, showRoute, start, focus, onPick, fit }) {
     observer.observe(container.current);
     return () => {
       observer.disconnect();
+      removeWheelPan();
       map.remove();
     };
   }, []);
@@ -140,6 +144,7 @@ function RoadMap({ visible, trip, showRoute, start, focus, onPick, fit }) {
       ref={container}
       className="roadmap"
       aria-label="Mussoorie attraction map"
+      data-native-scroll
     />
   );
 }

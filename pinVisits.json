@@ -1401,10 +1401,10 @@
     "https://www.namobuddy.com/tirths/sammed-shikharji"
   ],
   "|Kumbhalgarh": [
-    "From ₹40",
-    "Opens 9 am · closing time unconfirmed",
+    "Fee unconfirmed",
+    "9 am–6 pm",
     "https://www.incredibleindia.gov.in/en/rajasthan/udaipur/kumbhalgarh-fort",
-    "opening"
+    "hours"
   ],
   "|Guru Sikhar": [
     "Free",
@@ -1667,7 +1667,7 @@
     "Ticket required · price unconfirmed",
     "Hours unconfirmed",
     "https://www.asiguwahaticircle.gov.in/Talatalghar.html",
-    "unconfirmed"
+    "ticketRequired"
   ],
   "Chanderi|Chanderi Fort": [
     "Fee unconfirmed",
@@ -2174,10 +2174,10 @@
     "hours"
   ],
   "Andhra Pradesh|Gandikota Gorge": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MP7f32d667-149a-44b3-b9a5-a79db9c012ce.pdf#page=36",
-    "unconfirmed"
+    "Free viewpoint access per the tourism master plan",
+    "Viewpoints have no published hours · fort access listed as 8 am–6 pm",
+    "https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MP7f32d667-149a-44b3-b9a5-a79db9c012ce.pdf#page=39",
+    "masterPlan"
   ],
   "Andhra Pradesh|Veerabhadra Temple, Lepakshi": [
     "Fee unconfirmed",
@@ -2186,28 +2186,28 @@
     "hours"
   ],
   "Andhra Pradesh|Borra Caves": [
-    "Fee unconfirmed",
+    "₹40 adult · ₹20 child (South Coast Railway visitor listing)",
     "10 am–5 pm",
-    "https://www.incredibleindia.gov.in/en/andhra-pradesh/visakhapatnam/borra-caves",
-    "hours"
+    "https://scor.indianrailways.gov.in/offerings/schemes-and-services/preview/855",
+    "both"
   ],
   "Arunachal Pradesh|Ziro Valley": [
-    "Fee unconfirmed",
+    "Arunachal tourist eILP where applicable · ₹300 up to 3 days, ₹500 for 4–14 days; viewpoint fee unconfirmed",
     "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/arunachal-pradesh/ziro",
-    "unconfirmed"
+    "https://www.eilp.arunachal.gov.in/preTuristEIlpKYC",
+    "regionalPermit"
   ],
   "Arunachal Pradesh|Sela Pass": [
-    "Fee unconfirmed",
+    "Arunachal tourist eILP where applicable · ₹300 up to 3 days, ₹500 for 4–14 days; pass access fee unconfirmed",
     "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/arunachal-pradesh/tawang/sela-pass",
-    "unconfirmed"
+    "https://www.eilp.arunachal.gov.in/preTuristEIlpKYC",
+    "regionalPermit"
   ],
   "Arunachal Pradesh|Bomdila Monastery": [
-    "Fee unconfirmed",
+    "Arunachal tourist eILP where applicable · ₹300 up to 3 days, ₹500 for 4–14 days; monastery fee unconfirmed",
     "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/arunachal-pradesh/bomdila/bomdila-monastery",
-    "unconfirmed"
+    "https://www.eilp.arunachal.gov.in/preTuristEIlpKYC",
+    "regionalPermit"
   ],
   "Assam|Kamalabari Satra": [
     "Fee unconfirmed",
@@ -2222,28 +2222,28 @@
     "hours"
   ],
   "Assam|Talatal Ghar": [
-    "Fee unconfirmed",
+    "Ticket required · price unconfirmed",
     "Hours unconfirmed",
-    "https://sivasagar.assam.gov.in/tourist-place-detail/277",
-    "unconfirmed"
+    "https://www.asiguwahaticircle.gov.in/Talatalghar.html",
+    "ticketRequired"
   ],
   "Bihar|Kesaria Stupa": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://tourism.bihar.gov.in/in/en/home/circuits/buddhist-circuit",
-    "unconfirmed"
+    "5 am–6 pm",
+    "https://www.incredibleindia.gov.in/en/bihar/patna/kesaria-stupa",
+    "hours"
   ],
   "Bihar|Vikramashila ruins": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
+    "₹25 Indian · ₹300 foreign",
+    "9 am–5 pm",
     "https://tourism.bihar.gov.in/content/dam/bihar-tourism/catalogue/Ready-Reckoner-Book.pdf#page=16",
-    "unconfirmed"
+    "both"
   ],
   "Bihar|Cyclopean Wall of Rajgir": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://nalanda.nic.in/en/tourist-place/cyclopean-wall/",
-    "unconfirmed"
+    "Free",
+    "6 am–6 pm",
+    "https://tourism.bihar.gov.in/en/destinations/nalanda",
+    "both"
   ],
   "Chhattisgarh|Chitrakote Falls": [
     "Fee unconfirmed",
@@ -2271,9 +2271,9 @@
   ],
   "Goa|Tambdi Surla Mahadev Temple": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.goa.gov.in/places/tambdi-surla-temple/",
-    "unconfirmed"
+    "8:30 am–5:30 pm",
+    "https://www.incredibleindia.gov.in/en/goa/goa/sri-mahadev-temple",
+    "hours"
   ],
   "Goa|Fontainhas heritage quarter": [
     "Fee unconfirmed",
@@ -2283,15 +2283,15 @@
   ],
   "Gujarat|Rani ki Vav": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://culture.gov.in/rani-ki-vav-queens-stepwell-patan-gujarat",
-    "unconfirmed"
+    "Daily 8 am–6 pm",
+    "https://www.gujarattourism.com/content/dam/gujrattourism/images/ebroucher/rani_ki_vav_stepwell_15.pdf#page=3",
+    "hours"
   ],
   "Gujarat|Dholavira": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/gujarat/kutch/dholavira",
-    "unconfirmed"
+    "2023 directory · museum admission free; ruins admission unconfirmed",
+    "Museum 8 am–5 pm · closed Mondays, per the 2023 directory",
+    "https://www.culture.gov.in/files/inline-documents/Directory_of_Indian_Museums_080620231.pdf#page=148",
+    "historical"
   ],
   "Gujarat|Lothal": [
     "Fee unconfirmed",
@@ -2300,10 +2300,10 @@
     "hours"
   ],
   "Haryana|Pinjore Gardens": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://haryanatourism.gov.in/where_to_stay/pinjore-gardens/",
-    "unconfirmed"
+    "₹25 in the tourism master plan",
+    "7 am–9 pm weekdays · 7 am–11 pm weekends, per the master plan",
+    "https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MP9d2104f2-e71e-4db7-adc2-0037483624bd.pdf#page=82",
+    "masterPlan"
   ],
   "Haryana|Morni Hills": [
     "Fee unconfirmed",
@@ -2312,10 +2312,10 @@
     "unconfirmed"
   ],
   "Haryana|Sheikh Chilli's Tomb": [
-    "Fee unconfirmed",
+    "Ticket required · price unconfirmed",
     "Hours unconfirmed",
-    "https://haryanatourism.gov.in/places_of_interest/sheikh-chahelis-tomb/",
-    "unconfirmed"
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2236933&lang=1&reg=3",
+    "ticketRequired"
   ],
   "Himachal Pradesh|Tabo Monastery": [
     "Fee unconfirmed",
@@ -2325,9 +2325,9 @@
   ],
   "Himachal Pradesh|Chitkul": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Daylight, sunrise to sunset · individual sites may differ",
     "https://www.incredibleindia.gov.in/en/himachal-pradesh/shimla/chhitkul",
-    "unconfirmed"
+    "suggested"
   ],
   "Himachal Pradesh|Hatu Peak": [
     "Fee unconfirmed",
@@ -2337,27 +2337,28 @@
   ],
   "Jharkhand|Hundru Falls": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Tourism board recommends 8 am–5 pm, August–March",
     "https://tourism.jharkhand.gov.in/how-to-reach/95/1",
-    "unconfirmed"
+    "suggested"
   ],
   "Jharkhand|Hirni Falls": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Tourism board recommends 8 am–5 pm, August–March",
     "https://tourism.jharkhand.gov.in/how-to-reach/88/1",
-    "unconfirmed"
+    "suggested"
   ],
   "Jharkhand|Patratu Dam": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Tourism board recommends 9 am–5 pm · resort and boating hours unconfirmed",
     "https://tourism.jharkhand.gov.in/how-to-reach/120/1",
-    "unconfirmed"
+    "suggested"
   ],
   "Karnataka|Durga Temple, Aihole": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Ticket required · price unconfirmed",
+    "Aihole destination hours 6 am–6 pm · temple gate schedule unconfirmed",
     "https://www.incredibleindia.gov.in/en/karnataka/badami/aihole",
-    "unconfirmed"
+    "scopedHours",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2236933&lang=1&reg=3"
   ],
   "Karnataka|Pattadakal temple complex": [
     "₹40 Indian / SAARC / BIMSTEC · ₹600 other international visitors",
@@ -2369,7 +2370,7 @@
     "Approx. ₹20–₹50 forest fee",
     "8 am–6 pm",
     "https://karnatakatourism.org/en/attractions/yana-caves/?type%5B0%5D=coastal-karnataka",
-    "approx"
+    "estimatedFee"
   ],
   "Kerala|Bekal Fort": [
     "Fee unconfirmed",
@@ -2378,22 +2379,22 @@
     "hours"
   ],
   "Kerala|Gavi Ecotourism Centre": [
-    "Fee unconfirmed",
+    "Forest department planning document · ₹70 Indian / ₹140 foreign; packages and vehicle charges may differ",
     "Hours unconfirmed",
-    "https://pathanamthitta.nic.in/en/tourist-place/sabarimala/",
-    "unconfirmed"
+    "https://forest.kerala.gov.in/forestapp/public/documents/publications/file2605202505%3A21%3A45.pdf#page=147",
+    "publishedFee"
   ],
   "Kerala|Thenmala Dam": [
-    "Fee unconfirmed",
+    "Boating and sanctuary package ₹300 Indian / ₹625 international; dam admission unconfirmed",
     "Hours unconfirmed",
-    "https://www.thenmalaecotourism.com/UsefulLinks/SeasonTimings",
-    "unconfirmed"
+    "https://www.thenmalaecotourism.com/Tariff/Index",
+    "publishedFee"
   ],
   "Madhya Pradesh|Bhojeshwar Temple": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "6 am–6 pm",
     "https://www.incredibleindia.gov.in/content/incredible-india/en/destinations/madhya-pradesh/bhopal/bhojeshwar-temple.html",
-    "unconfirmed"
+    "hours"
   ],
   "Madhya Pradesh|Bagh Caves": [
     "Fee unconfirmed",
@@ -2402,10 +2403,10 @@
     "unconfirmed"
   ],
   "Madhya Pradesh|Rani Roopmati Pavilion": [
-    "Fee unconfirmed",
+    "Ticket required · price unconfirmed",
     "Hours unconfirmed",
-    "https://dhar.nic.in/en/tourist-place/roopmatis-pavilion/",
-    "unconfirmed"
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2236933&lang=1&reg=3",
+    "ticketRequired"
   ],
   "Maharashtra|Arthur Lake, Bhandardara": [
     "Fee unconfirmed",
@@ -2414,10 +2415,10 @@
     "unconfirmed"
   ],
   "Maharashtra|Murud-Janjira Fort": [
-    "Fee unconfirmed",
+    "Fort ticket required · price and ferry fare unconfirmed",
     "Hours unconfirmed",
-    "https://www.maharashtratourism.gov.in/wp-content/uploads/2024/08/MH-Leaflet-Forts-Slides.pdf#page=2",
-    "unconfirmed"
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2236933&lang=1&reg=3",
+    "ticketRequired"
   ],
   "Maharashtra|Sindhudurg Fort": [
     "Fee unconfirmed",
@@ -2438,10 +2439,10 @@
     "unconfirmed"
   ],
   "Manipur|INA Memorial, Moirang": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://artnculturemanipur.mn.gov.in/en/ina-martyrs-memorial/",
-    "unconfirmed"
+    "2023 directory · war museum ₹10 adult; memorial grounds fee unconfirmed",
+    "War museum 10 am–4 pm · closed Mondays and Saturdays, per the 2023 directory",
+    "https://culture.gov.in/files/inline-documents/Directory_of_Indian_Museums_080620231.pdf#page=398",
+    "historical"
   ],
   "Meghalaya|Nartiang Monoliths": [
     "Fee unconfirmed",
@@ -2457,21 +2458,21 @@
   ],
   "Meghalaya|Balpakram National Park": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.meghalayatourism.in/experiences/nature-%26-wildlife/biodiversity-%26-nature-trails/balpakram-national-park/",
-    "unconfirmed"
+    "Meghalaya Tourism’s guided itinerary runs 8 am–6 pm · gate schedule unconfirmed",
+    "https://rc-www.meghalayatourism.in/experiences-4/the-land-of-perpetual-winds-balpakram-national-park-experience/",
+    "scopedHours"
   ],
   "Mizoram|Solomon’s Temple": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "10 am–4 pm winter · 10 am–5 pm summer · closed Sundays",
     "https://www.incredibleindia.gov.in/en/mizoram/aizawl/solomons-temple",
-    "unconfirmed"
+    "hours"
   ],
   "Mizoram|Tam Dil": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "9 am–5 pm",
     "https://www.incredibleindia.gov.in/en/mizoram/aizawl/tamdil",
-    "unconfirmed"
+    "hours"
   ],
   "Mizoram|Mizoram State Museum": [
     "₹50 adult · ₹20 child · ₹200 international visitor",
@@ -2493,15 +2494,15 @@
   ],
   "Nagaland|Kisama Heritage Village": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://kohima.nic.in/tourist-place/kisama-heritage-village/",
-    "unconfirmed"
+    "9 am–5 pm · festival schedules may differ",
+    "https://www.incredibleindia.gov.in/en/nagaland/kohima/naga-heritage-village",
+    "hours"
   ],
   "Odisha|Ratnagiri Buddhist Complex": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://jajpur.odisha.gov.in/en/tourism/tourist-places/ratnagiri",
-    "unconfirmed"
+    "₹25 Indian / SAARC · ₹300 other foreign visitors",
+    "9 am–5 pm",
+    "https://odishatourism.gov.in/en/places/ratnagiri-monastery",
+    "both"
   ],
   "Odisha|Lalitgiri Buddhist Complex": [
     "Nominal fee · amount unconfirmed",
@@ -2510,10 +2511,10 @@
     "both"
   ],
   "Odisha|Udayagiri Buddhist Complex": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://apps.odishatourism.gov.in/blog-detail/a-short-video-on-udayagiri-monastery-",
-    "unconfirmed"
+    "Free",
+    "9 am–5 pm",
+    "https://odishatourism.gov.in/en/places/udayagiri-monastery",
+    "both"
   ],
   "Punjab|Qila Mubarak, Patiala": [
     "Fee unconfirmed",
@@ -2535,15 +2536,15 @@
   ],
   "Rajasthan|Kumbhalgarh Fort": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/kumbhalgarh-fort.html",
-    "unconfirmed"
+    "9 am–6 pm",
+    "https://www.incredibleindia.gov.in/en/rajasthan/udaipur/kumbhalgarh-fort",
+    "hours"
   ],
   "Rajasthan|Bhangarh Fort": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://obms-tourist.rajasthan.gov.in/place-details/Ancient_Site_Bhangarh",
-    "unconfirmed"
+    "Daylight access only · individual official schedules differ",
+    "https://www.incredibleindia.gov.in/en/rajasthan/alwar/bhangarh-fort",
+    "accessHours"
   ],
   "Rajasthan|Kiradu temples": [
     "Fee unconfirmed",
@@ -2570,46 +2571,46 @@
     "unconfirmed"
   ],
   "Tamil Nadu|Gingee Fort": [
-    "Fee unconfirmed",
+    "Ticket required for Rajagiri and Krishnagiri · price unconfirmed",
     "Hours unconfirmed",
-    "https://viluppuram.nic.in/tourism/place-of-interest/",
-    "unconfirmed"
+    "https://asichennai.gov.in/downloads/ticketed-monuments.pdf#page=1",
+    "ticketRequired"
   ],
   "Tamil Nadu|Danish Fort, Tharangambadi": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/tamil-nadu/thanjavur/tranquebar",
-    "unconfirmed"
+    "Site museum 10 am–5 pm · closed Fridays",
+    "https://www.tnarch.gov.in/danish-fort-site-museum-tranquebar",
+    "hours"
   ],
   "Tamil Nadu|Gangaikonda Cholapuram": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.tnarch.gov.in/gangaikondacholapuram",
-    "unconfirmed"
+    "Free",
+    "Daily 6:30 am–8:30 pm",
+    "https://asi.gov.in/pages/WorldHeritageCholaTemples",
+    "both"
   ],
   "Telangana|Bhongir Fort": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://yadadri.telangana.gov.in/tourist-place/bhuvanagiri-fort/",
-    "unconfirmed"
+    "₹10 in the tourism master plan",
+    "10 am–5 pm in the tourism master plan",
+    "https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MPe9f3f821-1933-41d9-a630-a3409fbce313.pdf#page=33",
+    "masterPlan"
   ],
   "Telangana|Medak Cathedral": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Sunday general service 9:30 am · general visitor hours unconfirmed",
     "https://medak.telangana.gov.in/tourist-place/medak-cathedral-church/",
-    "unconfirmed"
+    "service"
   ],
   "Telangana|Pakhal Lake": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://warangal.telangana.gov.in/tourist-place/pakhal-lake/",
-    "unconfirmed"
+    "Wildlife sanctuary 6 am–6 pm · lake activity hours vary",
+    "https://www.incredibleindia.gov.in/en/telangana/warangal/pakhal-wildlife-sanctuary",
+    "hours"
   ],
   "Tripura|Neermahal": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://sepahijala.nic.in/tourist-place/neermahal/",
-    "unconfirmed"
+    "Palace 10 am–5 pm · boat schedule separate",
+    "https://www.incredibleindia.gov.in/en/tripura/agartala/neermahal",
+    "hours"
   ],
   "Tripura|Shyam Sundar Tilla, Pilak": [
     "Fee unconfirmed",
@@ -2630,34 +2631,34 @@
     "hours"
   ],
   "Uttar Pradesh|Kalinjar Fort": [
-    "Fee unconfirmed",
+    "Fort ticket required · price unconfirmed",
     "Hours unconfirmed",
-    "https://banda.nic.in/tourist-place/kalinjar-fort/",
-    "unconfirmed"
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2236933&lang=1&reg=3",
+    "ticketRequired"
   ],
   "Uttar Pradesh|Dhamek Stupa, Sarnath": [
-    "Fee unconfirmed",
+    "₹25 Indian / SAARC / BIMSTEC cash, ₹20 card or online · foreign ₹300 cash, ₹250 card or online · museum separate",
     "Hours unconfirmed",
-    "https://www.nri.up.gov.in/en/article/sarnath",
-    "unconfirmed"
+    "https://www.asisarnathcircle.in/visitorinformation.php",
+    "fee"
   ],
   "Uttarakhand|Jageshwar": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Winter 5 am–6 pm · summer 4:30 am–7:30 pm",
     "https://www.incredibleindia.gov.in/en/uttarakhand/almora/jageshwar-dham",
-    "unconfirmed"
+    "hours"
   ],
   "Uttarakhand|Binsar Wildlife Sanctuary": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://uttarakhandtourism.gov.in/public/destination/binsar",
-    "unconfirmed"
+    "Sanctuary 6 am–6 pm",
+    "https://www.incredibleindia.gov.in/en/uttarakhand/almora/binsar-wildlife-sanctuary",
+    "hours"
   ],
   "Uttarakhand|Kausani": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://bageshwar.nic.in/tourist-place/kausani/",
-    "unconfirmed"
+    "Anasakti Ashram 7 am–6 pm · timings apply to the ashram",
+    "https://www.incredibleindia.gov.in/en/uttarakhand/kausani/anasakti-ashram",
+    "hours"
   ],
   "West Bengal|Radha Shyam Temple, Bishnupur": [
     "Fee unconfirmed",
@@ -2672,10 +2673,10 @@
     "unconfirmed"
   ],
   "West Bengal|Cooch Behar Palace": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://wbtourism.gov.in/Heritage%20Tourism/details?id=63fd9e238ffe009a67043f62&template_id=1",
-    "unconfirmed"
+    "2023 museum directory · ₹5 Indian · ₹100 foreign · ages 15 and under free",
+    "Museum 10 am–5 pm · closed Fridays, per the 2023 directory",
+    "https://culture.gov.in/files/inline-documents/Directory_of_Indian_Museums_080620231.pdf#page=654",
+    "historical"
   ],
   "Andaman and Nicobar Islands|Baratang Limestone Cave": [
     "Fee unconfirmed",
@@ -2690,10 +2691,11 @@
     "unconfirmed"
   ],
   "Andaman and Nicobar Islands|Mount Manipur National Park": [
-    "Fee unconfirmed",
+    "Indian national park tariff ₹75 adult · concessions apply",
     "7 am–5 pm",
     "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram/mount-manipur-national-park",
-    "hours"
+    "both",
+    "https://vananumati.andamannicobar.gov.in/docs/INDIANS_new.pdf#page=1"
   ],
   "Chandigarh|Le Corbusier Centre": [
     "₹20 adult · under 18 free",
@@ -2702,10 +2704,10 @@
     "both"
   ],
   "Chandigarh|Chandigarh Capitol Complex": [
-    "Free guided visit · ID required",
-    "Hours unconfirmed",
+    "Free guided visit · bring ID",
+    "Tours 10 am, noon and 3 pm · arrive 15 minutes early · exterior only on weekends",
     "https://chandigarhtourism.gov.in/capitol-complex",
-    "fee"
+    "both"
   ],
   "Chandigarh|Garden of Silence": [
     "Free",
@@ -2738,10 +2740,11 @@
     "hours"
   ],
   "Delhi|Mehrauli Archaeological Park": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/delhi/delhi/mehrauli-archaeological-park",
-    "unconfirmed"
+    "DDA daily pass ₹50 · ₹25 for seniors with ID · ₹200 foreign · ages 13 and under free with proof",
+    "Daily 5 am–6 pm, per Delhi Tourism",
+    "https://delhitourism.gov.in/dt/explore_the_city/Mehrauli-Archaeological-Park.html",
+    "both",
+    "https://dda.gov.in/sites/default/files/2025-05/revised_entry_fee_rates_for_mehrauli_archaeological_park.pdf#page=1"
   ],
   "Delhi|Sunder Nursery": [
     "₹50 Indian / SAARC · ₹200 international · ₹25 ages 5–12 · under 5 free",
@@ -2781,27 +2784,21 @@
   ],
   "Ladakh|Likir Monastery": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/ladakh/leh/spiritual-splendor",
-    "unconfirmed"
+    "Museum hours in 2023 directory · summer 9 am–6 pm · winter 10 am–4 pm",
+    "https://culture.gov.in/files/inline-documents/Directory_of_Indian_Museums_080620231.pdf#page=785",
+    "historical"
   ],
   "Lakshadweep|Minicoy Island": [
-    "Fee unconfirmed",
+    "Lakshadweep permit · ₹50 application per person, plus ₹200 heritage fee over 18 or ₹100 ages 12–18; local fees unconfirmed",
     "Hours unconfirmed",
-    "https://lakshadweep.gov.in/islands/minicoy/",
-    "unconfirmed"
+    "https://lak.e-permit.utl.gov.in/fee",
+    "regionalPermit"
   ],
   "Lakshadweep|Bangaram Island": [
-    "Fee unconfirmed",
+    "Lakshadweep permit · ₹50 application per person, plus ₹200 heritage fee over 18 or ₹100 ages 12–18; local fees unconfirmed",
     "Hours unconfirmed",
-    "https://lakshadweep.gov.in/tourist-place/bangaram/",
-    "unconfirmed"
-  ],
-  "Lakshadweep|Tip Beach, Kalpeni": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
-    "https://www.incredibleindia.gov.in/en/lakshadweep/kavaratti/kalpeni",
-    "unconfirmed"
+    "https://lak.e-permit.utl.gov.in/fee",
+    "regionalPermit"
   ],
   "Puducherry|French War Memorial, Puducherry": [
     "Fee unconfirmed",
@@ -2810,15 +2807,22 @@
     "hours"
   ],
   "Puducherry|Paradise Beach, Puducherry": [
-    "Fee unconfirmed",
-    "Hours unconfirmed",
+    "Beach admission unconfirmed · normal boat ₹300 adult / ₹150 child",
+    "Boathouse 9 am–6 pm · beach hours unconfirmed",
     "https://www.incredibleindia.gov.in/en/puducherry/puducherry/chunnambar-boat-house",
-    "unconfirmed"
+    "boat",
+    "https://pondytourism.py.gov.in/chunnambar/Tariff.aspx"
   ],
   "Puducherry|Ousteri Lake": [
     "Fee unconfirmed",
-    "Hours unconfirmed",
+    "9 am–5 pm",
     "https://www.incredibleindia.gov.in/en/puducherry/puducherry/ousteri-wetland-and-national-park",
-    "unconfirmed"
+    "hours"
+  ],
+  "Lakshadweep|Kalpeni Island": [
+    "Lakshadweep permit · ₹50 application per person, plus ₹200 heritage fee over 18 or ₹100 ages 12–18; local fees unconfirmed",
+    "Hours unconfirmed",
+    "https://lak.e-permit.utl.gov.in/fee",
+    "regionalPermit"
   ]
 }

@@ -35,13 +35,16 @@ await p.locator(".postcard").last().click();
 await p.locator("[name=budget]").fill("13000");
 await click("Create itinerary");
 assert.match(await p.locator(".item").innerText(), /Sam Sand Dunes/);
-await click("Close");
+await click("Back to trips");
+await click("Explore");
 await p.setViewportSize({ width: 375, height: 780 });
 await click("Plan this journey");
 await p.locator("[name=budget]").fill("18000");
 await click("Create itinerary");
 assert.equal(await p.locator("[data-mapped]").count(), 3);
-await click("Close");
+await click("Back to trips");
+await click("Menu");
+await click("Explore");
 await p.emulateMedia({ reducedMotion: "reduce" });
 await p.evaluate(() => scrollTo(0, 200));
 await p.waitForFunction(

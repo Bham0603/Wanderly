@@ -3960,15 +3960,6 @@
       "terms": "https://creativecommons.org/licenses/by-sa/2.0"
     }
   ],
-  "Lakshadweep|Tip Beach, Kalpeni": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Beach_Kalpeni_Island_IMG_20190929_095022.jpg/960px-Beach_Kalpeni_Island_IMG_20190929_095022.jpg",
-    "Beach Kalpeni Island IMG 20190929 095022.jpg",
-    {
-      "author": "SijiR",
-      "license": "CC BY-SA 4.0",
-      "terms": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-  ],
   "Puducherry|French War Memorial, Puducherry": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/PondicherryFrenchWarMemorial.jpg/960px-PondicherryFrenchWarMemorial.jpg",
     "PondicherryFrenchWarMemorial.jpg",
@@ -3994,6 +3985,15 @@
       "author": "Aleksandr Zykov from Russia",
       "license": "CC BY-SA 2.0",
       "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  ],
+  "Lakshadweep|Kalpeni Island": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Beach_Kalpeni_Island_IMG_20190929_095022.jpg/960px-Beach_Kalpeni_Island_IMG_20190929_095022.jpg",
+    "Beach Kalpeni Island IMG 20190929 095022.jpg",
+    {
+      "author": "SijiR",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   ]
 }

@@ -330,10 +330,11 @@
     "state": "Andhra Pradesh",
     "name": "Gandikota Gorge",
     "kind": "Viewpoints",
-    "lat": 14.81472,
-    "lng": 78.28667,
+    "lat": 14.8186261,
+    "lng": 78.2858638,
     "season": "Nov–Feb · first light",
-    "area": "Gorge viewpoint"
+    "area": "Penner River viewpoint",
+    "mapSource": "https://www.openstreetmap.org/?mlat=14.8186261&mlon=78.2858638#map=19/14.8186261/78.2858638"
   },
   {
     "state": "Andhra Pradesh",
@@ -358,10 +359,12 @@
     "state": "Arunachal Pradesh",
     "name": "Ziro Valley",
     "kind": "Lakes",
-    "lat": 27.54167,
-    "lng": 93.81611,
+    "lat": 27.5659175,
+    "lng": 93.8398487,
     "season": "Mar–May or Sep–Nov",
-    "area": "Valley"
+    "area": "Pechi Putu hill · Ziro Festival site",
+    "mapSource": "https://maps.app.goo.gl/xQH2zXzmv6fjBgZS9",
+    "note": "Pechi Putu is a named hill within Ziro Valley. Check local access outside festival dates."
   },
   {
     "state": "Arunachal Pradesh",
@@ -386,10 +389,11 @@
     "state": "Assam",
     "name": "Kamalabari Satra",
     "kind": "Heritage",
-    "lat": 26.952866,
-    "lng": 94.171714,
+    "lat": 26.95616,
+    "lng": 94.17283,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Uttar Kamalabari Satra",
+    "mapSource": "https://mapcarta.com/N5265310224"
   },
   {
     "state": "Assam",
@@ -442,21 +446,23 @@
     "state": "Chhattisgarh",
     "name": "Chitrakote Falls",
     "kind": "Waterfalls",
-    "lat": 19.206497222222,
-    "lng": 81.699977777778,
+    "lat": 19.2072248,
+    "lng": 81.6978634,
     "season": "Sep–Nov · after the monsoon",
-    "area": "Visitor site",
-    "existingPin": "Jagdalpur|Chitrakote Falls"
+    "area": "District-listed waterfall visitor point",
+    "existingPin": "Jagdalpur|Chitrakote Falls",
+    "mapSource": "https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/"
   },
   {
     "state": "Chhattisgarh",
     "name": "Tirathgarh Falls",
     "kind": "Waterfalls",
-    "lat": 18.9142,
-    "lng": 81.8653,
+    "lat": 18.914872,
+    "lng": 81.863511,
     "season": "Oct–Feb · after the monsoon",
-    "area": "Visitor site",
-    "existingPin": "Jagdalpur|Tirathgarh Falls"
+    "area": "Documented waterfall viewing spot · follow the designated park trail",
+    "existingPin": "Jagdalpur|Tirathgarh Falls",
+    "mapSource": "https://commons.wikimedia.org/wiki/File:Tirathgarh_waterfall_Bastar.jpg"
   },
   {
     "state": "Chhattisgarh",
@@ -535,10 +541,11 @@
     "state": "Haryana",
     "name": "Morni Hills",
     "kind": "Viewpoints",
-    "lat": 30.7,
-    "lng": 77.08333333,
+    "lat": 30.658034,
+    "lng": 77.08149,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Tikkar Taal · district-listed visitor point",
+    "mapSource": "https://panchkula.nic.in/tourist-place/morni-hills/"
   },
   {
     "state": "Haryana",
@@ -599,19 +606,21 @@
     "state": "Jharkhand",
     "name": "Patratu Dam",
     "kind": "Lakes",
-    "lat": 23.6135,
-    "lng": 85.29383,
+    "lat": 23.610272,
+    "lng": 85.281343,
     "season": "Oct–Feb · morning",
-    "area": "Visitor site"
+    "area": "Patratu Lake Resort entry gate",
+    "mapSource": "https://commons.wikimedia.org/wiki/File:Entry_exit_gate_of_Patratu_Lake_Resort,_Patratu_Valley,_Jharkhand_03.jpg"
   },
   {
     "state": "Karnataka",
     "name": "Durga Temple, Aihole",
     "kind": "Heritage",
-    "lat": 16.018888888889,
-    "lng": 75.881944444444,
+    "lat": 16.020667,
+    "lng": 75.88194,
     "season": "Oct–Feb · morning",
-    "area": "Visitor site"
+    "area": "Durga Temple precinct",
+    "mapSource": "https://en.wikipedia.org/wiki/Durga_temple,_Aihole"
   },
   {
     "state": "Karnataka",
@@ -680,19 +689,20 @@
     "state": "Madhya Pradesh",
     "name": "Rani Roopmati Pavilion",
     "kind": "Viewpoints",
-    "lat": 22.32429,
-    "lng": 75.40519,
+    "lat": 22.310441,
+    "lng": 75.410311,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Hilltop pavilion"
   },
   {
     "state": "Maharashtra",
     "name": "Arthur Lake, Bhandardara",
     "kind": "Lakes",
-    "lat": 19.52916667,
-    "lng": 73.75138889,
+    "lat": 19.545841,
+    "lng": 73.762644,
     "season": "Nov–Feb · morning",
-    "area": "Lake shore"
+    "area": "Wilson Dam lakeshore viewpoint",
+    "mapSource": "https://commons.wikimedia.org/wiki/File:..._Bhandardara_dam_(Wilson_dam)_(6714128141).jpg"
   },
   {
     "state": "Maharashtra",
@@ -753,20 +763,22 @@
     "state": "Meghalaya",
     "name": "Umiam Lake",
     "kind": "Lakes",
-    "lat": 25.6532,
-    "lng": 91.8843,
+    "lat": 25.6626,
+    "lng": 91.89704,
     "season": "Oct–Apr · morning",
-    "area": "Visitor site",
-    "existingPin": "Shillong|Umiam Lake"
+    "area": "Orchid Lake Resort lakeshore",
+    "existingPin": "Shillong|Umiam Lake",
+    "mapSource": "https://mapcarta.com/N2768919859"
   },
   {
     "state": "Meghalaya",
     "name": "Balpakram National Park",
     "kind": "Nature",
-    "lat": 25.41667,
-    "lng": 90.86667,
+    "lat": 25.188328,
+    "lng": 90.854192,
     "season": "Oct–Apr · morning",
-    "area": "National park"
+    "area": "Signed entrance on SH 4",
+    "mapSource": "https://tgctura.edu.in/sites/default/files/Field%20Trip%20Zoology%20Department.pdf#page=3"
   },
   {
     "state": "Mizoram",
@@ -793,7 +805,7 @@
     "lat": 23.727696,
     "lng": 92.708096,
     "season": "Oct–Mar · check the museum schedule",
-    "area": "Visitor site"
+    "area": "MINECO complex"
   },
   {
     "state": "Nagaland",
@@ -809,10 +821,12 @@
     "state": "Nagaland",
     "name": "Dzükou Valley",
     "kind": "Treks",
-    "lat": 25.553479,
-    "lng": 94.067024,
+    "lat": 25.57212,
+    "lng": 94.12105,
     "season": "Jun–Jul for lilies or Sep–Nov for clearer trails",
-    "area": "Visitor site"
+    "area": "Jakhama trail entrance",
+    "mapSource": "https://mapcarta.com/N6505251885",
+    "note": "This pin marks the Jakhama approach. Viswema is a separate route."
   },
   {
     "state": "Nagaland",
@@ -873,10 +887,11 @@
     "state": "Punjab",
     "name": "Rupnagar Wetland",
     "kind": "Nature",
-    "lat": 30.9811,
-    "lng": 76.5189,
+    "lat": 30.9832764,
+    "lng": 76.5292057,
     "season": "Nov–Feb · morning",
-    "area": "Wetland outlet"
+    "area": "Sadabarat Nature Trail",
+    "mapSource": "https://sg.trip.com/travel-guide/attraction/rupnagar/sadabarat-nature-trail-137541595"
   },
   {
     "state": "Rajasthan",
@@ -910,10 +925,11 @@
     "state": "Sikkim",
     "name": "Yuksom village",
     "kind": "Villages",
-    "lat": 27.369166666667,
-    "lng": 88.222222222222,
+    "lat": 27.37004,
+    "lng": 88.21709,
     "season": "Mar–May or Oct–Nov · morning",
-    "area": "Visitor site"
+    "area": "Norbugang Coronation Throne",
+    "mapSource": "https://mapcarta.com/N3702044812"
   },
   {
     "state": "Sikkim",
@@ -937,10 +953,11 @@
     "state": "Tamil Nadu",
     "name": "Gingee Fort",
     "kind": "Heritage",
-    "lat": 12.250833333333,
-    "lng": 79.395833333333,
+    "lat": 12.24959,
+    "lng": 79.39934,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Rajagiri Fort approach",
+    "mapSource": "https://mapcarta.com/N2154074908"
   },
   {
     "state": "Tamil Nadu",
@@ -982,19 +999,22 @@
     "state": "Telangana",
     "name": "Pakhal Lake",
     "kind": "Lakes",
-    "lat": 17.95,
-    "lng": 79.983333333333,
+    "lat": 17.9537444,
+    "lng": 79.9955911,
     "season": "Nov–Feb · morning for birds",
-    "area": "Lake"
+    "area": "Warangal district’s lakeshore directions point",
+    "mapSource": "https://warangal.telangana.gov.in/tourist-place/pakhal-lake/",
+    "note": "Directions follow the Warangal district listing. Confirm boating or sanctuary access locally."
   },
   {
     "state": "Tripura",
     "name": "Neermahal",
     "kind": "Heritage",
-    "lat": 23.506665,
-    "lng": 91.315441,
+    "lat": 23.506929,
+    "lng": 91.3156071,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Water palace · reach by boat from Melaghar",
+    "mapSource": "https://mapcarta.com/W721245607"
   },
   {
     "state": "Tripura",
@@ -1009,10 +1029,11 @@
     "state": "Tripura",
     "name": "Chabimura rock carvings",
     "kind": "Heritage",
-    "lat": 23.541959,
-    "lng": 91.60572,
+    "lat": 23.55315755428843,
+    "lng": 91.61369306739732,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Tripura Tourism visitor point · confirm boat departure",
+    "mapSource": "https://ttdcl.tripura.cloud/single-tour.php?id=31"
   },
   {
     "state": "Uttar Pradesh",
@@ -1054,19 +1075,21 @@
     "state": "Uttarakhand",
     "name": "Binsar Wildlife Sanctuary",
     "kind": "Nature",
-    "lat": 29.716,
-    "lng": 79.7666,
+    "lat": 29.70735,
+    "lng": 79.75365,
     "season": "Apr–Jun or Oct–Nov · morning",
-    "area": "Zero Point viewpoint"
+    "area": "Zero Point viewpoint · walking trail",
+    "mapSource": "https://mapcarta.com/N2802881651"
   },
   {
     "state": "Uttarakhand",
     "name": "Kausani",
     "kind": "Viewpoints",
-    "lat": 29.843055555556,
-    "lng": 79.603333333333,
+    "lat": 29.844162,
+    "lng": 79.601371,
     "season": "Apr–Jun or Oct–Nov · morning",
-    "area": "Visitor site"
+    "area": "Anasakti Ashram viewpoint area",
+    "mapSource": "https://commons.wikimedia.org/wiki/File:Anashakti_ashram_kausani_-_panoramio.jpg"
   },
   {
     "state": "West Bengal",
@@ -1081,10 +1104,11 @@
     "state": "West Bengal",
     "name": "Dakhil Darwaza, Gour",
     "kind": "Heritage",
-    "lat": 24.860725,
-    "lng": 88.137073,
+    "lat": 24.878889,
+    "lng": 88.125,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Northern Gate of Gaur",
+    "mapSource": "https://www.asiraiganj.in/?page_id=1722"
   },
   {
     "state": "West Bengal",
@@ -1109,20 +1133,22 @@
     "state": "Andaman and Nicobar Islands",
     "name": "Chidiya Tapu",
     "kind": "Beaches",
-    "lat": 11.490664,
-    "lng": 92.709369,
+    "lat": 11.5023048,
+    "lng": 92.7009201,
     "season": "Nov–Apr · late afternoon",
-    "area": "Visitor site",
-    "existingPin": "Sri Vijaya Puram|Chidiya Tapu"
+    "area": "Sunset Point",
+    "existingPin": "Sri Vijaya Puram|Chidiya Tapu",
+    "mapSource": "https://www.openstreetmap.org/?mlat=11.5023048&mlon=92.7009201#map=19/11.5023048/92.7009201"
   },
   {
     "state": "Andaman and Nicobar Islands",
     "name": "Mount Manipur National Park",
     "kind": "Nature",
-    "lat": 11.72222,
-    "lng": 92.73278,
+    "lat": 11.7203357,
+    "lng": 92.7336011,
     "season": "Nov–Apr · morning",
-    "area": "Visitor site"
+    "area": "North Bay viewpoint inside the park",
+    "mapSource": "https://www.openstreetmap.org/?mlat=11.7203357&mlon=92.7336011#map=19/11.7203357/92.7336011"
   },
   {
     "state": "Chandigarh",
@@ -1220,10 +1246,11 @@
     "state": "Jammu and Kashmir",
     "name": "Aharbal Falls",
     "kind": "Waterfalls",
-    "lat": 33.64596,
-    "lng": 74.780686,
+    "lat": 33.646439,
+    "lng": 74.781517,
     "season": "May–Oct · daylight",
-    "area": "Visitor site"
+    "area": "Riverside viewpoint above the falls",
+    "mapSource": "https://commons.wikimedia.org/wiki/File:Aharbal.jpg"
   },
   {
     "state": "Jammu and Kashmir",
@@ -1265,34 +1292,37 @@
     "state": "Lakshadweep",
     "name": "Minicoy Island",
     "kind": "Beaches",
-    "lat": 8.294,
-    "lng": 73.0617,
+    "lat": 8.2868507,
+    "lng": 73.0674945,
     "season": "Nov–Mar · late afternoon",
-    "area": "Island",
+    "area": "Eastern Jetty",
     "note": "A Lakshadweep entry permit is required.",
-    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/"
+    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/",
+    "mapSource": "https://www.openstreetmap.org/?mlat=8.2868507&mlon=73.0674945#map=19/8.2868507/73.0674945"
   },
   {
     "state": "Lakshadweep",
     "name": "Bangaram Island",
     "kind": "Beaches",
-    "lat": 10.938888888889,
-    "lng": 72.286111111111,
+    "lat": 10.9423911,
+    "lng": 72.2881472,
     "season": "Nov–Mar · morning lagoon light",
-    "area": "Island",
+    "area": "Bangaram Island Beach Resort",
     "note": "A Lakshadweep entry permit is required.",
-    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/"
+    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/",
+    "mapSource": "https://www.openstreetmap.org/?mlat=10.9423911&mlon=72.2881472#map=19/10.9423911/72.2881472"
   },
   {
     "state": "Lakshadweep",
-    "name": "Tip Beach, Kalpeni",
+    "name": "Kalpeni Island",
     "kind": "Beaches",
-    "lat": 10.1148,
-    "lng": 73.6519,
+    "lat": 10.0811,
+    "lng": 73.6436,
     "season": "Nov–Mar · late afternoon",
-    "area": "Tip Beach",
+    "area": "Kalpeni Jetty Beach",
     "note": "A Lakshadweep entry permit is required.",
-    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/"
+    "accessSource": "https://lakshadweep.gov.in/tourism/entry-permit/",
+    "mapSource": "https://onlybeaches.com/india/lakshadweep/kalpeni/kalpeni-jetty-beach-kalpeni"
   },
   {
     "state": "Puducherry",
@@ -1316,9 +1346,10 @@
     "state": "Puducherry",
     "name": "Ousteri Lake",
     "kind": "Lakes",
-    "lat": 11.955,
-    "lng": 79.745,
+    "lat": 11.9414625,
+    "lng": 79.747234375,
     "season": "Nov–Feb · morning",
-    "area": "Visitor site"
+    "area": "Outseri Boat House",
+    "mapSource": "https://www.indiabiz.info/en/outseri-boat-house-puducherry"
   }
 ]

@@ -1,6 +1,7 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import PinVisit from "./PinVisit";
 import dynamic from "next/dynamic";
+import { wheelPixels } from "./mapWheel";
 import { filters, highlights } from "./highlights";
 import { gems } from "./hiddenGems";
 import stateGems from "./stateGems.json";
@@ -166,13 +167,10 @@ export function Guide({ place: p, plan, story }) {
       <div
         className="guidehero"
         style={{
-          backgroundImage:
-            "linear-gradient(0deg,#06160ed9,transparent 90%),url(" +
-            p.image +
-            ")",
+          "--guide-photo": "url(" + p.image + ")",
         }}
       >
-        <h2>{p.name}</h2>
+        <h2 id="guide-title">{p.name}</h2>
         <p>
           {p.state} ·{" "}
           {p.local
@@ -290,6 +288,8 @@ function pinsFor(group) {
       existing.season = site.season;
       existing.stop = { ...existing.stop, lat, lng };
       existing.tags = [...new Set([...existing.tags, ...tags])];
+      existing.mapSource = site.mapSource;
+      if (site.mapSource) existing.area = area;
       continue;
     }
     pins.push({
@@ -300,6 +300,7 @@ function pinsFor(group) {
       tags,
       note: site.note,
       accessSource: site.accessSource,
+      mapSource: site.mapSource,
     });
   }
   return pins;
@@ -375,6 +376,85 @@ function HiddenGems({ open }) {
   );
 }
 
+const atlasSize = 630;
+
+function useAtlasZoom(svg, focused) {
+  useEffect(() => {
+    if (focused) return;
+    const map = svg.current;
+    const view = map.viewBox.baseVal;
+    let pinch;
+
+    function point(clientX, clientY) {
+      const rect = map.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) / rect.width,
+        y: (clientY - rect.top) / rect.height,
+      };
+    }
+
+    function show(anchor, center, width) {
+      const size = Math.max(atlasSize / 6, Math.min(atlasSize, width));
+      const limit = atlasSize - size;
+      const x = Math.max(0, Math.min(limit, anchor.x - center.x * size));
+      const y = Math.max(0, Math.min(limit, anchor.y - center.y * size));
+      map.setAttribute("viewBox", `${x} ${y} ${size} ${size}`);
+    }
+
+    function anchorAt(center) {
+      return {
+        x: view.x + center.x * view.width,
+        y: view.y + center.y * view.height,
+      };
+    }
+
+    function onWheel(event) {
+      const [dx, dy] = wheelPixels(event, map);
+      if (!event.ctrlKey) {
+        if (view.width >= atlasSize) return;
+        event.preventDefault();
+        const rect = map.getBoundingClientRect();
+        show(
+          anchorAt({ x: dx / rect.width, y: dy / rect.height }),
+          { x: 0, y: 0 },
+          view.width,
+        );
+        return;
+      }
+      event.preventDefault();
+      const center = point(event.clientX, event.clientY);
+      show(anchorAt(center), center, view.width * Math.exp(dy * 0.004));
+    }
+
+    function onTouch(event) {
+      if (event.touches.length !== 2) {
+        pinch = null;
+        return;
+      }
+      event.preventDefault();
+      const [a, b] = event.touches;
+      const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (!distance) return;
+      const center = point(
+        (a.clientX + b.clientX) / 2,
+        (a.clientY + b.clientY) / 2,
+      );
+      pinch ??= { distance, anchor: anchorAt(center), width: view.width };
+      show(pinch.anchor, center, (pinch.width * pinch.distance) / distance);
+    }
+
+    map.addEventListener("wheel", onWheel, { passive: false });
+    const touchEvents = ["touchstart", "touchmove", "touchend", "touchcancel"];
+    for (const event of touchEvents)
+      map.addEventListener(event, onTouch, { passive: false });
+    return () => {
+      map.removeEventListener("wheel", onWheel);
+      for (const event of touchEvents) map.removeEventListener(event, onTouch);
+      map.setAttribute("viewBox", `0 0 ${atlasSize} ${atlasSize}`);
+    };
+  }, [svg, focused]);
+}
+
 export function Atlas({
   details,
   embedded = false,
@@ -386,6 +466,7 @@ export function Atlas({
   const svg = useRef(null),
     panel = useRef(null);
   const [zoom, setZoom] = useState(null);
+  useAtlasZoom(svg, Boolean(zoom));
   const [active, setActive] = useState(null);
   const [filter, setFilter] = useState("All");
   function reset() {
@@ -614,8 +695,9 @@ export function Atlas({
             <svg
               ref={svg}
               className="india"
-              viewBox="0 0 630 630"
+              viewBox={`0 0 ${atlasSize} ${atlasSize}`}
               aria-label="India states and union territories"
+              data-native-scroll
             >
               <g style={{ transform: zoom?.transform }}>
                 {regions.map((n) => (
@@ -721,6 +803,15 @@ export function Atlas({
                     >
                       Directions <ExternalLink />
                     </a>
+                    {current.mapSource && (
+                      <a
+                        href={current.mapSource}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Map source <ExternalLink />
+                      </a>
+                    )}
                     <button onClick={() => details(current.place)}>
                       Explore {current.place.name} <ArrowRight />
                     </button>

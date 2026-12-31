@@ -94,18 +94,16 @@ export function Navigation({ tab, tabs, navigate, home, plan, search }) {
         ))}
       </nav>
       <div className="navend">
-        {tab === "Explore" && (
-          <button
-            className="quicksearch"
-            aria-label="Open search"
-            onClick={() => {
-              toggle(false);
-              search();
-            }}
-          >
-            <Search />
-          </button>
-        )}
+        <button
+          className="quicksearch"
+          aria-label="Open search"
+          onClick={() => {
+            toggle(false);
+            search();
+          }}
+        >
+          <Search />
+        </button>
         <button
           className="navplan"
           onClick={() => {

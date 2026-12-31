@@ -171,13 +171,13 @@
   background: var(--accent);
   color: var(--earth);
 }
-.home .atlas {
+:is(.home, .innerpage) .atlas {
   --teal: var(--accent);
   color-scheme: dark;
   position: relative;
   isolation: isolate;
 }
-.home .atlas::before {
+:is(.home, .innerpage) .atlas::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -187,9 +187,7 @@
   opacity: 0.22;
   mask-image: radial-gradient(ellipse closest-side, black, transparent);
 }
-.home
-  .catalog
-  .atlas
+:is(.home .catalog, .innerpage) .atlas
   :is(.feature, .finder, .mapbox, .where, .mapbox select, .mapbox b) {
   color: white;
   border: 1px solid #ffffff38;
@@ -201,7 +199,7 @@
     0 16px 38px #0002;
   backdrop-filter: blur(22px) saturate(135%);
 }
-.home .catalog .atlas .mapbox {
+:is(.home .catalog, .innerpage) .atlas .mapbox {
   background-image:
     radial-gradient(#fff2 1px, transparent 1px),
     linear-gradient(125deg, #ffffff16, #ffffff06);
@@ -209,70 +207,72 @@
     18px 18px,
     cover;
 }
-.home .atlas .finder {
+:is(.home, .innerpage) .atlas .finder {
   z-index: 4;
 }
-.home .catalog .atlas .finder:focus-within {
+:is(.home .catalog, .innerpage) .atlas .finder:focus-within {
   border-color: var(--accent);
 }
-.home .atlas .finder input::placeholder,
-.home .atlas .line small,
-.home .atlas .where small {
+:is(.home, .innerpage) .atlas .finder input::placeholder,
+:is(.home, .innerpage) .atlas .line small,
+:is(.home, .innerpage) .atlas .where small {
   opacity: 1;
   color: #ffffffbf;
 }
-.home .catalog .atlas :is(.where, option) {
+:is(.home .catalog, .innerpage) .atlas .where,
+:is(.home .catalog, .innerpage) .atlas option {
   background: color-mix(in srgb, var(--earth) 94%, transparent);
 }
-.home .atlas .where button:hover,
-.home .atlas .feature .ideas button:hover {
+:is(.home, .innerpage) .atlas .where button:hover,
+:is(.home, .innerpage) .atlas .feature .ideas button:hover {
   background: #fff2;
   color: white;
 }
-.home .atlas .inside .line,
-.home .atlas .feature .ideas button {
+:is(.home, .innerpage) .atlas .inside .line,
+:is(.home, .innerpage) .atlas .feature .ideas button {
   border-color: #fff3;
 }
-.home .atlas .feature .ideas button:not(.primary) {
+:is(.home, .innerpage) .atlas .feature .ideas button:not(.primary) {
   color: white;
 }
-.home .atlas .feature .ideas button.primary,
-.home .atlas .feature .wide {
+:is(.home, .innerpage) .atlas .feature .ideas button.primary,
+:is(.home, .innerpage) .atlas .feature .wide {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
   color: var(--accent);
 }
-.home .atlas .feature .wide:hover {
+:is(.home, .innerpage) .atlas .feature .wide:hover {
   background: var(--accent);
   color: var(--earth);
 }
-.home .catalog .atlas .india path {
+:is(.home .catalog, .innerpage) .atlas .india path {
   fill: color-mix(in srgb, var(--accent) 65%, var(--earth));
   stroke: var(--earth);
 }
-.home .catalog .atlas .india path:nth-child(3n) {
+:is(.home .catalog, .innerpage) .atlas .india path:nth-child(3n) {
   fill: color-mix(in srgb, var(--accent) 74%, var(--earth));
 }
-.home
-  .catalog
-  .atlas
+:is(.home .catalog, .innerpage) .atlas
   .india
   path:is(:hover, :focus-visible, [aria-pressed="true"]) {
   fill: var(--accent) !important;
   stroke: white;
 }
 
-.home .floating.glass:not(.expanded) {
+:is(.home, .innerpage) .floating.glass:not(.expanded),
+.innerpage .floating.expanded {
   color: white;
   background: color-mix(in srgb, var(--earth) 60%, transparent);
   box-shadow: inset 0 0 0 1px #fff2;
   backdrop-filter: blur(18px);
 }
-.home .floating.glass:not(.expanded) .navplan {
+:is(.home, .innerpage) .floating.glass:not(.expanded) .navplan,
+.innerpage .floating.expanded .navplan {
   background: transparent;
   border-color: #fff9;
 }
-.home .floating.glass:not(.expanded) .wordmark circle {
+:is(.home, .innerpage) .floating.glass:not(.expanded) .wordmark circle,
+.innerpage .floating.expanded .wordmark circle {
   fill: white;
 }
 @media (max-width: 699px) {
@@ -360,6 +360,10 @@
   padding: 0;
   overflow: visible;
 }
+.atlas .mapbox:not(.focusedMap) .mapCanvas .india {
+  overflow: hidden;
+  touch-action: pan-y;
+}
 .india g {
   transition: transform 0.72s cubic-bezier(0.22, 0.72, 0.2, 1);
 }
@@ -404,7 +408,7 @@
   background: #153c32;
   color: white;
 }
-.home .mapFilters button[aria-pressed="true"] {
+:is(.home, .innerpage) .mapFilters button[aria-pressed="true"] {
   background: var(--accent);
   color: var(--earth);
 }
@@ -576,8 +580,7 @@
   border: 1px solid #fff7;
   box-shadow: 0 5px 18px #0001;
 }
-.home .allIndia,
-.home .pinPanel {
+:is(.home, .innerpage) :is(.allIndia, .pinPanel) {
   background: color-mix(in srgb, var(--earth) 82%, transparent);
   color: white;
   border-color: #fff3;
@@ -786,7 +789,944 @@
 .pinTrip button {
   grid-column: 1/-1;
 }
-.home .pinTrip .primary {
+:is(.home, .innerpage) .pinTrip .primary {
   background: var(--accent);
   color: var(--earth);
+}
+
+/* Carry the active journey's color through the utility pages and guide. */
+.home,
+.innerpage,
+.glassSheet,
+.sharedTrip {
+  --glass-sheen: linear-gradient(
+    142deg,
+    #ffffff25,
+    #ffffff08 38%,
+    #ffffff04 72%,
+    #ffffff13
+  );
+  --glass-rim: inset 0 1px #ffffff32, inset 0 -1px #ffffff0a;
+}
+.innerpage,
+.glassSheet {
+  --teal: var(--accent);
+  --scene-panel: color-mix(in srgb, var(--earth) 72%, transparent);
+  --scene-glass: var(--glass-sheen), var(--scene-panel);
+  --scene-muted: #fff8f2c7;
+}
+.innerpage .floating nav [aria-current] {
+  color: var(--accent);
+}
+.innerpage .quicksearch {
+  display: flex;
+}
+:is(.home, .innerpage) .floating.expanded nav {
+  background: var(--earth);
+  color: #fff8f2;
+  border: 1px solid #ffffff38;
+}
+:is(.home, .innerpage) .floating.expanded nav [aria-current] {
+  background: #ffffff14;
+  color: var(--accent);
+}
+@media (max-width: 699px) {
+  .innerpage .quicksearch {
+    width: 36px;
+  }
+}
+.innerpage
+  :is(
+    .empty section,
+    .journeys .trip,
+    .collection .filters,
+    .collection .grid + .emptytext
+  ) {
+  background: var(--scene-glass);
+  border: 1px solid #ffffff38;
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 14px 36px #0003;
+  color: inherit;
+}
+.innerpage
+  :is(
+    .empty p,
+    .journeys .trip small,
+    .collection .card span,
+    .atlas > small,
+    .atlas > small a
+  ) {
+  color: var(--scene-muted);
+}
+.innerpage
+  :is(.empty section div > svg, .collection .card strong, .tripbalance) {
+  color: var(--accent);
+}
+.innerpage .collection .card .fav:not(.liked) {
+  color: var(--earth);
+}
+.innerpage .empty .primary {
+  color: var(--earth);
+  background: var(--accent);
+}
+.innerpage .collection .filters button {
+  color: var(--scene-muted);
+}
+.innerpage .collection .filters button:is(:hover, .primary) {
+  color: var(--accent);
+}
+.innerpage .journeys .trip {
+  animation: lift 0.6s var(--ease) backwards;
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.3s,
+    background 0.3s;
+}
+.innerpage .journeys .trip:nth-child(2) {
+  animation-delay: 50ms;
+}
+.innerpage .journeys .trip:nth-child(3) {
+  animation-delay: 90ms;
+}
+.innerpage .journeys .trip:nth-child(4) {
+  animation-delay: 130ms;
+}
+.innerpage .journeys .trip:hover {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  background-color: #ffffff12;
+}
+.innerpage .atlas .feature .photo h2 {
+  font:
+    400 clamp(30px, 3.2vw, 48px)/1.05 "Italiana",
+    serif;
+}
+.innerpage .atlas .towns {
+  color: var(--accent);
+}
+
+dialog.glassSheet {
+  --ink: #fff8f2;
+  --forest: var(--accent);
+  --edge: 1px solid #ffffff35;
+  --glass: blur(23px) saturate(140%);
+  color: #fff8f2;
+  color-scheme: dark;
+  background: var(--scene-glass);
+  border: 1px solid #ffffff40;
+  box-shadow:
+    var(--glass-rim),
+    0 28px 90px #0008;
+  backdrop-filter: var(--glass);
+  scrollbar-color: #ffffff59 var(--earth);
+}
+dialog.guideSheet:not(:has(.findform)) {
+  width: min(640px, calc(100% - 28px));
+}
+.glassSheet[open] {
+  animation: guideEnter 0.48s var(--ease) both;
+}
+.glassSheet[open]::backdrop {
+  background: #0607098c;
+  backdrop-filter: blur(13px) saturate(110%);
+  animation: shade 0.35s ease-out;
+}
+@keyframes guideEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.guideSheet .guidehero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(190px, 30svh, 290px);
+  background: var(--earth);
+}
+.guideSheet .guidehero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, var(--earth), transparent 94%),
+    var(--guide-photo) center/cover;
+  animation: settle 1s var(--ease) both;
+}
+.guideSheet .guidehero h2 {
+  font:
+    400 clamp(39px, 5.4vw, 72px)/1 "Italiana",
+    serif;
+  overflow-wrap: anywhere;
+}
+.guideSheet .guidehero p,
+.guideSheet .guide :is(.line small, .more small) {
+  color: var(--scene-muted);
+}
+.guideSheet
+  :is(.circle, .guide .openstory, .guide .ideas button, .guide .stop button) {
+  background: #ffffff14;
+  border: 1px solid #ffffff45;
+  color: inherit;
+}
+.guideSheet .circle {
+  background: color-mix(in srgb, var(--earth) 72%, transparent);
+}
+.guideSheet .guide .line {
+  border-color: #ffffff2b;
+}
+.guideSheet :is(.guide .openstory, .guide .line a svg) {
+  color: var(--accent);
+}
+.guideSheet .guide .stop button svg {
+  margin: 0;
+}
+.guideSheet .guide .sticky {
+  background: color-mix(in srgb, var(--earth) 91%, transparent);
+  border-color: #ffffff2b;
+}
+.guideSheet :is(.guide .primary, .guide .stop button[aria-pressed="true"]) {
+  background: var(--accent);
+  color: var(--earth);
+  border-color: var(--accent);
+}
+.guideSheet :is(button:not(:disabled):hover, button:focus-visible),
+.innerpage button:focus-visible {
+  border-color: var(--accent);
+  outline-color: var(--accent);
+}
+.guideSheet .fav.liked {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  dialog.guideSheet:not(:has(.findform)) {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glassSheet[open],
+  .glassSheet[open]::backdrop,
+  .guideSheet .guidehero::before {
+    animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .innerpage,
+  .glassSheet {
+    --scene-panel: var(--earth);
+  }
+  .glassSheet[open]::backdrop {
+    backdrop-filter: none;
+  }
+  .guideSheet :is(.circle, .guide .sticky) {
+    background: var(--earth);
+  }
+  .innerpage
+    .atlas
+    :is(
+      .feature,
+      .finder,
+      .mapbox,
+      .where,
+      .mapbox select,
+      .mapbox b,
+      .pinPanel,
+      .allIndia
+    ) {
+    background-color: var(--earth);
+    backdrop-filter: none;
+  }
+}
+
+/* Keep forms and map overlays in the same material as the guide. */
+dialog.glassSheet:has(.findform, .pad, .mus) {
+  background: var(--scene-glass);
+}
+.glassSheet h2 {
+  font:
+    400 clamp(34px, 4.6vw, 56px)/1.06 "Italiana",
+    serif;
+  overflow-wrap: anywhere;
+}
+.glassSheet .mushead h2 {
+  font:
+    400 clamp(25px, 3.6vw, 48px)/1.08 "Italiana",
+    serif;
+}
+.glassSheet
+  :is(
+    small,
+    .pad p,
+    .findform p,
+    .dailyStop,
+    .mushead span,
+    .placeinfo p,
+    .fineprint,
+    .facts
+  ) {
+  color: var(--scene-muted);
+}
+.glassSheet
+  :is(
+    .circle,
+    .searchbox,
+    .dates input,
+    .counter,
+    .pad input:not([type="checkbox"]),
+    .pad select,
+    .routeSettings select
+  ) {
+  background: #ffffff10;
+  border: var(--edge);
+  box-shadow: inset 0 1px #ffffff0d;
+  color: inherit;
+}
+.glassSheet .searchbox input {
+  background: transparent;
+  color: inherit;
+  border: 0;
+}
+.glassSheet .searchbox:focus-within {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.glassSheet .searchbox input:focus-visible {
+  outline: none;
+}
+.glassSheet input::placeholder {
+  color: var(--scene-muted);
+}
+.glassSheet
+  :is(
+    .picks button:hover,
+    .picks .highlight,
+    .counter button:hover:not(:disabled),
+    .daybar button:not(:disabled):hover
+  ) {
+  background: #ffffff17;
+  color: inherit;
+}
+.glassSheet .picks button + button {
+  border-top: 1px solid #ffffff14;
+}
+.glassSheet
+  :is(
+    .pad .budget,
+    .dailyOffer,
+    .dailyDay,
+    .tripShare,
+    .mus .suggest,
+    .mus .summary
+  ) {
+  background: #ffffff09;
+  border: 1px solid #ffffff29;
+  box-shadow: inset 0 1px #ffffff10;
+}
+.glassSheet :is(.daybar, .mus .musfoot) {
+  background: color-mix(in srgb, var(--earth) 91%, transparent);
+  border: 1px solid #ffffff26;
+}
+.glassSheet :is(.pad .item, .dailyOffer > small, .placeinfo) {
+  border-color: #ffffff26;
+}
+.glassSheet .planhead {
+  min-height: clamp(160px, 25svh, 220px);
+}
+.glassSheet :is(.meter, .dailyLeg, .modes, .mus .transfer) {
+  background: #ffffff12;
+}
+.glassSheet .meter span {
+  background: color-mix(in srgb, var(--accent) 58%, transparent);
+}
+.glassSheet .meter span + span {
+  background: var(--accent);
+}
+.glassSheet :is(.overBudget, .delete, .mus strong) {
+  color: #ffc7b4;
+}
+.glassSheet
+  :is(
+    .primary,
+    .dailyDays button[aria-pressed="true"],
+    .modes .on,
+    .mus .chips .on,
+    .mus .pickstop[aria-pressed="true"]
+  ) {
+  background: var(--accent);
+  color: var(--earth);
+  border-color: var(--accent);
+}
+.glassSheet .dailyDays button[aria-pressed="true"] small {
+  color: inherit;
+}
+.glassSheet
+  :is(
+    .dailyDays button:not([aria-pressed="true"]),
+    .planner .ideas button,
+    .mus .suggest button,
+    .mus .openstory,
+    .planner .dayroute,
+    .mus .pickstop
+  ) {
+  color: var(--accent);
+  border: 1px solid #ffffff2e;
+  background: #ffffff0c;
+}
+.glassSheet .mus {
+  color: inherit;
+  background: transparent;
+}
+.glassSheet .mus .sidebar {
+  background: #ffffff07;
+}
+.glassSheet
+  :is(
+    .mus .selectplace,
+    .mus .chips button:not(.on),
+    .mus .modes button:not(.on)
+  ) {
+  color: inherit;
+}
+.glassSheet .mus .placeinfo.picked {
+  background: #ffffff11;
+}
+.glassSheet .mus .selectplace span {
+  color: var(--ink);
+}
+.glassSheet .mus .facts span {
+  color: var(--scene-muted);
+}
+.glassSheet
+  .mus
+  :is(.east, .fit, .pinlabel, .maptoggle, .leaflet-control-zoom) {
+  background: color-mix(in srgb, var(--earth) 81%, transparent);
+  color: #fff8f2;
+  backdrop-filter: var(--glass);
+  border: var(--edge);
+  box-shadow:
+    var(--glass-rim),
+    0 4px 18px #0003;
+}
+.glassSheet .mus .leaflet-control-zoom a {
+  color: inherit;
+  border-color: #ffffff29;
+}
+.glassSheet .mus .leaflet-control-zoom .leaflet-disabled {
+  opacity: 0.45;
+}
+:is(.atlas .stateMap, .glassSheet .dailyMap, .sharedTrip .dailyMap)
+  .leaflet-control-zoom {
+  border: 1px solid #ffffff68;
+  border-radius: 18px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--earth, var(--tone)) 87%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    var(--glass-rim),
+    0 4px 14px #0003;
+}
+:is(.atlas .stateMap, .glassSheet .dailyMap, .sharedTrip .dailyMap)
+  .leaflet-control-zoom
+  a {
+  color: white;
+  border-color: #ffffff26;
+  background: transparent;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+}
+:is(.atlas .stateMap, .glassSheet .dailyMap, .sharedTrip .dailyMap)
+  .leaflet-control-zoom
+  a:hover {
+  background: #ffffff26;
+}
+:is(.atlas .stateMap, .glassSheet .dailyMap, .sharedTrip .dailyMap)
+  .leaflet-control-zoom
+  .leaflet-disabled {
+  opacity: 0.45;
+}
+.glassSheet :is(button, input, select, a, summary):focus-visible {
+  outline-color: var(--accent);
+}
+.glassSheet :is(.primary, .circle):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 84%, white);
+  color: var(--earth);
+}
+@media (prefers-reduced-transparency: reduce) {
+  dialog.glassSheet {
+    backdrop-filter: none;
+  }
+  .glassSheet :is(.daybar, .mus .musfoot) {
+    background: var(--earth);
+  }
+}
+
+.tripStopPicker {
+  margin-block: 18px;
+  padding: 12px;
+  border: 1px solid #ffffff2f;
+  border-radius: 18px;
+  background: #ffffff09;
+}
+.tripStopPicker h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.tripCartCount {
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tripCart,
+.tripStopList {
+  list-style: none;
+  padding: 0;
+}
+.tripCart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+  max-block-size: 116px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tripCart li {
+  max-width: 100%;
+}
+.tripCart button {
+  padding: 5px 9px;
+  border: 1px solid #ffffff31;
+  border-radius: 20px;
+  min-height: 32px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--accent);
+  background: #ffffff0b;
+}
+.tripCart button svg {
+  width: 14px;
+  height: 14px;
+}
+.tripStopSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 11px;
+  border: 1px solid #ffffff30;
+  background: #ffffff0b;
+  border-radius: 12px;
+}
+.glassSheet .tripStopSearch input {
+  margin: 0;
+  padding-inline: 0;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.glassSheet .tripStopSearch input:focus-visible {
+  outline: none;
+}
+.tripStopSearch:focus-within {
+  outline: 2px solid var(--accent);
+}
+.tripStopList {
+  max-block-size: 204px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: 8px 0 0;
+}
+.tripStopList button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border-radius: 10px;
+  padding: 7px 9px;
+  min-height: 45px;
+}
+.tripStopList button:focus-visible {
+  outline-offset: -2px;
+}
+.tripStopList button:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent);
+  background: #ffffff10;
+}
+.tripStopList small {
+  margin-top: 2px;
+}
+.tripEnd {
+  margin: 0 0 10px;
+}
+.tripSetupFooter {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 18px calc(-1 * var(--pad)) calc(-1 * var(--pad));
+  padding: 10px var(--pad) max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid #ffffff26;
+  background: color-mix(in srgb, var(--earth) 94%, transparent);
+  backdrop-filter: var(--glass);
+}
+.tripSetupFooter .wide {
+  margin: 0;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tripSetupFooter {
+    background: var(--earth);
+    backdrop-filter: none;
+  }
+}
+
+.plannerViews {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0;
+  padding: 4px;
+  border: 1px solid #ffffff30;
+  border-radius: 28px;
+  background: #ffffff0b;
+}
+.plannerViews button {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 24px;
+}
+.plannerViews button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--earth);
+}
+
+.tripPage main.planner {
+  max-width: 1120px;
+  --forest: var(--accent);
+  --edge: 1px solid #ffffff32;
+}
+.tripHeading {
+  margin-bottom: clamp(24px, 5vw, 52px);
+}
+.tripBack {
+  color: var(--accent);
+  min-height: 44px;
+}
+.tripHeading h1 {
+  margin: 10px 0 4px;
+  font:
+    400 clamp(52px, 9vw, 112px)/0.98 "Italiana",
+    serif;
+  letter-spacing: -0.048em;
+  overflow-wrap: anywhere;
+}
+.tripHeading p {
+  margin: 12px 0 0;
+}
+.tripToolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.tripToolbar .plannerViews {
+  width: min(100%, 340px);
+  margin: 0;
+  background: var(--scene-glass);
+  backdrop-filter: var(--glass);
+  box-shadow: var(--glass-rim);
+}
+.tripSettings {
+  position: relative;
+  z-index: 4;
+}
+.tripSettings summary,
+.tripSuggestions summary,
+.tripDayMap summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.tripSettings > summary {
+  white-space: nowrap;
+  padding: 12px 15px;
+  border: var(--edge);
+  border-radius: 26px;
+  background: var(--scene-glass);
+  backdrop-filter: var(--glass);
+}
+.tripSettingsBody {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(330px, calc(100vw - 36px));
+  padding: 12px;
+  border-radius: 20px;
+  border: var(--edge);
+  background:
+    var(--glass-sheen), color-mix(in srgb, var(--earth) 94%, transparent);
+  backdrop-filter: var(--glass);
+  box-shadow:
+    var(--glass-rim),
+    0 16px 32px #0005;
+}
+.tripSettingsBody :is(.tripAction, .delete) {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+}
+.tripAction {
+  color: var(--accent);
+}
+.tripDayPanel,
+.tripPage .planner .budget {
+  border: var(--edge);
+  border-radius: clamp(18px, 3vw, 30px);
+  padding: clamp(13px, 3vw, 34px);
+  background: var(--scene-glass);
+  backdrop-filter: var(--glass);
+  box-shadow:
+    var(--glass-rim),
+    0 14px 36px #0003;
+}
+.tripPage .planner .budget {
+  margin-bottom: 16px;
+}
+.tripPage .planner .daybar {
+  position: static;
+  justify-content: center;
+  max-width: 390px;
+  margin: 0 auto 16px;
+  gap: 6px;
+  border-radius: 30px;
+  padding: 3px;
+}
+.tripPage .daybar button {
+  flex: none;
+}
+.tripPage .planner .daybar select {
+  margin: 0;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: 650;
+}
+.tripPage .planner .item.tripStop {
+  display: block;
+  border-bottom: 1px solid #ffffff26;
+  padding: 0;
+}
+.tripStop summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 55px;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tripStop summary::-webkit-details-marker {
+  display: none;
+}
+.tripStop[open] summary svg {
+  rotate: 90deg;
+}
+.tripStopName small {
+  font-weight: 400;
+  margin-top: 2px;
+}
+.tripStopControls {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0 0 14px;
+}
+.tripStopControls .tripStopNote {
+  flex: 1 0 100%;
+}
+.tripStopControls label {
+  font-size: 13px;
+}
+.tripStopControls input[type="number"] {
+  margin-top: 6px;
+  width: 120px;
+}
+.tripStopControls button {
+  width: auto;
+  padding-inline: 8px;
+  color: var(--accent);
+}
+.tripDayMap summary small {
+  display: inline;
+  margin-left: 8px;
+}
+.tripDayMap .dailyMap {
+  height: clamp(255px, 42svh, 420px);
+}
+.tripSuggestions {
+  margin-top: 12px;
+}
+.tripSuggestions summary {
+  min-height: 40px;
+}
+.tripEmptyDay {
+  margin: 22px 0;
+  color: var(--scene-muted);
+}
+@media (max-width: 480px) {
+  .tripToolbar {
+    gap: 8px;
+  }
+  .tripToolbar .plannerViews {
+    min-width: 0;
+  }
+  .tripToolbar :is(.plannerViews button, .tripSettings > summary) {
+    font-size: 13px;
+  }
+  .tripToolbar .tripSettings > summary {
+    padding-inline: 10px;
+  }
+  .tripHeading p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+.collection .journeys .trip {
+  background: var(--scene-glass);
+  backdrop-filter: var(--glass);
+  box-shadow:
+    var(--glass-rim),
+    0 14px 36px #0003;
+}
+.collection .journeys .trip:hover {
+  background-color: #ffffff10;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tripPage :is(.tripDayPanel, .budget, .plannerViews, .tripSettingsBody) {
+    background: var(--earth);
+    backdrop-filter: none;
+  }
+}
+
+.planner .tripSpending {
+  margin: 18px 0 20px;
+}
+.tripSpending h3 { margin: 0; }
+.spendingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff29;
+  overflow-wrap: anywhere;
+}
+.tripSpending .spendingRow label {
+  margin: 0;
+  font-size: 13px;
+}
+.spendingRow button {
+  width: 36px;
+  height: 44px;
+}
+.tripSpending .add button { flex: none; }
+
+/* Keep the browser's select behavior while styling the open option list. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  :is(.atlas, .glassSheet) select,
+  :is(.atlas, .glassSheet) select::picker(select) {
+    appearance: base-select;
+  }
+  :is(.atlas, .glassSheet) select {
+    --picker-tone: var(--earth, #142d26);
+    --picker-accent: var(--accent, #d2ffa4);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  :is(.atlas, .glassSheet) select::picker(select) {
+    max-inline-size: min(28rem, calc(100vw - 24px));
+    max-block-size: min(23rem, 48dvh);
+    margin-block: 6px;
+    padding: 5px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #ffffff46;
+    border-radius: 16px;
+    color: #fff8f2;
+    color-scheme: dark;
+    background:
+      linear-gradient(145deg, #ffffff1c, #ffffff05),
+      color-mix(in srgb, var(--picker-tone) 90%, transparent);
+    backdrop-filter: blur(24px) saturate(145%);
+    box-shadow:
+      inset 0 1px #ffffff16,
+      0 12px 32px #0006;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff52 transparent;
+    font: 500 14px/1.35 var(--sans);
+  }
+  :is(.home .catalog .atlas, .innerpage .atlas, .glassSheet) select option {
+    min-block-size: 40px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    color: inherit;
+    background: transparent;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(.home .catalog .atlas, .innerpage .atlas, .glassSheet)
+    select
+    option:checked {
+    color: var(--picker-accent);
+    background: color-mix(in srgb, var(--picker-accent) 17%, transparent);
+  }
+  :is(.home .catalog .atlas, .innerpage .atlas, .glassSheet)
+    select
+    option:enabled:is(:hover, :focus-visible) {
+    background: #ffffff24;
+  }
+  :is(.home .catalog .atlas, .innerpage .atlas, .glassSheet)
+    select
+    option:disabled {
+    opacity: 0.55;
+  }
+  :is(.atlas, .glassSheet) select:open::picker-icon {
+    color: var(--picker-accent);
+    rotate: 180deg;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.atlas, .glassSheet) select::picker-icon {
+      transition: rotate 160ms ease;
+    }
+    :is(.atlas, .glassSheet) select:open::picker(select) {
+      animation: pickerReveal 170ms ease-out both;
+    }
+    @keyframes pickerReveal {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.atlas, .glassSheet) select::picker(select) {
+      background: var(--picker-tone);
+      backdrop-filter: none;
+    }
+  }
 }

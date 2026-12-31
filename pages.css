@@ -13,9 +13,9 @@
   position: relative;
   isolation: isolate;
   min-height: 100svh;
-  background: #f5f7f4;
+  background: var(--earth);
   font-family: var(--sans);
-  color: var(--ink);
+  color: #fff8f2;
   padding-top: clamp(132px, 16vh, 175px);
 }
 .panorama {
@@ -23,9 +23,9 @@
   z-index: -1;
   inset: 0 0 auto;
   overflow: hidden;
-  height: clamp(480px, 62vh, 670px);
+  height: clamp(580px, 95svh, 950px);
   pointer-events: none;
-  background: #183628;
+  background: var(--earth);
   animation: shade 0.45s;
 }
 .panorama:before,
@@ -35,13 +35,18 @@
   inset: 0;
 }
 .panorama:before {
-  background: var(--photo) center 49% / cover;
+  background: var(--landscape) center 49% / cover;
   animation: settle 1.5s var(--ease);
 }
 .panorama:after {
   background:
-    linear-gradient(180deg, #09181175, #061b1380 43%, #f5f7f4 99%),
-    linear-gradient(90deg, #1021146b, transparent);
+    linear-gradient(
+      180deg,
+      #08090b56,
+      color-mix(in srgb, var(--earth) 48%, transparent) 37%,
+      var(--earth) 99%
+    ),
+    linear-gradient(90deg, #08090b40, transparent);
 }
 .innerpage main.wrap {
   width: min(87.5%, 1440px);
@@ -55,17 +60,17 @@
 }
 .innerpage main > .row > h2,
 .collection .title h2 {
-  font: 400 clamp(44px, 4.5vw, 76px)/1.06 var(--sans);
+  font: 400 clamp(44px, 5.3vw, 86px)/1.06 "Italiana", serif;
   letter-spacing: -0.055em;
 }
 .innerpage .floating:not(.glass):not(.expanded) nav [aria-current] {
-  color: var(--leaf);
+  color: var(--accent);
 }
 .innerpage .glass nav [aria-current] {
   font-weight: 650;
-  color: var(--forest);
+  color: var(--accent);
 }
-.innerpage :is(.split, .empty, .journeys, .collection .filters) {
+.innerpage :is(.split, .empty, .collection .filters) {
   animation: lift 0.75s var(--ease);
 }
 .innerpage .card {
@@ -559,7 +564,7 @@ dialog:has(.guide) .close {
     font-size: clamp(35px, 9.3vw, 48px);
   }
   .panorama {
-    height: 420px;
+    height: max(550px, 87svh);
   }
   .collection .filters {
     gap: 20px;
@@ -735,7 +740,7 @@ dialog:has(.guide) .close {
   mask-image: linear-gradient(#000 88%, transparent 100%);
 }
 @supports (animation-timeline: scroll()) {
-  @media (min-width: 761px) {
+  @media (prefers-reduced-motion: no-preference) {
     .panorama {
       animation:
         shade 0.45s,

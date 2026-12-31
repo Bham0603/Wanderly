@@ -1,15 +1,18 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { enableWheelPan } from "./mapWheel";
 
 export default function DayMap({ destination, locations, ids }) {
   const container = useRef(null);
   useEffect(() => {
     const stops = ids.split(",").map((id) => locations[Number(id)]);
     const map = L.map(container.current, {
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
+      touchZoom: true,
       attributionControl: true,
     });
+    const removeWheelPan = enableWheelPan(map);
     map.attributionControl.setPrefix(false);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -39,6 +42,7 @@ export default function DayMap({ destination, locations, ids }) {
     observer.observe(container.current);
     return () => {
       observer.disconnect();
+      removeWheelPan();
       map.remove();
     };
   }, [locations, ids]);
@@ -47,6 +51,7 @@ export default function DayMap({ destination, locations, ids }) {
       className="dailyMap"
       ref={container}
       aria-label={destination + " day route map"}
+      data-native-scroll
     />
   );
 }

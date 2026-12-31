@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { motionPreference } from "./motion";
+import { enableWheelPan } from "./mapWheel";
 
 export default function StateMap({ pins, active, choosePin }) {
   const container = useRef(null);
@@ -14,11 +15,13 @@ export default function StateMap({ pins, active, choosePin }) {
 
   useEffect(() => {
     const map = L.map(container.current, {
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
+      touchZoom: true,
       zoomAnimation: !motionPreference().matches,
       maxZoom: 19,
     });
     mapRef.current = map;
+    const removeWheelPan = enableWheelPan(map);
     map.attributionControl.setPrefix(false);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution:
@@ -29,6 +32,7 @@ export default function StateMap({ pins, active, choosePin }) {
     observer.observe(container.current);
     return () => {
       observer.disconnect();
+      removeWheelPan();
       map.remove();
     };
   }, []);

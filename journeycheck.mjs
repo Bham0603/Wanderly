@@ -61,12 +61,15 @@ for (const [name, effects] of [
   await click("Create itinerary");
   assert.equal(await page.locator("[data-mapped]").count(), 3);
   if (name === "Goa") {
+    await page.locator(".tripStop summary").filter({ hasText: "Vagator Beach" }).click();
     await page.getByLabel("Move Vagator Beach").selectOption("2");
     await click("Next day");
     assert.equal(await page.locator("[data-mapped]").count(), 4);
     assert.match(await page.locator(".dailyDay").innerText(), /60 min travel/);
   }
-  await click("Close");
+  await click("Back to trips");
+  await click("Menu");
+  await click("Explore");
 }
 await page.getByLabel("Choose a journey").selectOption("Goa");
 await page.reload();
