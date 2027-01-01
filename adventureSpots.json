@@ -11,7 +11,8 @@
   },
   "Delhi|Tughlaqabad Fort": {
     "kind": "Ruins",
-    "access": "Use the ticketed public approach and follow barriers around structures under conservation."
+    "access": "The medieval fortified city was abandoned in the 14th century. Use the ticketed visitor entrance and follow barriers around structures under conservation.",
+    "source": "https://dmsoutheast.delhi.gov.in/places-of-interest/"
   },
   "Delhi|Mehrauli Archaeological Park": {
     "kind": "Ruins",
@@ -195,5 +196,40 @@
   "West Bengal|Sumendu Lake, Mirik": {
     "kind": "Scenic walks",
     "access": "Follow the public lakeside paths near Mirik. Check the jetty onsite if you plan to go boating."
+  },
+  "Delhi|Adilabad Fort": {
+    "kind": "Ruins",
+    "access": "View the medieval ramparts from the public approach. Ask ASI staff about access beyond the exterior.",
+    "source": "https://dmsoutheast.delhi.gov.in/places-of-interest/"
+  },
+  "Delhi|Feroz Shah Kotla Fort": {
+    "kind": "Ruins",
+    "access": "Use the ticketed monument entrance and stay on the public grounds. The stepwell interior is off limits.",
+    "source": "https://www.asi.nic.in/pages/m_category/isTicketed/monument/HQ?p=9"
+  },
+  "Haryana|Sheesh Mahal, Farrukhnagar": {
+    "kind": "Ruins",
+    "access": "See the former palace from the public approach. Check locally whether conservation work limits courtyard or interior access.",
+    "source": "https://archaeology.haryana.gov.in/node/45"
+  },
+  "Haryana|Baoli Ghaus Ali Shah": {
+    "kind": "Ruins",
+    "access": "See the historic stepwell near Farrukhnagar’s old gate. Use the open viewing areas and follow any barriers at the stairs.",
+    "source": "https://haryanatourism.gov.in/places_of_interest/baoli-ghaus-ali-shah/"
+  },
+  "Haryana|Aravalli Biodiversity Park": {
+    "kind": "Forest walks",
+    "access": "This former quarry is now a restored public park. Walk the designated trails and leave fenced restoration areas undisturbed.",
+    "source": "https://www.iamgurgaon.org/initiatives/aravalli-biodiversity-park-gurugram"
+  },
+  "Uttar Pradesh|Okhla Bird Sanctuary": {
+    "kind": "Birdwatching",
+    "access": "Use a staffed Noida-side gate and follow the marked birdwatching paths. The pin marks the sanctuary’s published Noida-side location.",
+    "source": "https://gbnagar.nic.in/tourist-place/okhla-bird-sanctuary/"
+  },
+  "Uttar Pradesh|Surajpur Wetland": {
+    "kind": "Birdwatching",
+    "access": "Check trail access with the forest office before travelling. The pin marks the wetland’s published location; use the managed visitor gate.",
+    "source": "https://www.upecotourism.in/SurajpurWetland.aspx"
   }
 }

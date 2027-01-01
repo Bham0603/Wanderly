@@ -8,6 +8,8 @@ export const filters = [
   "All",
   "Hidden gems",
   "Adventure",
+  "Abandoned",
+  "Historic ruins",
   "Tourist places",
   "Trek points",
   "Viewpoints",

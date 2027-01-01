@@ -4065,5 +4065,65 @@
       "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Pandavleni_Caves_Nashik.jpg"
     }
+  ],
+  "Delhi|Adilabad Fort": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/af/Front_View_of_Adilabad_Fort.JPG",
+    "Front View of Adilabad Fort.JPG",
+    {
+      "author": "Sabyasachi Dasgupta",
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Front_View_of_Adilabad_Fort.JPG"
+    }
+  ],
+  "Delhi|Feroz Shah Kotla Fort": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Feroz_Shah_Kotla_Fort_-_Mosque.jpg/960px-Feroz_Shah_Kotla_Fort_-_Mosque.jpg",
+    "Feroz Shah Kotla Fort - Mosque.jpg",
+    {
+      "author": "IshiSenpai",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Feroz_Shah_Kotla_Fort_-_Mosque.jpg"
+    }
+  ],
+  "Haryana|Sheesh Mahal, Farrukhnagar": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/LOST_IN_THE_CITY.jpg/960px-LOST_IN_THE_CITY.jpg",
+    "LOST IN THE CITY.jpg",
+    {
+      "author": "Noopur_18",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LOST_IN_THE_CITY.jpg"
+    }
+  ],
+  "Haryana|Baoli Ghaus Ali Shah": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Baoli_Ghas_Ali_Shah_201.jpg/960px-Baoli_Ghas_Ali_Shah_201.jpg",
+    "Baoli Ghas Ali Shah 201.jpg",
+    {
+      "author": "Anupamg",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Baoli_Ghas_Ali_Shah_201.jpg"
+    }
+  ],
+  "Haryana|Aravalli Biodiversity Park": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/02/Aravali-biodiversity-park.jpg",
+    "Aravali-biodiversity-park.jpg",
+    {
+      "author": "Vijay Dhasmana",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aravali-biodiversity-park.jpg"
+    }
+  ],
+  "Uttar Pradesh|Okhla Bird Sanctuary": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Okhla_Bird_Sanctuary_Noida_Delhi.jpg/960px-Okhla_Bird_Sanctuary_Noida_Delhi.jpg",
+    "Okhla Bird Sanctuary Noida Delhi.jpg",
+    {
+      "author": "Awankanch",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Okhla_Bird_Sanctuary_Noida_Delhi.jpg"
+    }
   ]
 }

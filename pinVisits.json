@@ -2867,5 +2867,47 @@
     null,
     "https://maharashtratourism.gov.in/cave/pandavleni/",
     "access"
+  ],
+  "Delhi|Adilabad Fort": [
+    null,
+    null,
+    "https://dmsoutheast.delhi.gov.in/places-of-interest/",
+    "access"
+  ],
+  "Delhi|Feroz Shah Kotla Fort": [
+    "Ticket required · check current ASI admission",
+    null,
+    "https://www.asi.nic.in/pages/m_category/isTicketed/monument/HQ?p=9",
+    "ticketRequired"
+  ],
+  "Haryana|Sheesh Mahal, Farrukhnagar": [
+    null,
+    null,
+    "https://archaeology.haryana.gov.in/node/45",
+    "access"
+  ],
+  "Haryana|Baoli Ghaus Ali Shah": [
+    null,
+    null,
+    "https://haryanatourism.gov.in/places_of_interest/baoli-ghaus-ali-shah/",
+    "access"
+  ],
+  "Haryana|Aravalli Biodiversity Park": [
+    null,
+    null,
+    "https://www.iamgurgaon.org/initiatives/aravalli-biodiversity-park-gurugram",
+    "access"
+  ],
+  "Uttar Pradesh|Okhla Bird Sanctuary": [
+    null,
+    "Tue–Sun · winter 7:30 am–5 pm, summer 7 am–5:30 pm",
+    "https://obs-up.com/index.php",
+    "hours"
+  ],
+  "Uttar Pradesh|Surajpur Wetland": [
+    null,
+    null,
+    "https://www.upecotourism.in/SurajpurWetland.aspx",
+    "access"
   ]
 }

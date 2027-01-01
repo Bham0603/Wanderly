@@ -1421,5 +1421,75 @@
     "season": "Nov–Feb · morning",
     "area": "Rock-cut caves on Trirashmi Hill, Nashik",
     "mapSource": "https://commons.wikimedia.org/wiki/Category:Nasik_Caves"
+  },
+  {
+    "state": "Delhi",
+    "name": "Adilabad Fort",
+    "kind": "Heritage",
+    "lat": 28.50506,
+    "lng": 77.26732,
+    "season": "Nov–Feb · morning",
+    "area": "Tughlaqabad, Delhi · fort ruins",
+    "mapSource": "https://mapcarta.com/W204969698"
+  },
+  {
+    "state": "Delhi",
+    "name": "Feroz Shah Kotla Fort",
+    "kind": "Heritage",
+    "lat": 28.634964,
+    "lng": 77.242694,
+    "season": "Nov–Feb · morning",
+    "area": "Ferozabad, Delhi · fort complex",
+    "mapSource": "https://commons.wikimedia.org/wiki/Category:Feroz_Shah_Kotla"
+  },
+  {
+    "state": "Haryana",
+    "name": "Sheesh Mahal, Farrukhnagar",
+    "kind": "Heritage",
+    "lat": 28.447013,
+    "lng": 76.822672,
+    "season": "Nov–Feb · morning",
+    "area": "Farrukhnagar, Gurugram district · palace exterior",
+    "mapSource": "https://www.archaeology.haryana.gov.in/sites/default/files/satellite-mapping/Sheesh-Mahal-Farukhnagar.pdf"
+  },
+  {
+    "state": "Haryana",
+    "name": "Baoli Ghaus Ali Shah",
+    "kind": "Heritage",
+    "lat": 28.450183,
+    "lng": 76.826,
+    "season": "Nov–Feb · morning",
+    "area": "Farrukhnagar, Gurugram district · historic stepwell",
+    "mapSource": "https://commons.wikimedia.org/wiki/Category:Baoli_Ghas_Ali_Shah"
+  },
+  {
+    "state": "Haryana",
+    "name": "Aravalli Biodiversity Park",
+    "kind": "Nature",
+    "lat": 28.481788,
+    "lng": 77.111121,
+    "season": "Oct–Mar · early morning",
+    "area": "Sector 24, Gurugram · visitor approach",
+    "mapSource": "https://www.google.com/maps/search/Aravalli%20Biodiversity%20Park%2C%20Gurugram%2C%20India"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Okhla Bird Sanctuary",
+    "kind": "Nature",
+    "lat": 28.548972,
+    "lng": 77.315722,
+    "season": "Nov–Feb · early morning",
+    "area": "Noida · Uttar Pradesh side of the sanctuary",
+    "mapSource": "https://www.greentribunal.gov.in/sites/default/files/news_updates/ADDITIONAL%20AFFIDAVIT%20BY%20R-7%20DFO%20NOIDA%20IN%20OA%20NO.%20331%20OF%202024%20YOGESH%20KUMAR%20VS%20UNION%20OF%20INDIA.pdf#page=21"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Surajpur Wetland",
+    "kind": "Nature",
+    "lat": 28.52375,
+    "lng": 77.495233,
+    "season": "Nov–Mar · early morning",
+    "area": "Surajpur, Greater Noida · wetland area",
+    "mapSource": "https://www.upecotourism.in/SurajpurWetland.aspx"
   }
 ]

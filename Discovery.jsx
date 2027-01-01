@@ -5,6 +5,7 @@ import { wheelPixels } from "./mapWheel";
 import { filters, highlights } from "./highlights";
 import { gems } from "./hiddenGems";
 import adventureSpots from "./adventureSpots.json";
+import abandonedSites from "./abandonedSites.json";
 import stateGems from "./stateGems.json";
 import pinPhotos from "./pinPhotos.json";
 import shapes from "./regions.json";
@@ -44,6 +45,7 @@ const aliases = {
   bombay: "mumbai",
   calcutta: "kolkata",
   banaras: "varanasi",
+  gurgaon: "gurugram",
 };
 export function clean(q) {
   let s = q.trim().toLowerCase();
@@ -76,11 +78,13 @@ export const match = (p, q) =>
     .join(" ")
     .toLowerCase()
     .includes(clean(q));
-export function nearby(q) {
+export function nearby(q, catalog = stateGems) {
   const s = clean(q);
   if (s.length < 2) return [];
-  const list = stateGems
-    .filter(({ name }) => name.toLowerCase().includes(s))
+  const list = catalog
+    .filter(({ name, area }) =>
+      [name, area].some((value) => value?.toLowerCase().includes(s)),
+    )
     .map((gem) => ({ ...gem, x: gem.lat, y: gem.lng }));
   for (const [name, state, x, y] of towns) {
     if (
@@ -255,7 +259,15 @@ export function Guide({ place: p, plan, story }) {
 
 const StateMap = dynamic(() => import("./StateMap"), { ssr: false });
 
-const regionalCards = stateGems.map((site) => ({
+const mapCatalog = [...stateGems, ...abandonedSites];
+const ncrStates = ["Delhi", "Haryana", "Uttar Pradesh"];
+const abandonedPins = abandonedSites.map((site) => ({
+  key: site.state + "|" + site.name,
+  place: site,
+  area: site.area,
+  stop: { name: site.name, lat: site.lat, lng: site.lng },
+}));
+const regionalCards = mapCatalog.map((site) => ({
   key: site.state + "|" + site.name,
   name: site.name,
   kind: site.kind,
@@ -266,7 +278,7 @@ const gemCards = Object.entries(gems)
     const [city, name] = key.split("|");
     return { key, name, kind, place: places.find((p) => p.name === city) };
   })
-  .concat(regionalCards);
+  .concat(regionalCards.filter(({ place }) => !place.status));
 
 const adventureCards = Object.entries(adventureSpots).map(([key, { kind }]) => {
   const indexed = regionalCards.find((card) => card.key === key);
@@ -278,7 +290,7 @@ const adventureCards = Object.entries(adventureSpots).map(([key, { kind }]) => {
 function pinsFor(group) {
   const pins = highlights(group);
   for (const { place: site, key } of regionalCards) {
-    if (site.state !== group[0]?.state) continue;
+    if (site.status || site.state !== group[0]?.state) continue;
     const { name, lat, lng, area, kind } = site;
     const tags = ["Hidden gems", "Tourist places"];
     if (["Lakes", "Waterfalls", "Viewpoints", "Nature"].includes(kind))
@@ -313,8 +325,40 @@ function pinsFor(group) {
   }
   return pins.map((pin) => {
     const adventure = adventureSpots[pin.key ?? `${pin.place.name}|${pin.stop.name}`];
-    return adventure ? { ...pin, adventure, tags: [...pin.tags, "Adventure"] } : pin;
+    if (!adventure) return pin;
+    const tags = [...pin.tags, "Adventure"];
+    if (adventure.kind === "Ruins") tags.push("Historic ruins");
+    return { ...pin, adventure, tags };
   });
+}
+
+function AbandonedSiteDetails({ site }) {
+  return (
+    <>
+      {site.photo && (
+        <figure className="visitPhoto">
+          <img src={site.photo.url} alt={`Archival photograph of ${site.name}`} />
+          <figcaption className="sourceNote">
+            <details>
+              <summary>Archival photo credits</summary>
+              <a href={site.photo.source}>{site.photo.credit}</a> ·{" "}
+              <a href={site.photo.license}>CC BY-SA 4.0</a>
+            </details>
+          </figcaption>
+        </figure>
+      )}
+      <h3>{site.name}</h3>
+      <div>{site.area}</div>
+      <div className="adventureAccess">
+        <strong>{site.status}</strong>
+        <p>{site.description}</p>
+        <p>Public access to the closed or unfinished premises is unavailable.</p>
+        <a href={site.source} target="_blank" rel="noreferrer">Status source ↗</a>
+        {" · "}
+        <a href={site.mapSource} target="_blank" rel="noreferrer">Map source ↗</a>
+      </div>
+    </>
+  );
 }
 
 function DiscoveryShelf({ title, options, open }) {
@@ -374,7 +418,9 @@ function DiscoveryShelf({ title, options, open }) {
       <div className="gemGrid">
         {cards.slice(0, expanded ? undefined : 4).map((card) => (
           <button className="gemCard" key={card.key} onClick={() => open(card)}>
-            <img loading="lazy" src={pinPhotos[card.key][0]} alt="" />
+            {pinPhotos[card.key] && (
+              <img loading="lazy" src={pinPhotos[card.key][0]} alt="" />
+            )}
             <ArrowRight aria-hidden="true" />
             <span>
               <small>{card.place.state}{title === "Adventure" && ` · ${card.kind}`}</small>
@@ -480,6 +526,7 @@ export function Atlas({
   useAtlasZoom(svg, Boolean(zoom));
   const [active, setActive] = useState(null);
   const [filter, setFilter] = useState("All");
+  const [showNcr, setShowNcr] = useState(false);
   function reset() {
     setZoom(null);
     setActive(null);
@@ -514,11 +561,17 @@ export function Atlas({
   const group = useMemo(() => groupFor(region), [region]);
   const allPins = useMemo(() => pinsFor(group), [group]);
   const pins = useMemo(
-    () =>
-      filter === "All"
+    () => {
+      if (filter === "Abandoned") {
+        return showNcr
+          ? abandonedPins
+          : abandonedPins.filter((pin) => pin.place.state === region);
+      }
+      return filter === "All"
         ? allPins
-        : allPins.filter((pin) => pin.tags.includes(filter)),
-    [allPins, filter],
+        : allPins.filter((pin) => pin.tags.includes(filter));
+    },
+    [allPins, filter, region, showNcr],
   );
   const current = pins[active];
   const nearbyPins = current
@@ -563,16 +616,21 @@ export function Atlas({
     )
     .sort((a, b) => a[0].localeCompare(b[0]));
   const found = places.filter((p) => match(p, q)).slice(0, 5),
-    local = nearby(q);
+    local = nearby(q, mapCatalog);
   function visit(item) {
     change(item.state);
     pick(item.id);
     details(item);
   }
-  function openGem({ place, name, key }, category = "Hidden gems") {
-    const choices = pinsFor(groupFor(place.state)).filter((pin) =>
-      pin.tags.includes(category),
-    );
+  function openGem(
+    { place, name, key },
+    category = place.status ? "Abandoned" : "Hidden gems",
+  ) {
+    const choices = category === "Abandoned"
+      ? abandonedPins
+      : pinsFor(groupFor(place.state)).filter((pin) =>
+          pin.tags.includes(category),
+        );
     const index = choices.findIndex(
       (pin) =>
         pin.key === key || (pin.place === place && pin.stop.name === name),
@@ -580,6 +638,7 @@ export function Atlas({
     if (index < 0) return;
     change(place.state);
     setFilter(category);
+    setShowNcr(category === "Abandoned");
     pick(place.id ?? null);
     setActive(index);
     requestAnimationFrame(() => {
@@ -606,7 +665,7 @@ export function Atlas({
             const exact = found.find((p) => p.name.toLowerCase() === clean(q));
             if (r) change(r);
             else if (exact) visit(exact);
-            else if (local[0]?.season)
+            else if (local[0]?.season || local[0]?.status)
               openGem(
                 regionalCards.find((card) => card.name === local[0].name),
               );
@@ -646,7 +705,7 @@ export function Atlas({
                   type="button"
                   key={g.name + g.state}
                   onClick={() =>
-                    g.season
+                    g.season || g.status
                       ? openGem(
                           regionalCards.find((card) => card.name === g.name),
                         )
@@ -654,7 +713,7 @@ export function Atlas({
                   }
                 >
                   {g.name}
-                  <small>{g.state}</small>
+                  <small>{g.area || g.state}</small>
                 </button>
               ))}
               {!found.length && !local.length && <More name={q} />}
@@ -672,7 +731,13 @@ export function Atlas({
           <select
             aria-label="State or union territory"
             value={zoom ? region : ""}
-            onChange={(e) => change(e.target.value)}
+            onChange={(e) => {
+              change(e.target.value);
+              if (filter === "Abandoned") {
+                setFilter("Abandoned");
+                setShowNcr(false);
+              }
+            }}
           >
             <option value="" disabled>
               Choose a state
@@ -695,9 +760,27 @@ export function Atlas({
                     panel.current.scrollTop = 0;
                     setFilter(name);
                     setActive(null);
+                    setShowNcr(name === "Abandoned" && ncrStates.includes(region));
                   }}
                 >
                   {name}
+                </button>
+              ))}
+            </div>
+          )}
+          {zoom && filter === "Abandoned" && (
+            <div className="mapFilters" role="group" aria-label="Abandoned map area">
+              {[["Delhi NCR", true], [region, false]].map(([name, wholeNcr]) => (
+                <button
+                  key={name}
+                  aria-pressed={showNcr === wholeNcr}
+                  onClick={() => {
+                    panel.current.scrollTop = 0;
+                    setActive(null);
+                    setShowNcr(wholeNcr);
+                  }}
+                >
+                  {name}{showNcr === wholeNcr && ` · ${pins.length}`}
                 </button>
               ))}
             </div>
@@ -764,87 +847,95 @@ export function Atlas({
                   <button className="pinBack" onClick={() => setActive(null)}>
                     All highlights
                   </button>
-                  <PinVisit
-                    key={current.place.id + "-" + current.stop.name}
-                    pin={current}
-                    trips={trips}
-                    onAdd={onAdd}
-                  />
-                  {current.note && (
-                    <div>
-                      {current.note}{" "}
-                      {current.accessSource && (
+                  {current.place.status ? (
+                    <AbandonedSiteDetails site={current.place} />
+                  ) : (
+                    <>
+                      <PinVisit
+                        key={current.place.id + "-" + current.stop.name}
+                        pin={current}
+                        trips={trips}
+                        onAdd={onAdd}
+                      />
+                      {current.note && (
+                        <div>
+                          {current.note}{" "}
+                          {current.accessSource && (
+                            <a
+                              href={current.accessSource}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Entry permits <ExternalLink size={14} />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                      {current.tags.includes("Local food") && (
                         <a
-                          href={current.accessSource}
+                          className="dishLink"
+                          href={maps(
+                            current.place.activities[2] +
+                              " near " +
+                              current.stop.name +
+                              " " +
+                              current.place.name,
+                          )}
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Entry permits <ExternalLink size={14} />
+                          Find {current.place.activities[2]} nearby <ExternalLink />
                         </a>
                       )}
-                    </div>
-                  )}
-                  {current.tags.includes("Local food") && (
-                    <a
-                      className="dishLink"
-                      href={maps(
-                        current.place.activities[2] +
-                          " near " +
-                          current.stop.name +
-                          " " +
-                          current.place.name,
+                      {nearbyPins.length > 0 && (
+                        <div>
+                          Nearby ·{" "}
+                          {nearbyPins.map((pin) => pin.stop.name).join(" · ")}
+                        </div>
                       )}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Find {current.place.activities[2]} nearby <ExternalLink />
-                    </a>
+                      <div className="pinActions">
+                        <a
+                          href={maps(current.stop.lat + "," + current.stop.lng)}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Directions <ExternalLink />
+                        </a>
+                        {current.mapSource && (
+                          <a
+                            href={current.mapSource}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Map source <ExternalLink />
+                          </a>
+                        )}
+                        <button onClick={() => details(current.place)}>
+                          Explore {current.place.name} <ArrowRight />
+                        </button>
+                      </div>
+                    </>
                   )}
-                  {nearbyPins.length > 0 && (
-                    <div>
-                      Nearby ·{" "}
-                      {nearbyPins.map((pin) => pin.stop.name).join(" · ")}
-                    </div>
-                  )}
-                  <div className="pinActions">
-                    <a
-                      href={maps(current.stop.lat + "," + current.stop.lng)}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Directions <ExternalLink />
-                    </a>
-                    {current.mapSource && (
-                      <a
-                        href={current.mapSource}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Map source <ExternalLink />
-                      </a>
-                    )}
-                    <button onClick={() => details(current.place)}>
-                      Explore {current.place.name} <ArrowRight />
-                    </button>
-                  </div>
                 </>
               ) : pins.length === 0 ? (
                 <p>
-                  No mapped {filter.toLowerCase()} in {region} yet.
+                  No mapped {filter.toLowerCase()} in {showNcr && filter === "Abandoned" ? "Delhi NCR" : region} yet.
                   {filter === "Hidden gems" && " Browse other states below."}
                 </p>
               ) : (
                 pins.map(({ stop, place, landmark, area, title }, i) => (
                   <button
                     className="pinRow"
-                    key={place.id + "-" + stop.name}
+                    key={place.state + "-" + place.id + "-" + stop.name}
                     onClick={() => choosePin(i)}
                   >
                     <span>{i + 1}</span>
                     {filter === "Local food"
                       ? place.activities[2] + " near " + stop.name
                       : title || stop.name}
-                    <small>{landmark || place.local ? area : place.name}</small>
+                    <small>
+                      {place.status || landmark || place.local ? area : place.name}
+                    </small>
                   </button>
                 ))
               )}

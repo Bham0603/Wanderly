@@ -1,0 +1,261 @@
+[
+  {
+    "state": "Delhi",
+    "name": "Sarita Vihar Hospital Project",
+    "area": "Sarita Vihar, South East Delhi",
+    "lat": 28.537647,
+    "lng": 77.297908,
+    "status": "Built, awaiting commissioning",
+    "description": "The Delhi government planned this 336-bed hospital during the pandemic. Reporting found the building unused, and the government’s 2026–27 planning documents list it among projects being taken forward through a public-private partnership.",
+    "source": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/2026-27/vol_ii_2026-27.pdf#page=13",
+    "mapSource": "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1207202180407731FinalMOM67EACMeeting.pdf#page=5"
+  },
+  {
+    "state": "Haryana",
+    "name": "Kingdom of Dreams",
+    "area": "Sector 29, Gurugram",
+    "lat": 28.468115,
+    "lng": 77.069125,
+    "status": "Sealed former entertainment complex",
+    "description": "The former theatre and dining complex closed in July 2022 when Haryana’s urban development authority terminated the lease and sealed the property.",
+    "source": "https://indianexpress.com/article/cities/delhi/fire-gurgaon-sector-29-kingdom-of-dreams-abandoned-site-iffco-chowk-metro-10787767/",
+    "mapSource": "https://www.openstreetmap.org/way/125775480",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kingdom_of_Dreams%2C_Gurgaon.jpg/960px-Kingdom_of_Dreams%2C_Gurgaon.jpg",
+      "credit": "Slyronit",
+      "source": "https://commons.wikimedia.org/wiki/File:Kingdom_of_Dreams,_Gurgaon.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Supernova Spira Tower",
+    "area": "Sector 94, Noida · project plot",
+    "lat": 28.54955,
+    "lng": 77.323683,
+    "status": "Unfinished tower under a completion process",
+    "description": "The court-appointed committee’s completion proposal lists further work on Spira Tower. Other towers in the Supernova development have been handed over or occupied.",
+    "source": "https://supernovascc.in/pdfs/Supernova_Revised-EoI-Document.pdf#page=7",
+    "mapSource": "https://www.up-rera.in/ViewDocument?Param=PRJ57202966EC-Spira.pdf#page=1"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Grand Venice Development — Unfinished Sections",
+    "area": "Surajpur Site IV, Greater Noida · project plot",
+    "lat": 28.4529,
+    "lng": 77.526,
+    "status": "Unfinished commercial development",
+    "description": "A court-appointed panel found unfinished office, retail and hotel space unfit for occupancy. The shopping mall at the same plot operates separately. This pin identifies the development site as a whole.",
+    "source": "https://www.ndtv.com/india-news/greater-noidas-grand-venice-project-unfit-for-occupancy-finds-supreme-court-panel-10881704",
+    "mapSource": "https://mapcarta.com/N11236475338"
+  },
+  {
+    "state": "Delhi",
+    "name": "Madipur Hospital Project",
+    "area": "Madipur, West Delhi · project plot",
+    "lat": 28.669692,
+    "lng": 77.115097,
+    "status": "Long-delayed hospital project",
+    "description": "Delhi’s budget lists the long-delayed hospital building for completion by the Public Works Department.",
+    "source": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/2026-27/vol_ii_2026-27.pdf#page=7",
+    "mapSource": "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/260720190QXHRV5642ndEACFinalMinutes.pdf#page=116"
+  },
+  {
+    "state": "Delhi",
+    "name": "Kirari ICU Hospital Project",
+    "area": "Kirari, North West Delhi · project plot",
+    "lat": 28.711544,
+    "lng": 77.052944,
+    "status": "Long-delayed hospital project",
+    "description": "The government lists the unfinished Kirari ICU project among the facilities being considered for completion through a public-private partnership.",
+    "source": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/2026-27/vol_ii_2026-27.pdf#page=13",
+    "mapSource": "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1207202180407731FinalMOM67EACMeeting.pdf#page=9"
+  },
+  {
+    "state": "Delhi",
+    "name": "Shalimar Bagh ICU Hospital Project",
+    "area": "Shalimar Bagh, North West Delhi · project plot",
+    "lat": 28.726469,
+    "lng": 77.153161,
+    "status": "Long-delayed hospital project",
+    "description": "This large ICU hospital was planned during the pandemic. The 2026–27 budget documents list work still to be completed.",
+    "source": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/2026-27/vol_ii_2026-27.pdf#page=13",
+    "mapSource": "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1207202180407731FinalMOM67EACMeeting.pdf#page=13"
+  },
+  {
+    "state": "Delhi",
+    "name": "Raghubir Nagar ICU Hospital Project",
+    "area": "Raghubir Nagar, West Delhi · project plot",
+    "lat": 28.651278,
+    "lng": 77.1075,
+    "status": "Long-delayed hospital project",
+    "description": "The pin marks the new-build plot across from Guru Gobind Singh Hospital. Delhi’s budget lists it under the pending ICU work.",
+    "source": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/2026-27/vol_ii_2026-27.pdf#page=13",
+    "mapSource": "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1008202180892361FinalMOM69thEACMeeting.pdf#page=22"
+  },
+  {
+    "state": "Delhi",
+    "name": "GTB Campus ICU Building Project",
+    "area": "Dilshad Garden, North East Delhi · project plot",
+    "lat": 28.683842,
+    "lng": 77.309456,
+    "status": "Long-delayed hospital project",
+    "description": "This entry covers the proposed ICU building on the GTB campus. The existing Guru Teg Bahadur Hospital continues to serve patients.",
+    "source": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/2026-27/vol_ii_2026-27.pdf#page=13",
+    "mapSource": "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1207202180407731FinalMOM67EACMeeting.pdf#page=15"
+  },
+  {
+    "state": "Delhi",
+    "name": "Geeta Colony Paediatric ICU Project",
+    "area": "Geeta Colony, East Delhi · project plot",
+    "lat": 28.651439,
+    "lng": 77.268944,
+    "status": "Long-delayed hospital project",
+    "description": "This is the separate ICU building project at the Chacha Nehru Bal Chikitsalaya campus. The existing paediatric hospital continues to serve patients.",
+    "source": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/2026-27/vol_ii_2026-27.pdf#page=13",
+    "mapSource": "https://environmentclearance.nic.in/writereaddata/Form-1A/Minutes/1207202180407731FinalMOM67EACMeeting.pdf#page=1"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Capetown — Unfinished Sections",
+    "area": "Sector 74, Noida · project area",
+    "lat": 28.573404,
+    "lng": 77.387714,
+    "status": "Stalled work under a completion plan",
+    "description": "Capetown is partly occupied. This entry refers to the remaining construction in the court-monitored completion programme.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/noida-residential-property/supertech-cape-town/573/project/rera/upreraprj17551"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "North Eye — Unfinished Tower",
+    "area": "Sector 74, Noida · project area",
+    "lat": 28.572374,
+    "lng": 77.387938,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://uprera.azurewebsites.net/ViewProjectInDetailPublicView.aspx?id=5539"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "EcoCiti — Unfinished Sections",
+    "area": "Sector 137, Noida · project area",
+    "lat": 28.511163,
+    "lng": 77.410926,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/noida-residential-property/supertech-ecociti/560/project/rera/upreraprj9744"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Eco Village I — Unfinished Sections",
+    "area": "Greater Noida West · project area",
+    "lat": 28.579507,
+    "lng": 77.439861,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/greater-noida-residential-property/supertech-ecovillage-i/8275/project/rera/upreraprj4878"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Eco Village II — Unfinished Sections",
+    "area": "Greater Noida West · project area",
+    "lat": 28.610574,
+    "lng": 77.442808,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/greater-noida-residential-property/supertech-ecovillage-ii/800/project/rera/upreraprj4112"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Eco Village III — Unfinished Sections",
+    "area": "Sector 16B, Greater Noida West · project area",
+    "lat": 28.60773,
+    "lng": 77.45263,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/greater-noida-residential-property/supertech-ecovillage-iii/868/project/rera/upreraprj4714"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Sports Village — Unfinished Sections",
+    "area": "Sector 10, Greater Noida West · project area",
+    "lat": 28.541599,
+    "lng": 77.493916,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/greater-noida-residential-property/supertech-sports-village/20805/project/rera/upreraprj408"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Czar Suites — Unfinished Sections",
+    "area": "Greater Noida · project area",
+    "lat": 28.459141,
+    "lng": 77.561104,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://reratracker.com/supertech-czar-in-greater-noida-by-supertech-limited-rtid2843"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Upcountry — Unfinished Sections",
+    "area": "Yamuna Expressway, Gautam Buddha Nagar · project area",
+    "lat": 28.369268,
+    "lng": 77.550723,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/greater-noida-residential-property/supertech-up-country/20791/project/rera/upreraprj5582"
+  },
+  {
+    "state": "Uttar Pradesh",
+    "name": "Romano — Unfinished Sections",
+    "area": "Sector 118, Noida · project area",
+    "lat": 28.584367,
+    "lng": 77.4052,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s court-monitored programme includes remaining construction at this project. The pin identifies the development area; some units or phases may already be occupied.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://img.staticmb.com/mbimages/reradoc/2025/09/04/5028621eng_2_6.pdf#page=1"
+  },
+  {
+    "state": "Haryana",
+    "name": "Araville — Unfinished Sections",
+    "area": "Sector 79, Gurugram · project area",
+    "lat": 28.359342,
+    "lng": 76.975324,
+    "status": "Stalled work under a completion plan",
+    "description": "The court-monitored completion programme includes the remaining Araville work. The pin marks the development, which includes homes offered for rent.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/rent/property-for-rent-in-supertech-araville-gurgaon"
+  },
+  {
+    "state": "Haryana",
+    "name": "Hill Town — Unfinished Sections",
+    "area": "Sector 2, Sohna, Gurugram district · project area",
+    "lat": 28.269735,
+    "lng": 77.064576,
+    "status": "Stalled work under a completion plan",
+    "description": "NBCC’s completion programme includes work at Hill Town. The pin shows the development area in Sohna.",
+    "source": "https://www.hindustantimes.com/real-estate/nbcc-floats-25-tenders-worth-rs-9-577-crore-to-complete-supertechs-16-stalled-housing-projects-101796655221214.html",
+    "mapSource": "https://www.squareyards.com/sale/resale-properties-in-supertech-hill-town-gurgaon"
+  },
+  {
+    "state": "Delhi",
+    "name": "Former Regal Cinema",
+    "area": "Connaught Place, New Delhi · former cinema premises",
+    "lat": 28.63056,
+    "lng": 77.21694,
+    "status": "Former cinema undergoing redevelopment",
+    "description": "The single-screen cinema closed in 2017. In December 2026, the Delhi High Court cleared the stalled renovation to resume. The listing refers to the former cinema space.",
+    "source": "https://www.newindianexpress.com/cities/delhi/2026/Dec/02/renovation-of-regal-cinema-gets-go-ahead",
+    "mapSource": "https://www.wikidata.org/wiki/Q29467531"
+  }
+]
